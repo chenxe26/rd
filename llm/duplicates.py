@@ -16,8 +16,8 @@ Output (dict):
     duplicate_of (int or None): the matching post's id, or None if there is no match.
     Sample: {"duplicate_of": 1}
 
-The code keeps only earlier posts with the same need type and kind at the same place
-(same_place in utils.py). The LLM then chooses which of those posts, if any, is the same situation.
+The code keeps only earlier posts with the same need type at the same place
+(same_place in utils.py, or one place name inside the other). The LLM then chooses which of those posts, if any, is the same situation.
 Raises ValueError if the LLM's answer can't be used.
 """
 import ollama
@@ -29,37 +29,47 @@ else:
 
 instruction = """You help disaster-relief coordinators. You read a new text message and a numbered list of
 earlier messages. You decide if the new message reports the SAME situation as one of the earlier messages:
-the same people, the same problem, at the same place. Only say they are the same when you are sure."""
+the same people or the same building/object, with the same problem, at the same place."""
 
-context = """Messages about the same situation can use different words. They may give more or fewer details.
-For example, "40 people", "about forty of us" and "a big group" can be the same people.
+context = """Many different people send messages about the same situation, so repeats are common.
+A message is still the SAME situation when it:
+- uses different words, or was translated from another language;
+- gives more or fewer details, or a different number ("40 people", "about forty of us", "a big group");
+- is an update, for example "still no water" or "please hurry".
 Messages are NOT the same situation when:
-- they talk about different people or different groups, even at the same place;
-- they talk about different problems, for example one needs water and the other needs a doctor;
-- one message only shares the street name or the area with the other.
-If you are not sure, answer 0. Merging two different situations is worse than missing a repeat."""
+- they talk about different people, groups or buildings, even on the same street;
+- they talk about different problems, for example no food versus no water;
+- the only thing they share is the street name or the area.
+Read every listed post before you answer. The matching post can be any number, not only 1.
+If no listed post is the same situation, answer 0."""
 
 examples = """Posts:
 1. 40 people trapped in Walmart with no clean water.
 New post: We are about forty people stuck inside the Walmart, no water to drink since the storm.
-Output: {"post": 1}
-
-Posts:
-1. 40 people trapped in Walmart with no clean water.
-2. A woman is injured at the Walmart parking lot and needs a doctor.
-New post: My father broke his leg near Walmart, we need medical help.
-Output: {"post": 0}
+Output: {"reason": "Same group in the Walmart with the same water problem.", "post": 1}
 
 Posts:
 1. The bridge on Route 2 is down.
-2. Family of five has no food on Route 2.
-New post: Route 2 bridge collapsed, cars cannot cross.
-Output: {"post": 1}"""
+2. The school roof on Route 2 fell in.
+New post: Route 2 school building damaged, the roof collapsed.
+Output: {"reason": "Same school roof on Route 2 as post 2.", "post": 2}
 
-output_format = """Return only JSON with one key, post, and a whole number:
-0 if the new post is not the same situation as any listed post,
+Posts:
+1. Family trapped under a house on Rue 4.
+2. Old man stuck in his car on Rue 4.
+New post: Two children trapped inside a collapsed shop on Rue 4.
+Output: {"reason": "Different people in a different building; only the street is the same.", "post": 0}
+
+Posts:
+1. Hospital on Main Street has no electricity.
+New post: Still no power at the Main Street hospital, patients on machines need help!
+Output: {"reason": "Same hospital with the same power problem, now with more detail.", "post": 1}"""
+
+output_format = """Return only JSON with two keys, in this order:
+reason: one short sentence that compares the new post with the listed posts;
+post: a whole number, 0 if the new post is not the same situation as any listed post,
 or the number of the listed post that is the same situation.
-Example: {"post": 2}"""
+Example: {"reason": "Same people at the same place with the same problem.", "post": 2}"""
 
 
 def build_prompt(text, candidates):
@@ -84,13 +94,22 @@ def find_duplicate(text, need_type, kind, places, posts):
     for post in posts:
         if post["duplicate_of"] is not None:
             continue  # this post is itself a repeat, so compare with its first post instead
-        if post["need_type"] != need_type or post["kind"] != kind:
+        # kind is not checked: the same situation can come as a "request" or a "report"
+        # "other" means the Sorter was not sure, so it may still match any need type
+        if post["need_type"] != need_type and need_type != "other" and post["need_type"] != "other":
             continue
         at_same_place = False
         for new_place in places:
             for old_place in post["places"]:
-                if same_place(new_place, old_place):
+                new_lower = new_place.lower()
+                old_lower = old_place.lower()
+                # also count "Route 2 of Riverside" and "Riverside" as the same place
+                if same_place(new_place, old_place) or new_lower in old_lower or old_lower in new_lower:
                     at_same_place = True
+        # Details sometimes misses the place; then look for the old post's place name in the text
+        for old_place in post["places"]:
+            if len(old_place) >= 4 and old_place.lower() in text.lower():
+                at_same_place = True
         if at_same_place:
             candidates.append(post)
 
@@ -102,8 +121,9 @@ def find_duplicate(text, need_type, kind, places, posts):
     tries = 0
     while tries < 3:
         tries += 1
+        # temperature 0 makes the answer the same each time for the same input
         response = ollama.generate(model="llama3.2", prompt=prompt, format="json",
-                                   options={"num_predict": 500})
+                                   options={"num_predict": 500, "temperature": 0})
         answer = read_json(response["response"])
         number = answer.get("post")
         if isinstance(number, int) and 0 <= number <= len(candidates):
