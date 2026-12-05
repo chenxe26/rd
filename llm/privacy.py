@@ -80,6 +80,10 @@ def should_hide(item, key, text, places):
         return False
 
     if key == "names":
+        if item not in text or "[" in item or "]" in item or item.upper() in {"NAME", "PHONE", "EMAIL"}:
+            return False
+        if re.search(r"\b(?:people|families|adults?|children|one|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|thirty|forty|fifty|hundred)\b", item, re.I):
+            return False
         if len(item) < 2 or item[0].islower() or item.lower() in NOT_NAMES:
             return False
         if "@" in item or any(character.isdigit() for character in item):

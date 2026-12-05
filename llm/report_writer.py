@@ -141,7 +141,7 @@ def write_section(area_name, post_texts):
             model="llama3.2",
             prompt=prompt,
             format="json",
-            options={"num_predict": 500},
+            options={"num_predict": 500, "temperature": 0},
         )
         try:
             raw = output["response"]

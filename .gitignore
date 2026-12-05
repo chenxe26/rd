@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+work/
+data/posts.backup.*.json
+data/report.txt
+data/side_note.txt
