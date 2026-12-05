@@ -119,3 +119,48 @@ Everyone on the team gets the same points for the test messages. The Git merge p
 
 License
 `data/cases.json`: Disaster Response Messages from https://github.com/rmunro/disaster_response_messages.git
+
+## Running the integrated Phase 2 assistant
+
+Use Python with `requirements.txt` installed and Ollama running with `llama3.2`.
+From the repository root:
+
+```bash
+python3 main.py --input data/phase2_test.json --reset
+```
+
+The input is the list of `time`, `sender`, `location`, and `message` objects shown
+under Goals. `--reset` starts `data/posts.json` at `[]`; any existing nonempty
+posts file is backed up before the reset. Without `--reset`, messages are appended.
+Do not feed `phase2_expected.json` to the assistant: it is a human-authored test oracle.
+
+Outputs:
+
+- `data/posts.json`: internal processed messages and original sender/time/phone-location
+  metadata, including repeats and messages needing review. Do not share it as the public report.
+- `data/report.txt`: draft report, grouped by named area and incident, with Needs/Damage
+  statements and incident-level counts and message IDs. Phone coordinates do not supply
+  an incident's place name. Repeated headcounts are not added together.
+- `data/side_note.txt`: redacted extraordinary/unbelievable claims for human review,
+  processing failures, and an audit of unusual/irrelevant messages. These claims are
+  unverified and are not sent to anyone. Failed messages are retained, and batch mode
+  exits nonzero if any message failed processing.
+
+The triage uses conservative rules plus llama3.2. It flags explicit fantastical
+assertions and otherwise asks the model to route messages; it is not a truth detector.
+Source support checking also cannot establish real-world truth. Human review remains
+necessary for privacy, credibility, translation, incident boundaries, and report facts.
+All fixture names, contact details and incidents are synthetic.
+
+Check input grouping and output structure against the separate test oracle:
+
+```bash
+python3 scripts/check_phase2.py
+python3 -m unittest discover -s tests -v
+```
+
+The checker measures exact fixture grouping, routing, coverage, counts and obvious
+privacy leaks, not the full semantic correctness of the prose or the instructor's grade.
+The unit tests mock model responses and do not establish real-model accuracy.
+To try messages manually, run `python3 main.py`, enter messages, then enter `report`
+to save the two public output files. `quit` exits.

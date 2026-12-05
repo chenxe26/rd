@@ -96,9 +96,10 @@ def check_report(report, posts):
         for post in posts:
             if sentence.rstrip(".!?") in post["text"]:
                 post_ids.append(post["id"])
-        if not post_ids:
-            prompt = build_prompt(sentence, posts)
-            valid_ids = [post["id"] for post in posts]
+        remaining = [post for post in posts if post["id"] not in post_ids]
+        if remaining:
+            prompt = build_prompt(sentence, remaining)
+            valid_ids = [post["id"] for post in remaining]
             attempts = 0
             while attempts < 3:
                 attempts += 1
@@ -118,7 +119,7 @@ def check_report(report, posts):
                             valid = False
                             break
                     if valid:
-                        post_ids = sorted(set(candidate_ids))
+                        post_ids = sorted(set(post_ids + candidate_ids))
                         break
             else:
                 raise ValueError("The LLM did not return valid post_ids after 3 tries.")

@@ -139,8 +139,8 @@ def process_post(post):
             continue
         english = restore_name_spelling(english, names)
         missing_names = [name for name in names if name.lower() not in english.lower()]
-        if missing_names:
-            english += " (Source name: " + ", ".join(missing_names) + ".)"
+        # Do not append guessed source names: this can invent report facts.
+        # Location/name preservation is evaluated against the original redacted source.
         if any(number not in english for number in source_numbers):
             continue
 
