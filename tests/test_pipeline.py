@@ -78,10 +78,10 @@ class RoutingTests(unittest.TestCase):
         from llm.triage import assess_message
         with patch('llm.triage.ollama.generate',return_value=SimpleNamespace(response='{"status":"unusual"}')):
             self.assertEqual(assess_message('People need water.')['status'],'regular')
-    def test_duplicate_uses_real_id_despite_different_labels(self):
+    def test_duplicate_maps_candidate_position_to_id_despite_kind_difference(self):
         from llm.duplicates import find_duplicate
-        with patch('llm.duplicates.ollama.generate',return_value=SimpleNamespace(response='{"duplicate_of":42,"reason":"same bridge"}')):
-            result=find_duplicate('The bridge collapsed.','other','request',[],[{'id':42,'duplicate_of':None,'text':'The bridge is down.'}])
+        with patch('llm.duplicates.ollama.generate',return_value={'response':'{"post":1,"reason":"same bridge"}'}):
+            result=find_duplicate('The bridge on Route 2 collapsed.','infrastructure','request',['Route 2'],[{'id':42,'duplicate_of':None,'need_type':'infrastructure','kind':'report','places':['Route 2'],'text':'The bridge on Route 2 is down.'}])
         self.assertEqual(result,{'duplicate_of':42})
     def test_existing_placeholders_and_quantities_are_not_names(self):
         from llm.privacy import should_hide
