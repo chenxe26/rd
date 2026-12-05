@@ -1,3 +1,32 @@
+### How to run
+ 
+Run this command from the project folder:
+ 
+    python3 main.py --input path/to/messages.json --reset
+ 
+`--input` is the JSON file of messages. It must be a list in the format shown in "Goals" below:
+each message has `time`, `sender`, `location` and `message`.
+
+> ⚠️ **Important: the input file must come after `--input`.**
+> `python3 main.py messages.json` (without `--input`) will **not** work.
+
+`--reset` starts the run with an empty `data/posts.json`, as the grading steps ask.
+ 
+When the run ends, the program prints `Saved data/report.txt and data/side_note.txt` and the
+number of messages, if any, that could not be processed.
+ 
+Every model call runs on your own computer with llama3.2, so Ollama must be running first.
+ 
+### Where to find the output
+ 
+| File | What it holds |
+|---|---|
+| `data/report.txt` | The situation report for the coordinators. |
+| **`data/side_note.txt`** | **The side note for the authorities.** It lists the messages that are hard to believe, so they are kept out of the report. It also lists unusual messages (spam or questions with no need or damage) and any message that could not be processed, so a human can look at them. |
+| `data/posts.json` | Every message, with its `sender`, `time` and `location`, so a human can contact the sender later by the message ID. Personal details are only kept here. |
+
+
+
 # ReliefDesk
 
 ReliefDesk helps disaster-relief coordinators. People text the ReliefDesk number in different languages. The assistant translates each message, hides personal details names and phone numbers if present, so that the later tools never see them, sorts the need, pulls out the places, needs, amounts and times, deduplicates messages about the same incident, and continuously updates a situation report for the disaster relief personnel.
