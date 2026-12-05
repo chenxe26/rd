@@ -106,7 +106,9 @@ def build_report():
         lines.extend(['',area])
         for group in groups:
             # Each incident is summarized independently; every repeat remains evidence.
-            section=write_section(area,[p['text'] for p in group])
+            # Only the first message is summarized, so one incident gives one line, not one per repeat.
+            # Every message in the group is still used as evidence by Fact Checking below.
+            section=write_section(area,[group[0]['text']])
             # A fluent summary must not drop a source quantity/location number.
             # Use the first source as an extractive fallback instead of guessing it.
             source_numbers = set(re.findall(r'\b\d+\b', group[0]['text']))
@@ -133,8 +135,9 @@ def build_report():
             # Quote source evidence for a category the summary/checker omitted.
             # This is a source claim, not an independently verified fact.
             for category, pattern in (
-                ('damage', r'\b(?:collapsed|flooded|damaged|destroyed|broke|broken|down|lost power)\b'),
-                ('needs', r'\b(?:need|needs|without|lack|trapped|no clean|no safe)\b'),
+                ('damage', r'\b(?:collapsed|flooded|damaged|destroyed|broke|broken|down|lost power|no power|'
+                           r'blocked|closed|buried|fell|fallen|landslides?|leak|out of power)\b'),
+                ('needs', r'\b(?:need|needs|needed|without|lack|trapped|missing|no clean|no safe|send|help)\b'),
             ):
                 if category in published:
                     continue
@@ -152,7 +155,15 @@ def build_report():
                         ids = ', '.join('#'+str(p['id']) for p in group)
                         noun = 'message' if len(group) == 1 else 'messages'
                         lines.append(f"{category.title()}: {safe} ({len(group)} {noun}: {ids})")
+                        published.add(category)
                         break
+            # Never drop an incident: if nothing above was written for it, quote its first message.
+            # Personal details are already hidden in the text.
+            if not published:
+                safe = redact(group[0]['text'])['redacted_text']
+                ids = ', '.join('#'+str(p['id']) for p in group)
+                noun = 'message' if len(group) == 1 else 'messages'
+                lines.append(f"Report: {safe} ({len(group)} {noun}: {ids})")
     return '\n'.join(lines)+'\n'
 
 
