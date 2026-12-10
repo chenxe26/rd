@@ -16,61 +16,101 @@ Output (dict):
     duplicate_of (int or None): the matching post's id, or None if there is no match.
     Sample: {"duplicate_of": 1}
 
-Step 1, place gate (code, no LLM): an earlier incident is only a candidate when it shares a
-place word with the new post. The place words can come from the extracted places or from the
-text itself, so a post whose place the Details tool missed can still match. Need type and kind
-are NOT used, because they are model predictions and are sometimes wrong.
+Step 1, place gate (code, no LLM): an earlier incident is only a candidate when both posts
+identify the same named place. Full names can be recovered from the text if Details missed
+them. Need type and kind are model predictions and do not determine the candidates.
 Step 2, meaning check (LLM): the model compares the new post with the candidates only, and
 returns the ID of the incident with the same problem, or null.
 A post with no place cannot pass the gate, so it stays a new incident.
 If the LLM gives no usable answer, the post counts as a new incident, so it is never lost.
 """
 import json
+import re
+import unicodedata
 import ollama
 
 if __package__:
-    from .utils import same_place, read_json, place_words
+    from .triage import OFFER_WORDS
+    from .utils import read_json
 else:
-    from utils import same_place, read_json, place_words
+    from triage import OFFER_WORDS
+    from utils import read_json
 
 
-def real_places(places):
-    """Places without placeholders: Privacy sometimes hides a place name as [NAME]."""
-    return [place for place in places if "[" not in place]
+PLACE_TYPES = set(
+    "airport avenue bay beach bridge building center clinic community county creek drive floor "
+    "hall harbor highway hospital island lake library market mountain park pass river road "
+    "route school shelter station street town village".split()
+)
+PLACE_QUALIFIERS = PLACE_TYPES | set("the north south east west upper lower old new".split())
+ADDRESS_SEPARATORS = re.compile(r"\b(?:at|in|on|near|by|of)\b")
+PLACE_ABBREVIATIONS = {"rd": "road", "st": "street", "ave": "avenue", "hwy": "highway"}
+COHORT = re.compile(
+    r"\b(?:(same)\s+)?(\d+)\s+(?:(?:displaced|evacuated|stranded|trapped|affected|injured)\s+)*"
+    r"(families|households|people|residents|adults|children|evacuees)\b", re.I
+)
 
 
-def without_placeholders(text):
-    for placeholder in ("[NAME]", "[PHONE]", "[EMAIL]"):
-        text = text.replace(placeholder, " ")
-    return text
+def normalized_words(text):
+    text = re.sub(r"\[(?:NAME|PHONE|EMAIL)\]", " ", text, flags=re.I)
+    text = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", text)
+    text = re.sub(r"['’]s\b", "", text, flags=re.I)
+    folded = unicodedata.normalize("NFKD", text.casefold())
+    text = "".join(char for char in folded if not unicodedata.combining(char))
+    return " ".join(PLACE_ABBREVIATIONS.get(word, word) for word in re.findall(r"[^\W_]+", text))
+
+
+def has_phrase(text, phrase):
+    return f" {phrase} " in f" {text} "
+
+
+def named_places(places, text):
+    names = set()
+    for place in places:
+        if not isinstance(place, str) or "[" in place:
+            continue
+        name = normalized_words(place).removeprefix("the ")
+        if not name or not has_phrase(text, name):
+            continue
+        for part in [name, *ADDRESS_SEPARATORS.split(name)]:
+            part = part.strip().removeprefix("the ")
+            words = set(part.split())
+            has_name = any(word not in PLACE_QUALIFIERS and not word.isdecimal() for word in words)
+            has_route_number = bool(words & {"route", "highway"}) and any(word.isdecimal() for word in words)
+            if has_name or has_route_number:
+                names.add(part)
+    return names
+
+
+def name_in_source(name, text, extracted):
+    if not has_phrase(text, name):
+        return False
+    # A longer name of the same kind may be a different place (Green Lake / Little Green Lake).
+    last_word = name.split()[-1]
+    return not any(
+        other != name and other.split()[-1] == last_word and has_phrase(other, name)
+        for other in extracted
+        if last_word in PLACE_TYPES
+    )
 
 
 def shares_place(new_text, new_places, old_post):
-    """True if the new post and an earlier post share a place word."""
-    new_text = without_placeholders(new_text)
-    new_places = real_places(new_places)
-    old_places = real_places(old_post.get("places", []))
-    # 1. extracted place against extracted place, for example "Highway 5 at Cedar Pass" and "Cedar Pass"
-    for new_place in new_places:
-        for old_place in old_places:
-            if same_place(new_place, old_place):
-                return True
-    # 2. a place word of one post found in the text of the other, for when Details missed a place
-    new_words = set(place_words(new_text))
-    for old_place in old_places:
-        if set(place_words(old_place)) & new_words:
-            return True
-    old_words = set(place_words(without_placeholders(old_post.get("text", ""))))
-    for new_place in new_places:
-        if set(place_words(new_place)) & old_words:
-            return True
-    # 3. a place name written as one word, for example "MapleHospital" contains "maple"
-    new_compact = new_text.lower().replace(" ", "")
-    for old_place in old_places:
-        for word in place_words(old_place):
-            if len(word) >= 4 and word in new_compact:
-                return True
-    return False
+    """Require a complete named place in both messages before comparing incidents."""
+    new_text = normalized_words(new_text)
+    old_text = normalized_words(old_post.get("text", ""))
+    new_names = named_places(new_places, new_text)
+    old_names = named_places(old_post.get("places", []), old_text)
+    return bool(new_names & old_names) or any(
+        name_in_source(name, new_text, new_names) for name in old_names
+    ) or any(name_in_source(name, old_text, old_names) for name in new_names)
+
+
+def affected_groups(text, explicit_update=False):
+    return {
+        (count, "families" if unit.lower() == "households" else unit.lower())
+        for same, count, unit in COHORT.findall(text)
+        if same or not explicit_update
+    }
 
 
 instruction = """Decide whether a new disaster message describes EXACTLY the same incident as one earlier incident.
@@ -82,12 +122,16 @@ Ignore names of reporters and placeholders like [NAME], [PHONE] or [EMAIL].
 Paraphrases and translations of the same facts ARE duplicates, even with different words or a
 different number format ("30", "thirty"). An update such as "still no power" is the same incident.
 Requests versus observations may describe the same incident.
+An update can add needs such as food or blankets. Group it with the earlier message when
+both identify the same affected people or incident. Compare quantities of people separately
+from quantities of aid. Two requests for different people at the same place, or an offer
+and a request there, are different incidents.
 A bridge or road being down, collapsed, fallen, destroyed, brought down or blocked by the same event
 describes the same damage.
 NOT duplicates:
 - different problems at the same place, for example no power versus a tree on cars, or water versus insulin;
-- different places, buildings, roads or groups.
-Pick the earlier incident with the SAME problem. If none has the same problem, use null."""
+- different places, buildings, roads or groups, even when the names share words.
+Pick the earlier incident that the new message repeats or updates. Otherwise use null."""
 
 # The example IDs (101, 102, ...) are far from real post IDs on purpose, so the model can never
 # copy an example ID as its answer.
@@ -105,11 +149,15 @@ Output: {"reason": "Same power cut at the clinic as 201; 202 is a fallen tree, a
 
 Earlier incidents: [{"id": 301, "text": "The bridge on Mill Road at Elm Pass collapsed in the flood."}]
 New message: "Another report of the same damage: the Mill Road bridge at Elm Pass is down."
-Output: {"reason": "Same bridge at Elm Pass; down and collapsed are the same damage.", "duplicate_of": 301}"""
+Output: {"reason": "Same bridge at Elm Pass; down and collapsed are the same damage.", "duplicate_of": 301}
+
+Earlier incidents: [{"id": 401, "text": "12 families displaced by flooding at Pine School need water."}]
+New message: "The same 12 displaced families at Pine School also need blankets."
+Output: {"reason": "Same group of 12 displaced families, with an additional need.", "duplicate_of": 401}"""
 
 
 def find_duplicate(text, need_type, kind, places, posts):
-    # 1. Place gate: keep only earlier incidents (not repeats) that share a place word.
+    # Only compare earlier incidents with an identified common place.
     candidates = []
     for post in posts:
         if post.get("duplicate_of") is None and shares_place(text, places, post):
@@ -119,7 +167,15 @@ def find_duplicate(text, need_type, kind, places, posts):
     if not candidates:
         return {"duplicate_of": None}
 
-    # 2. Meaning check by the LLM, on the candidates only.
+    # Explicit follow-ups can add unrelated supply counts while referring to the same group.
+    updates = affected_groups(text, explicit_update=True) if not OFFER_WORDS.search(text) else set()
+    matching_groups = [post for post in candidates
+                       if updates and not OFFER_WORDS.search(post["text"])
+                       and updates & affected_groups(post["text"])]
+    if len(matching_groups) == 1:
+        return {"duplicate_of": matching_groups[0]["id"]}
+
+    # Meaning check by the LLM, on the candidates only.
     earlier = json.dumps([{"id": p["id"], "text": p["text"]} for p in candidates], ensure_ascii=False)
     prompt = f"""<instruction>{instruction}</instruction>
 <context>{context}</context>

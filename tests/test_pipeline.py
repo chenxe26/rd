@@ -6,7 +6,9 @@ from unittest.mock import patch
 from types import SimpleNamespace
 import main
 from llm import utils
+from llm.duplicates import find_duplicate
 from llm.fact_check import check_report
+from llm.report_writer import write_section
 
 
 class PipelineTests(unittest.TestCase):
@@ -55,9 +57,35 @@ class PipelineTests(unittest.TestCase):
 
     def test_summary_cannot_drop_source_headcount(self):
         utils.save_data('posts.json',[{'id':1,'status':'regular','text':'40 people need water at Walmart.','places':['Walmart'],'duplicate_of':None}])
-        with patch.object(main,'write_section',return_value='Needs: People need water.'), patch.object(main,'redact',side_effect=lambda t:{'redacted_text':t}):
+        checked = {'claims': [{'claim': 'People need water.', 'status': 'supported', 'post_ids': [1]}]}
+        with patch.object(main,'write_section',return_value='Needs: People need water.'), patch.object(main,'check_report',return_value=checked), patch.object(main,'redact',side_effect=lambda t:{'redacted_text':t}):
             report=main.write_outputs()
         self.assertIn('40 people need water',report)
+
+    def test_report_uses_every_message_and_preserves_omitted_resources(self):
+        texts = ['12 families at Pine School need water.', 'The same families need food.',
+                 'Please send 20 blankets for those families.']
+        offer = 'Free rides for evacuees at Birch Library.'
+        posts = [{'id': i, 'text': message, 'places': ['Pine School'], 'duplicate_of': 1 if i > 1 else None}
+                 for i, message in enumerate(texts, 1)]
+        posts[1]['kind'] = 'offer'  # A wrong extraction label must not turn a request into an offer.
+        posts.append({'id': 4, 'text': offer, 'places': ['Birch Library'], 'kind': 'offer'})
+        utils.save_data('posts.json', posts)
+        section = f'Needs: {texts[0]}\nOffers: {texts[1]}'
+        checked = [{'claims': [{'claim': text, 'status': 'supported', 'post_ids': [i]}]}
+                   for i, text in enumerate(texts[:2], 1)]
+        with patch.object(main, 'write_section', side_effect=[section, '']) as writer, \
+             patch.object(main, 'check_report', side_effect=checked), \
+             patch.object(main, 'redact', side_effect=lambda text: {'redacted_text': text}):
+            report = main.build_report()
+        writer.assert_any_call('PINE SCHOOL', texts)
+        self.assertEqual(report.count('Needs:'), 1)
+        self.assertIn('12 families', report)
+        self.assertIn('food', report)
+        self.assertIn('20 blankets', report)
+        self.assertIn('(3 messages: #1, #2, #3)', report)
+        self.assertEqual(report.count('Offers:'), 1)
+        self.assertIn(f'Offers: {offer} (1 message: #4)', report)
 
     def test_unbelievable_only_in_side_note(self):
         utils.save_data('posts.json',[{'id':1,'status':'unbelievable','text':'A fantastical claim.','reason':'Needs review.','sender':'SECRET'}])
@@ -79,14 +107,70 @@ class RoutingTests(unittest.TestCase):
         with patch('llm.triage.ollama.generate',return_value=SimpleNamespace(response='{"status":"unusual"}')):
             self.assertEqual(assess_message('People need water.')['status'],'regular')
     def test_duplicate_uses_real_id_despite_different_labels(self):
-        from llm.duplicates import find_duplicate
+        earlier = {'id': 42, 'duplicate_of': None, 'need_type': 'infrastructure', 'kind': 'report',
+                   'places': ['Elm Pass'], 'text': 'The bridge at Elm Pass is down.'}
         with patch('llm.duplicates.ollama.generate',return_value=SimpleNamespace(response='{"duplicate_of":42,"reason":"same bridge"}')):
-            result=find_duplicate('The bridge collapsed.','other','request',[],[{'id':42,'duplicate_of':None,'text':'The bridge is down.'}])
+            result=find_duplicate('The bridge at Elm Pass collapsed.','other','request',[],[earlier])
         self.assertEqual(result,{'duplicate_of':42})
+
+    def test_shared_lake_word_cannot_create_candidate(self):
+        earlier = {'id': 42, 'places': ['Willow Lake'], 'text': 'A patient at Willow Lake needs oxygen.'}
+        cases = [('A patient at Juniper Lake needs oxygen.', ['Juniper Lake']),
+                 ('A patient at Juniper Lake needs oxygen.', []),
+                 ('A patient at Little Willow Lake needs oxygen.', ['Little Willow Lake']),
+                 ('A patient by the lake needs oxygen.', ['the lake'])]
+        with patch('llm.duplicates.ollama.generate') as model:
+            for message, places in cases:
+                with self.subTest(message=message, places=places):
+                    self.assertEqual(find_duplicate(message, 'medical', 'request', places, [earlier]),
+                                     {'duplicate_of': None})
+            model.assert_not_called()
+
+    def test_same_affected_group_can_add_a_different_supply_quantity(self):
+        posts = [{'id': 1, 'places': ['Pine School'], 'text': '12 displaced families at Pine School need water.'},
+                 {'id': 2, 'places': ['Pine School'], 'text': '12 students at Pine School need a ride.'}]
+        update = 'The same 12 displaced families at Pine School also need 20 blankets.'
+        with patch('llm.duplicates.ollama.generate') as model:
+            result = find_duplicate(update, 'shelter', 'request', ['Pine School'], posts)
+        self.assertEqual(result, {'duplicate_of': 1})
+        model.assert_not_called()
+
+    def test_same_group_offer_still_gets_semantic_check(self):
+        earlier = {'id': 1, 'places': ['Pine School'], 'text': '12 displaced families at Pine School need water.'}
+        offer = 'I can bring water for the same 12 displaced families at Pine School.'
+        decision = SimpleNamespace(response='{"duplicate_of":null}')
+        with patch('llm.duplicates.ollama.generate', return_value=decision) as model:
+            result = find_duplicate(offer, 'water', 'offer', ['Pine School'], [earlier])
+        self.assertEqual(result, {'duplicate_of': None})
+        model.assert_called_once()
+
+    def test_offer_survives_unusual_classification(self):
+        from llm.triage import assess_message
+        with patch('llm.triage.ollama.generate', return_value=SimpleNamespace(response='{"status":"unusual"}')) as model:
+            self.assertEqual(assess_message('Free rides for evacuees at Birch Library.')['status'], 'regular')
+        self.assertIn('Free hot meals', model.call_args.kwargs['prompt'])
+
+    def test_report_writer_uses_chat_for_all_messages(self):
+        messages = ['We need food here.', 'The same families also need blankets.']
+        response = {'message': {'content': json.dumps({'section': 'Needs: The families need food.'})}}
+        with patch('llm.report_writer.ollama.chat', return_value=response) as chat:
+            self.assertEqual(write_section('PINE SCHOOL', messages), 'Needs: The families need food.')
+        query = chat.call_args.kwargs['messages'][0]['content'].split('<query>', 1)[1]
+        for message in messages:
+            self.assertIn(message, query)
+
     def test_existing_placeholders_and_quantities_are_not_names(self):
         from llm.privacy import should_hide
         for name in ('NAME','forty people','Forty people'):
             self.assertFalse(should_hide(name,'names','[NAME] Forty people need water.',[]))
+
+    def test_facility_name_survives_false_person_name_detection(self):
+        from llm.privacy import redact
+        response = SimpleNamespace(response='{"names":["Lincoln"],"phones":[],"emails":[],"places":[]}')
+        with patch('llm.privacy.ollama.generate', return_value=response):
+            result = redact('À Lincoln School, 12 familles ont besoin d’un abri. Contact: Lincoln.')
+        self.assertEqual(result['redacted_text'],
+                         'À Lincoln School, 12 familles ont besoin d’un abri. Contact: [NAME].')
 
 if __name__ == '__main__':
     unittest.main()

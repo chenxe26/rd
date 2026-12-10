@@ -37,13 +37,17 @@ If the post is already English, copy it exactly, character for character, into t
 If the post is not English, translate its full meaning into English.
 Never translate, correct, normalize, substitute, or omit a possible person or place name, even when its spelling looks unusual.
 Every number must stay exactly as written, including numbers in addresses, dates, quantities, and phone numbers.
+Keep each number attached to what it counts. A count of households or families remains a count of households or families.
 Do not explain the answer and do not add information that is not in the post."""
 
 examples = """Post: The clinic on Pine Street needs 18 blankets.
 Output: {"language": "English", "english": "The clinic on Pine Street needs 18 blankets."}
 
 Post: Après la tempête, Jacmel a besoin de 25 tentes.
-Output: {"language": "French", "english": "After the storm, Jacmel needs 25 tents."}"""
+Output: {"language": "French", "english": "After the storm, Jacmel needs 25 tents."}
+
+Post: Elm Library의 8가구는 집이 침수되어 대피소가 필요합니다.
+Output: {"language": "Korean", "english": "8 households at Elm Library need shelter because their homes flooded."}"""
 
 output_format = """Return exactly one valid JSON object with these two keys:
 {"language": "language name in English", "english": "the complete English text"}

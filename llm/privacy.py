@@ -25,6 +25,7 @@ else:
     from utils import read_json
 
 PLACEHOLDERS = {"names": "[NAME]", "phones": "[PHONE]", "emails": "[EMAIL]"}
+FACILITY_SUFFIX = r"(?!\s+(?:bridge|clinic|hall|hospital|library|park|road|school|shelter|street)\b)"
 # The LLM sometimes lists these words as names. They are never names, so never hide them.
 NOT_NAMES = ["someone", "somebody", "anyone", "everyone", "nobody", "neighbor", "neighbors",
              "owner", "resident", "residents", "we", "they", "i", "me", "my"]
@@ -156,6 +157,8 @@ def redact(text):
             if not should_hide(item, key, text, answer["places"]):
                 continue
             pattern = r"(?<!\w)" + re.escape(item) + r"(?!\w)"
+            if key == "names":
+                pattern += FACILITY_SUFFIX
             redacted_text, count = re.subn(
                 pattern, PLACEHOLDERS[key], redacted_text, flags=re.IGNORECASE
             )

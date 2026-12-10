@@ -167,7 +167,7 @@ Outputs:
 
 - `data/posts.json`: internal processed messages and original sender/time/phone-location
   metadata, including repeats and messages needing review. Do not share it as the public report.
-- `data/report.txt`: draft report, grouped by named area and incident, with Needs/Damage
+- `data/report.txt`: draft report, grouped by named area and incident, with Needs, Damage, and Offers
   statements and incident-level counts and message IDs. Phone coordinates do not supply
   an incident's place name. Repeated headcounts are not added together.
 - `data/side_note.txt`: redacted extraordinary/unbelievable claims for human review,
@@ -191,5 +191,9 @@ python3 -m unittest discover -s tests -v
 The checker measures exact fixture grouping, routing, coverage, counts and obvious
 privacy leaks, not the full semantic correctness of the prose or the instructor's grade.
 The unit tests mock model responses and do not establish real-model accuracy.
+For a shorter regression run, use `python3 main.py --input data/ta_feedback_test.json --reset`.
+Expect one four-message Pine School incident with water, food, and blankets, separate Willow Lake
+and Juniper Lake medical requests, and a Birch Library offer of 20 folding cots. The last two
+messages belong in the side note.
 To try messages manually, run `python3 main.py`, enter messages, then enter `report`
 to save the two public output files. `quit` exits.

@@ -15,11 +15,19 @@ from llm.language import process_post
 from llm.privacy import redact
 from llm.report_writer import write_section
 from llm.sorter import sort_post
-from llm.triage import assess_message
+from llm.triage import OFFER_WORDS, assess_message
 from llm.utils import load_data, save_data, split_sentences, DATA_FOLDER
 
 UNKNOWN_AREA = 'PLACE NOT GIVEN'
 DRAFT = 'DRAFT situation report, for coordinator review. Not sent to anyone.'
+REPORT_PATTERNS = {
+    'needs': re.compile(r'\b(?:need|needs|needed|without|lack|trapped|missing|no clean|no safe|send|help)\b', re.I),
+    'damage': re.compile(r'\b(?:collapsed|flooded|damaged|destroyed|broke|broken|down|lost power|no power|'
+                         r'blocked|closed|buried|fell|fallen|landslides?|leak|out of power)\b', re.I),
+    'offers': OFFER_WORDS,
+}
+RESOURCE_WORDS = re.compile(r'\b(?:water|food|blankets?|shelter|insulin|medicine|oxygen|fuel|beds?|meals?|rides?)\b', re.I)
+DRINKING_WATER = re.compile(r'\b(?:(?:clean|safe|drinking|potable) +)+water\b', re.I)
 
 
 def validate_records(records):
@@ -99,71 +107,89 @@ def group_by_area(posts):
     return areas
 
 
+def resource_phrase(text):
+    words = re.findall(r'[^\W_]+', DRINKING_WATER.sub('water', text.casefold()))
+    return ' '.join(word.removesuffix('s') if len(word) > 3 else word for word in words)
+
+
+def states_offer(text, kind=None):
+    return bool(OFFER_WORDS.search(text)) or (kind == 'offer' and not REPORT_PATTERNS['needs'].search(text))
+
+
+def supplement_report(statements, group):
+    """Preserve source wording for missing quantities, supplies, and unreported offers."""
+    for post in group:
+        sentences = [sentence for sentence in split_sentences(post['text'])
+                     if not re.search(r'\b(?:call me|contact me|my name|email me)\b', sentence, re.I)]
+        for category, pattern in REPORT_PATTERNS.items():
+            for sentence in sentences:
+                is_offer = states_offer(sentence, post.get('kind') if len(sentences) == 1 else None)
+                if category == 'offers':
+                    if not is_offer:
+                        continue
+                elif not pattern.search(sentence) or (category == 'needs' and is_offer and post.get('kind') != 'request'):
+                    continue
+
+                quote = sentence
+                if category == 'damage':
+                    _, _, cause = sentence.partition(' because ')
+                    if pattern.search(cause):
+                        quote = cause[0].upper() + cause[1:]
+                published = ' '.join(statements[category])
+                missing_numbers = set(re.findall(r'\b\d+\b', quote)) - set(re.findall(r'\b\d+\b', published))
+                resources = []
+                if category != 'damage':
+                    resources = RESOURCE_WORDS.findall(quote)
+                    resources.extend(need for need in post.get('needs', [])
+                                     if isinstance(need, str) and need.casefold() in quote.casefold())
+                normalized_published = f' {resource_phrase(published)} '
+                missing_resources = any(
+                    f' {resource_phrase(term)} ' not in normalized_published
+                    for term in resources if resource_phrase(term)
+                )
+                if not published or missing_numbers or missing_resources:
+                    statements[category].append(quote)
+
+    if not any(statements.values()):
+        statements['report'] = [group[0]['text']]
+
+
 def build_report():
     posts=load_data('posts.json')
     lines=[DRAFT]
     for area, groups in group_by_area(posts).items():
         lines.extend(['',area])
         for group in groups:
-            # Each incident is summarized independently; every repeat remains evidence.
-            # Only the first message is summarized, so one incident gives one line, not one per repeat.
-            # Every message in the group is still used as evidence by Fact Checking below.
-            section=write_section(area,[group[0]['text']])
-            # A fluent summary must not drop a source quantity/location number.
-            # Use the first source as an extractive fallback instead of guessing it.
-            source_numbers = set(re.findall(r'\b\d+\b', group[0]['text']))
-            section_numbers = set(re.findall(r'\b\d+\b', section))
-            if not source_numbers <= section_numbers:
+            evidence = [{'id': post['id'], 'text': post['text']} for post in group]
+            try:
+                section = write_section(area, [post['text'] for post in evidence])
+            except ValueError:
                 section = ''
-            evidence=[{'id':p['id'],'text':p['text']} for p in group]
-            published = set()
-            for raw in re.split(r'\n|(?=\b(?:Needs|Damage):)', section):
-                raw=raw.strip().lstrip('- ').strip()
-                category,sep,body=raw.partition(':')
-                if not sep or category.lower() not in ('needs','damage'):
+            statements = {category: [] for category in REPORT_PATTERNS}
+            offer_sources = {post['id'] for post in group if states_offer(post['text'], post.get('kind'))}
+            for raw in re.split(r'\n|(?=\b(?:Needs|Damage|Offers):)', section, flags=re.I):
+                category, sep, body = raw.strip().lstrip('- ').partition(':')
+                category = category.strip().lower()
+                if not sep or category not in statements or not body.strip():
                     continue
-                checked=check_report(body.strip(),evidence)
+                try:
+                    checked = check_report(body.strip(), evidence)
+                except ValueError:
+                    continue
                 for claim in checked['claims']:
-                    if claim['status']!='supported':
+                    if claim['status'] != 'supported':
                         continue
-                    # Defense in depth: public outputs are re-redacted.
-                    safe=redact(claim['claim'])['redacted_text']
-                    ids=', '.join('#'+str(p['id']) for p in group)
-                    published.add(category.lower())
-                    noun = 'message' if len(group) == 1 else 'messages'
+                    if category == 'offers' and not (states_offer(claim['claim']) or offer_sources.intersection(claim['post_ids'])):
+                        continue
+                    statements[category].append(claim['claim'])
+
+            supplement_report(statements, group)
+            ids = ', '.join(f"#{post['id']}" for post in group)
+            noun = 'message' if len(group) == 1 else 'messages'
+            for category, claims in statements.items():
+                if claims:
+                    safe = redact(' '.join(dict.fromkeys(claims)))['redacted_text']
                     lines.append(f"{category.title()}: {safe} ({len(group)} {noun}: {ids})")
-            # Quote source evidence for a category the summary/checker omitted.
-            # This is a source claim, not an independently verified fact.
-            for category, pattern in (
-                ('damage', r'\b(?:collapsed|flooded|damaged|destroyed|broke|broken|down|lost power|no power|'
-                           r'blocked|closed|buried|fell|fallen|landslides?|leak|out of power)\b'),
-                ('needs', r'\b(?:need|needs|needed|without|lack|trapped|missing|no clean|no safe|send|help)\b'),
-            ):
-                if category in published:
-                    continue
-                for source in group:
-                    quotes = [sentence for sentence in split_sentences(source['text'])
-                              if re.search(pattern, sentence, re.I)
-                              and not re.search(r'\b(?:call me|contact me|my name|email me)\b', sentence, re.I)]
-                    if quotes:
-                        quote = quotes[0]
-                        if category == 'damage' and ' because ' in quote:
-                            cause = quote.split(' because ', 1)[1]
-                            if re.search(pattern, cause, re.I):
-                                quote = cause[0].upper() + cause[1:]
-                        safe = redact(quote)['redacted_text']
-                        ids = ', '.join('#'+str(p['id']) for p in group)
-                        noun = 'message' if len(group) == 1 else 'messages'
-                        lines.append(f"{category.title()}: {safe} ({len(group)} {noun}: {ids})")
-                        published.add(category)
-                        break
-            # Never drop an incident: if nothing above was written for it, quote its first message.
-            # Personal details are already hidden in the text.
-            if not published:
-                safe = redact(group[0]['text'])['redacted_text']
-                ids = ', '.join('#'+str(p['id']) for p in group)
-                noun = 'message' if len(group) == 1 else 'messages'
-                lines.append(f"Report: {safe} ({len(group)} {noun}: {ids})")
     return '\n'.join(lines)+'\n'
 
 
