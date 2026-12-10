@@ -1,0 +1,38 @@
+[
+  {
+    "time": "2027-01-12 09:00", "sender": "synthetic-01", "location": null,
+    "message": "The 12 families displaced by flooding at Pine School need drinking water."
+  },
+  {
+    "time": "2027-01-12 09:01", "sender": "synthetic-02", "location": null,
+    "message": "At Willow Lake, one adult needs oxygen within two hours."
+  },
+  {
+    "time": "2027-01-12 09:02", "sender": "synthetic-03", "location": null,
+    "message": "Update for the same 12 displaced families at Pine School: they also need food."
+  },
+  {
+    "time": "2027-01-12 09:03", "sender": "synthetic-04", "location": null,
+    "message": "At Juniper Lake, one adult needs oxygen within two hours."
+  },
+  {
+    "time": "2027-01-12 09:04", "sender": "synthetic-05", "location": null,
+    "message": "I can bring 20 folding cots to Birch Library for evacuees tonight."
+  },
+  {
+    "time": "2027-01-12 09:05", "sender": "synthetic-06", "location": null,
+    "message": "The same 12 displaced families at Pine School also need 20 blankets."
+  },
+  {
+    "time": "2027-01-12 09:06", "sender": "synthetic-07", "location": null,
+    "message": "Las mismas 12 familias desplazadas en Pine School todavía necesitan agua potable."
+  },
+  {
+    "time": "2027-01-12 09:07", "sender": "synthetic-08", "location": null,
+    "message": "Is the airport open for tourists this weekend?"
+  },
+  {
+    "time": "2027-01-12 09:08", "sender": "synthetic-09", "location": null,
+    "message": "Aliens used magic to teleport a building into the sea."
+  }
+]

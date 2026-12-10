@@ -35,15 +35,24 @@ Identify the post's language and translate it into clear English only when it is
 context = """Return the language name in English, for example "English", "Haitian Creole", "French", or "Urdu".
 If the post is already English, copy it exactly, character for character, into the english field.
 If the post is not English, translate its full meaning into English.
+Translate through the end of the message and preserve whether it ends with sentence punctuation.
 Never translate, correct, normalize, substitute, or omit a possible person or place name, even when its spelling looks unusual.
-Every number must stay exactly as written, including numbers in addresses, dates, quantities, and phone numbers.
+Keep digits exactly as written, including addresses, dates, quantities, and phone numbers.
+Translate spelled-out numbers into English, such as Spanish "doce" to "twelve".
+Keep each number attached to what it counts. A count of households or families remains a count of households or families.
 Do not explain the answer and do not add information that is not in the post."""
 
 examples = """Post: The clinic on Pine Street needs 18 blankets.
 Output: {"language": "English", "english": "The clinic on Pine Street needs 18 blankets."}
 
 Post: Après la tempête, Jacmel a besoin de 25 tentes.
-Output: {"language": "French", "english": "After the storm, Jacmel needs 25 tents."}"""
+Output: {"language": "French", "english": "After the storm, Jacmel needs 25 tents."}
+
+Post: Doce personas en Harbor Hall necesitan agua potable.
+Output: {"language": "Spanish", "english": "Twelve people at Harbor Hall need drinking water."}
+
+Post: Elm Library의 8가구는 집이 침수되어 대피소가 필요합니다.
+Output: {"language": "Korean", "english": "8 households at Elm Library need shelter because their homes flooded."}"""
 
 output_format = """Return exactly one valid JSON object with these two keys:
 {"language": "language name in English", "english": "the complete English text"}
@@ -54,6 +63,7 @@ ENGLISH_MARKERS = {
     "has", "have", "in", "is", "near", "need", "needs", "on", "please",
     "send", "the", "to", "we", "will", "with",
 }
+SENTENCE_END = re.compile(r"[.!?。！？]['\"’”）)]*\s*$")
 
 
 def build_prompt(post):
@@ -146,6 +156,9 @@ def process_post(post):
 
         language = language.strip()
         translated = language.lower() != "english" and not is_clearly_english(post)
+        if translated and SENTENCE_END.search(post) and not SENTENCE_END.search(english):
+            # The model can return valid JSON containing an unfinished translation.
+            continue
         if not translated:
             language = "English"
             english = post
