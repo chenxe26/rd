@@ -113,6 +113,8 @@ class RoutingTests(unittest.TestCase):
             result=find_duplicate('[NAME] reports the bridge at Elm Pass collapsed.','other','request',[],[earlier])
         self.assertEqual(result,{'duplicate_of':42})
         self.assertNotIn('[NAME]', model.call_args.kwargs['prompt'].split('<query>', 1)[1])
+        choices = model.call_args.kwargs['format']['properties']['duplicate_of']['anyOf']
+        self.assertEqual(choices, [{'type': 'integer', 'enum': [42]}, {'type': 'null'}])
 
     def test_shared_lake_word_cannot_create_candidate(self):
         earlier = {'id': 42, 'places': ['Willow Lake'], 'text': 'A patient at Willow Lake needs oxygen.'}

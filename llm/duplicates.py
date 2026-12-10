@@ -172,9 +172,9 @@ Earlier incidents: [{"id": 301, "text": "The bridge on Mill Road at Elm Pass col
 New message: "Another report of the same damage: the Mill Road bridge at Elm Pass is down."
 Output: {"reason": "Same bridge at Elm Pass; down and collapsed are the same damage.", "duplicate_of": 301}
 
-Earlier incidents: [{"id": 401, "text": "12 families displaced by flooding at Pine School need water."}]
-New message: "The same 12 displaced families at Pine School also need blankets."
-Output: {"reason": "Same group of 12 displaced families, with an additional need.", "duplicate_of": 401}"""
+Earlier incidents: [{"id": 401, "text": "7 displaced adults at Garden Pavilion need water."}]
+New message: "The same 7 displaced adults at Garden Pavilion also need blankets."
+Output: {"reason": "Same group of 7 displaced adults, with an additional need.", "duplicate_of": 401}"""
 
 
 def find_duplicate(text, need_type, kind, places, posts):
@@ -206,8 +206,17 @@ def find_duplicate(text, need_type, kind, places, posts):
 New message: {json.dumps(comparison_text(text), ensure_ascii=False)}
 Output:</query>"""
     ids = {p["id"] for p in candidates}
+    response_format = {
+        "type": "object",
+        "properties": {
+            "reason": {"type": "string"},
+            "duplicate_of": {"anyOf": [{"type": "integer", "enum": sorted(ids)}, {"type": "null"}]},
+        },
+        "required": ["reason", "duplicate_of"],
+        "additionalProperties": False,
+    }
     for _ in range(3):
-        output = ollama.generate(model="llama3.2", prompt=prompt, format="json",
+        output = ollama.generate(model="llama3.2", prompt=prompt, format=response_format,
                                  options={"num_predict": 200, "temperature": 0})
         result = read_json(output.response)
         if "duplicate_of" not in result:
