@@ -35,6 +35,7 @@ Identify the post's language and translate it into clear English only when it is
 context = """Return the language name in English, for example "English", "Haitian Creole", "French", or "Urdu".
 If the post is already English, copy it exactly, character for character, into the english field.
 If the post is not English, translate its full meaning into English.
+Translate through the end of the message and preserve whether it ends with sentence punctuation.
 Never translate, correct, normalize, substitute, or omit a possible person or place name, even when its spelling looks unusual.
 Every number must stay exactly as written, including numbers in addresses, dates, quantities, and phone numbers.
 Keep each number attached to what it counts. A count of households or families remains a count of households or families.
@@ -58,6 +59,7 @@ ENGLISH_MARKERS = {
     "has", "have", "in", "is", "near", "need", "needs", "on", "please",
     "send", "the", "to", "we", "will", "with",
 }
+SENTENCE_END = re.compile(r"[.!?。！？]['\"’”）)]*\s*$")
 
 
 def build_prompt(post):
@@ -150,6 +152,9 @@ def process_post(post):
 
         language = language.strip()
         translated = language.lower() != "english" and not is_clearly_english(post)
+        if translated and SENTENCE_END.search(post) and not SENTENCE_END.search(english):
+            # The model can return valid JSON containing an unfinished translation.
+            continue
         if not translated:
             language = "English"
             english = post

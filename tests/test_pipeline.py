@@ -172,5 +172,15 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(result['redacted_text'],
                          'À Lincoln School, 12 familles ont besoin d’un abri. Contact: [NAME].')
 
+    def test_unfinished_translation_is_retried(self):
+        from llm.language import process_post
+        complete = 'We are 12 families at Pine School and need drinking water.'
+        responses = [SimpleNamespace(response=json.dumps({'language': 'Spanish', 'english': text}))
+                     for text in ('We are 12 families at Pine School and', complete)]
+        with patch('llm.language.ollama.generate', side_effect=responses) as model:
+            result = process_post('En Pine School somos 12 familias y necesitamos agua potable.')
+        self.assertEqual(result['english'], complete)
+        self.assertEqual(model.call_count, 2)
+
 if __name__ == '__main__':
     unittest.main()
