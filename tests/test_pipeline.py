@@ -109,9 +109,10 @@ class RoutingTests(unittest.TestCase):
     def test_duplicate_uses_real_id_despite_different_labels(self):
         earlier = {'id': 42, 'duplicate_of': None, 'need_type': 'infrastructure', 'kind': 'report',
                    'places': ['Elm Pass'], 'text': 'The bridge at Elm Pass is down.'}
-        with patch('llm.duplicates.ollama.generate',return_value=SimpleNamespace(response='{"duplicate_of":42,"reason":"same bridge"}')):
-            result=find_duplicate('The bridge at Elm Pass collapsed.','other','request',[],[earlier])
+        with patch('llm.duplicates.ollama.generate',return_value=SimpleNamespace(response='{"duplicate_of":42,"reason":"same bridge"}')) as model:
+            result=find_duplicate('[NAME] reports the bridge at Elm Pass collapsed.','other','request',[],[earlier])
         self.assertEqual(result,{'duplicate_of':42})
+        self.assertNotIn('[NAME]', model.call_args.kwargs['prompt'].split('<query>', 1)[1])
 
     def test_shared_lake_word_cannot_create_candidate(self):
         earlier = {'id': 42, 'places': ['Willow Lake'], 'text': 'A patient at Willow Lake needs oxygen.'}
@@ -129,7 +130,7 @@ class RoutingTests(unittest.TestCase):
     def test_same_affected_group_can_add_a_different_supply_quantity(self):
         posts = [{'id': 1, 'places': ['Pine School'], 'text': '12 displaced families at Pine School need water.'},
                  {'id': 2, 'places': ['Pine School'], 'text': '12 students at Pine School need a ride.'}]
-        update = 'The same 12 displaced families at Pine School also need 20 blankets.'
+        update = 'The same twelve displaced families at Pine School also need 20 blankets.'
         with patch('llm.duplicates.ollama.generate') as model:
             result = find_duplicate(update, 'shelter', 'request', ['Pine School'], posts)
         self.assertEqual(result, {'duplicate_of': 1})
@@ -149,6 +150,15 @@ class RoutingTests(unittest.TestCase):
         with patch('llm.triage.ollama.generate', return_value=SimpleNamespace(response='{"status":"unusual"}')) as model:
             self.assertEqual(assess_message('Free rides for evacuees at Birch Library.')['status'], 'regular')
         self.assertIn('Free hot meals', model.call_args.kwargs['prompt'])
+
+    def test_ordinary_aid_requires_confirmation_before_extraordinary_routing(self):
+        from llm.triage import assess_message
+        for confirmed in (False, True):
+            responses = [SimpleNamespace(response='{"status":"unbelievable"}'),
+                         SimpleNamespace(response=json.dumps({'extraordinary': confirmed}))]
+            with self.subTest(confirmed=confirmed), patch('llm.triage.ollama.generate', side_effect=responses):
+                status = assess_message('Please send drinking water.')['status']
+            self.assertEqual(status, 'unbelievable' if confirmed else 'regular')
 
     def test_report_writer_uses_chat_for_all_messages(self):
         messages = ['We need food here.', 'The same families also need blankets.']

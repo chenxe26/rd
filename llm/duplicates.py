@@ -45,14 +45,26 @@ PLACE_TYPES = set(
 PLACE_QUALIFIERS = PLACE_TYPES | set("the north south east west upper lower old new".split())
 ADDRESS_SEPARATORS = re.compile(r"\b(?:at|in|on|near|by|of)\b")
 PLACE_ABBREVIATIONS = {"rd": "road", "st": "street", "ave": "avenue", "hwy": "highway"}
+SMALL_COUNTS = {
+    word: str(count) for count, word in enumerate(
+        "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+        "fifteen sixteen seventeen eighteen nineteen twenty".split()
+    )
+}
+COMPOUND_COUNT_PREFIX = "".join(
+    rf"(?<!{word} )(?<!{word}-)" for word in
+    "twenty thirty forty fifty sixty seventy eighty ninety hundred thousand and".split()
+)
 COHORT = re.compile(
-    r"\b(?:(same)\s+)?(\d+)\s+(?:(?:displaced|evacuated|stranded|trapped|affected|injured)\s+)*"
+    COMPOUND_COUNT_PREFIX + r"\b(?:(same)\s+)?(\d+|" + "|".join(SMALL_COUNTS) + r")\s+"
+    r"(?:(?:displaced|evacuated|stranded|trapped|affected|injured)\s+)*"
     r"(families|households|people|residents|adults|children|evacuees)\b", re.I
 )
+PRIVATE_PLACEHOLDERS = re.compile(r"\[(?:NAME|PHONE|EMAIL)\]", re.I)
 
 
 def normalized_words(text):
-    text = re.sub(r"\[(?:NAME|PHONE|EMAIL)\]", " ", text, flags=re.I)
+    text = PRIVATE_PLACEHOLDERS.sub(" ", text)
     text = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", text)
     text = re.sub(r"['’]s\b", "", text, flags=re.I)
     folded = unicodedata.normalize("NFKD", text.casefold())
@@ -107,10 +119,19 @@ def shares_place(new_text, new_places, old_post):
 
 def affected_groups(text, explicit_update=False):
     return {
-        (count, "families" if unit.lower() == "households" else unit.lower())
+        (SMALL_COUNTS.get(count.lower(), count), "families" if unit.lower() == "households" else unit.lower())
         for same, count, unit in COHORT.findall(text)
         if same or not explicit_update
     }
+
+
+def comparison_text(text):
+    def standardize_count(match):
+        count = match[2]
+        start, end = match.start(2) - match.start(), match.end(2) - match.start()
+        return match[0][:start] + SMALL_COUNTS.get(count.lower(), count) + match[0][end:]
+
+    return COHORT.sub(standardize_count, PRIVATE_PLACEHOLDERS.sub(" ", text)).strip()
 
 
 instruction = """Decide whether a new disaster message describes EXACTLY the same incident as one earlier incident.
@@ -176,12 +197,13 @@ def find_duplicate(text, need_type, kind, places, posts):
         return {"duplicate_of": matching_groups[0]["id"]}
 
     # Meaning check by the LLM, on the candidates only.
-    earlier = json.dumps([{"id": p["id"], "text": p["text"]} for p in candidates], ensure_ascii=False)
+    earlier = json.dumps([{"id": p["id"], "text": comparison_text(p["text"])}
+                          for p in candidates], ensure_ascii=False)
     prompt = f"""<instruction>{instruction}</instruction>
 <context>{context}</context>
 <examples>{examples}</examples>
 <query>Earlier incidents: {earlier}
-New message: {json.dumps(text, ensure_ascii=False)}
+New message: {json.dumps(comparison_text(text), ensure_ascii=False)}
 Output:</query>"""
     ids = {p["id"] for p in candidates}
     for _ in range(3):
