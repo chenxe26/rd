@@ -259,7 +259,7 @@
   <div class="tabs"><button class="tab" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab active" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div>
 </div>
 <div class="view appview" id="view-detail"><div class="scroll"><div class="detail-hero"><div class="detail-nav"><button class="round-btn" id="detail-back" aria-label="Back to alerts"><svg class="icon"><use href="#i-arrow"/></svg></button><h3>Incident details</h3><div class="spacer"></div></div><div class="hero-info"><span class="pill"><span class="dot"></span><span id="detail-priority"></span></span><h2 id="detail-title"></h2><p id="detail-subtitle">Reported incident · Information has not been independently verified.</p></div><div class="distance-card"><div><div class="title">APPROXIMATE DISTANCE</div><div class="subtext"><svg class="icon" style="display:inline-block;vertical-align:middle"><use href="#i-pin"/></svg> From Seattle Center (demo)</div><div class="hint" id="distance-reference"></div></div><div style="text-align:right"><div class="distance-number" id="distance-value"></div><div class="hint" id="distance-accuracy"></div></div></div></div><div class="detail-content"><h3 class="section-title">What we know</h3><div class="info-card"><div class="label">Situation summary</div><p id="summary-text"></p></div><div class="info-card"><div class="label">Reported needs</div><div id="needs-box"></div></div><div class="info-card"><div class="label">Reported damage</div><div id="damage-box"></div></div><div class="info-card" id="offers-card" hidden><div class="label">Assistance offered</div><div id="offers-box"></div></div><div class="info-card"><div class="label">Report information</div><div class="evidence-row" style="margin-top:0;padding-top:0;border:0"><span id="report-count"></span><span id="updated-label"></span></div><p class="subtle-note" id="first-reported" style="margin-top:10px" hidden></p></div><p class="subtle-note" style="margin:5px 0 17px"><svg class="icon" style="display:inline-block;vertical-align:middle;width:12px"><use href="#i-info"/></svg> These are unverified reports, not official emergency guidance. Absence of damage reports does not mean an area is safe.</p><button class="large-cta" id="ask-assistant"><svg class="icon"><use href="#i-spark"/></svg> Ask about this incident <svg class="icon"><use href="#i-chevron"/></svg></button></div></div><div class="tabs"><button class="tab active" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
-<div class="view chatview" id="view-chat"><div class="chat-header"><button class="round-btn" id="chat-back" aria-label="Back to incident"><svg class="icon"><use href="#i-arrow"/></svg></button><div class="title"><h3>Ask ReliefDesk</h3><p id="chat-header-sub">Incident-specific information</p></div><button class="round-btn" id="clear-chat" title="Clear conversation"><svg class="icon"><use href="#i-refresh"/></svg></button></div><div class="chat-context"><div class="context-chip"><svg class="icon"><use href="#i-shield"/></svg><span>Evidence-grounded demo · No external data access</span></div></div><div class="chat-main" id="chat-main"><div class="chat-messages" id="chat-messages"></div></div><div class="suggestions" id="suggestions"><button class="suggestion" data-question="What help is needed?">What help is needed?</button><button class="suggestion" data-question="Where was this reported?">Where is it?</button><button class="suggestion" data-question="How far away is it?">Distance from me</button><button class="suggestion" data-question="Is it safe there?">Is it safe?</button></div><form class="chat-compose" id="chat-form"><input id="chat-input" autocomplete="off" maxlength="220" placeholder="Ask about this incident…" aria-label="Ask a question"/><button type="submit" aria-label="Send question"><svg class="icon"><use href="#i-send"/></svg></button></form><div class="tabs"><button class="tab" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab active" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
+<div class="view chatview" id="view-chat"><div class="chat-header"><button class="round-btn" id="chat-back" aria-label="Back to incident"><svg class="icon"><use href="#i-arrow"/></svg></button><div class="title"><h3>Ask ReliefDesk</h3><p id="chat-header-sub">Incident-specific information</p></div><button class="round-btn" id="clear-chat" title="Clear conversation"><svg class="icon"><use href="#i-refresh"/></svg></button></div><div class="chat-context"><div class="context-chip"><svg class="icon"><use href="#i-shield"/></svg><span id="chat-mode-label">Offline demo · Ollama not connected</span></div></div><div class="chat-main" id="chat-main"><div class="chat-messages" id="chat-messages"></div></div><div class="suggestions" id="suggestions"><button class="suggestion" data-question="What help is needed?">What help is needed?</button><button class="suggestion" data-question="Where was this reported?">Where is it?</button><button class="suggestion" data-question="How far away is it?">Distance from me</button><button class="suggestion" data-question="Is it safe there?">Is it safe?</button></div><form class="chat-compose" id="chat-form"><input id="chat-input" autocomplete="off" maxlength="220" placeholder="Ask about this incident…" aria-label="Ask a question"/><button type="submit" aria-label="Send question"><svg class="icon"><use href="#i-send"/></svg></button></form><div class="tabs"><button class="tab" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab active" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
 <div class="toast" id="toast" aria-live="polite"></div><div class="home-indicator"></div></div></section>
 <aside class="side demo-panel"><div><div class="eyebrow">Interactive controls</div><h2 style="margin:11px 0 2px;font-size:24px;letter-spacing:-.04em">Try the flow</h2><div class="actions"><button class="action-btn primary" id="trigger-right">Show notification</button><button class="action-btn" id="reset-right">Reset</button></div><div class="switch-row"><button id="coordinates-switch" class="switch on" role="switch" aria-checked="true" aria-label="Use demo viewer location"></button>Use demo viewer location</div><div class="tip"><b>How to test</b><br>Start on the simulated phone Home Screen. Trigger the notification, open the incident, then ask factual and out-of-scope questions. Use Report to describe a local incident and review your own demo submissions. <b>Live alert:</b> open this page in a second tab, submit a report in one tab, and the other tab shows a pop-up. This browser demo uses a deterministic evidence lookup; it does not call Ollama.</div></div><div><div class="metrics"><div class="metric"><b id="incident-count"></b><small>Phase 2 incidents</small></div><div class="metric"><b>0</b><small>External APIs required</small></div></div><div class="legend"><span id="incident-data-note"></span> No live incident feed, real push notifications, or user geolocation is used.</div><div class="desktop-footer">Inspired by Apple's iOS 26 HIG / Liquid Glass. Independent web prototype, not an Apple native component library.</div></div></aside>
 </div>
@@ -535,6 +535,10 @@ const fixtureMode = incidentSource === 'fixture';
 const incidentSourceLabel = fixtureMode ? 'Phase 2 test examples' : 'Processed ReliefDesk reports';
 let current=incidents[0], filter='all', detailSource='alerts', chatSource='detail', coordAvailable=true, noticeTimeout=null,toastTimeout=null, chatHistory=[];
 let intakePanel='submit', demoSubmissions=[];
+let localChatBackend = false;
+let chatRequestPending = false;
+let chatRequestVersion = 0;
+let connectedDataSource = 'offline';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 function icon(name,style=''){return `<svg class="icon" style="${style}" aria-hidden="true"><use href="#i-${name}"/></svg>`}
 function kmBetween(a,b){const R=6371,toRad=x=>x*Math.PI/180,dlat=toRad(b.lat-a.lat),dlng=toRad(b.lng-a.lng);const h=Math.sin(dlat/2)**2+Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dlng/2)**2;return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
@@ -638,7 +642,7 @@ function openDetail(id, source = 'alerts') {
   hideNotification();
   $('#detail-title').textContent = current.type + ' · ' + current.name;
   $('#detail-priority').textContent = current.priority.toUpperCase() + ' PRIORITY';
-  $('#detail-subtitle').textContent = (current.live ? 'New community report · not yet processed by Phase 2' : incidentSourceLabel) + ' · Unverified';
+  $('#detail-subtitle').textContent = (current.live ? 'New community report · not yet processed by Phase 2' : (localChatBackend && connectedDataSource === 'synthetic_demo' ? 'Synthetic example incident' : incidentSourceLabel)) + ' · Unverified';
   renderDistance(current);
   $('#summary-text').textContent = current.summary;
   $('#report-count').textContent = reportCount(current);
@@ -653,12 +657,14 @@ function openDetail(id, source = 'alerts') {
   const offers = current.offers ?? [];
   $('#offers-card').hidden = !offers.length;
   fillRows('#offers-box', offers, '');
+  chatRequestVersion++;
+  chatRequestPending = false;
   chatHistory = [];
   renderChat();
   navigate('detail');
 }
-function initialAssistant(){return `You can ask me about the reported needs, damage, location, distance, and report count for ${current.name}. I only use the available demo incident records.`}
-function renderChat(){if(!chatHistory.length)chatHistory=[{role:'assistant',text:initialAssistant(),source:'Incident '+current.id}];$('#chat-header-sub').textContent=current.name+' · '+reportCount(current);const outer=$('#chat-messages');outer.innerHTML='';chatHistory.forEach(m=>{const line=document.createElement('div');line.className='chat-line '+m.role;if(m.role==='assistant'){const a=document.createElement('div');a.className='avatar';a.innerHTML=icon('spark');line.append(a)}const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=m.text;if(m.source){const s=document.createElement('div');s.className='source';s.textContent=m.source;bubble.append(s)}line.append(bubble);outer.append(line)});scrollChat()}
+function initialAssistant(){return `Ask me about the available needs, damage, offers, location and report count for ${current.name}. These are unverified community reports, not official emergency guidance.`}
+function renderChat(){if(!chatHistory.length)chatHistory=[{role:'assistant',text:initialAssistant(),source:'Information from unverified reports'}];$('#chat-header-sub').textContent=current.name+' · '+reportCount(current);const outer=$('#chat-messages');outer.innerHTML='';chatHistory.forEach(m=>{const line=document.createElement('div');line.className='chat-line '+m.role;if(m.role==='assistant'){const a=document.createElement('div');a.className='avatar';a.innerHTML=icon('spark');line.append(a)}const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=m.text;if(m.source){const s=document.createElement('div');s.className='source';s.textContent=m.source;bubble.append(s)}line.append(bubble);outer.append(line)});scrollChat()}
 function scrollChat(){requestAnimationFrame(()=>{const c=$('#chat-main');c.scrollTop=c.scrollHeight})}
 function answerQuestion(q,item){const query=q.toLowerCase();const evidence='Evidence: '+sourceMessages(item)+' · '+reportCount(item);const insufficient='The available reports do not contain enough verified information to answer that. I cannot infer details that were not reported.';const includes=(...words)=>words.some(w=>query.includes(w));
  if(includes('safe','danger','evacuat','escape','should i go','risk to me','which route','safe route','where should','what should i do')) return {text:'I cannot determine whether this area is safe or recommend an evacuation route from these reports. Please follow instructions from local emergency authorities.',source:'Safety status not established'};
@@ -682,7 +688,130 @@ function answerQuestion(q,item){const query=q.toLowerCase();const evidence='Evid
  if(includes('happened','summary','tell me','about','what is this','incident','situation'))return {text:item.summary,source:evidence};
  return {text:'I can help with the available details of this incident: reported needs, damage, area, approximate distance and report count. '+insufficient,source:'Question outside the current report data'};
 }
-function ask(q){const value=(q||'').trim();if(!value)return;chatHistory.push({role:'user',text:value});chatHistory.push({role:'assistant',...answerQuestion(value,current)});renderChat();}
+function adaptBackendIncident(item) {
+  // Only display already-screened fields returned by the local Python service.
+  const ids = Array.isArray(item.ids) ? item.ids : [];
+  const count = Number.isSafeInteger(item.count) && item.count > 0 ? item.count : 1;
+  const numbers = ids.map(id => Number(String(id).replace(/^#/, '')))
+    .filter(number => Number.isSafeInteger(number) && number > 0);
+  return {
+    id: String(item.id), name: String(item.name || 'Place not given'),
+    type: String(item.type || 'Community incident report'),
+    priority: ['high','medium','low'].includes(item.priority) ? item.priority : 'medium',
+    summary: String(item.summary || 'Details are limited'),
+    needs: Array.isArray(item.needs) ? item.needs : [],
+    damage: Array.isArray(item.damage) ? item.damage : [],
+    offers: Array.isArray(item.offers) ? item.offers : [],
+    messageNumbers: numbers.length === count ? numbers : Array.from({length: Math.min(count,100)},(_,i) => i+1),
+    latestReport: String(item.updated || 'Time unavailable'),
+    firstReported: '',
+    // Phase 2 reporter-device coordinates are not verified disaster sites.
+    location: null
+  };
+}
+
+async function checkLocalChatBackend() {
+  try {
+    const statusResponse = await fetch('/api/status', {cache:'no-store'});
+    if (!statusResponse.ok) throw new Error('Local Python server unavailable');
+    const status = await statusResponse.json();
+    if (status.chat_api !== 'ollama.chat') throw new Error('Not a supported chat server');
+    const catalogResponse = await fetch('/api/incidents', {cache:'no-store'});
+    if (!catalogResponse.ok) throw new Error('Unable to read local incidents');
+    const catalog = await catalogResponse.json();
+    if (!Array.isArray(catalog.incidents) || !catalog.incidents.length)
+      throw new Error('No incident records');
+    if (catalog.data_source === 'phase2_processed' || catalog.data_source === 'synthetic_demo') {
+      // Replace the static snapshot only when the backend has a processed run.
+      const adapted = catalog.incidents.map(adaptBackendIncident);
+      const existingLive = incidents.filter(item => item.live);
+      const oldId = current?.id;
+      // Preserve the shared array so teammate cross-tab events keep working.
+      incidents.splice(0, incidents.length, ...adapted, ...existingLive);
+      current = incidents.find(item => item.id === oldId) || incidents[0];
+    } else if (catalog.data_source !== 'phase2_snapshot') {
+      throw new Error('Unexpected incident source');
+    }
+    // For phase2_snapshot, leave the teammate's embedded incidents untouched.
+    // chat_server.py reads exactly the same public snapshot (same post-N IDs).
+    localChatBackend = true;
+    connectedDataSource = catalog.data_source;
+    chatRequestVersion++;
+    chatRequestPending = false;
+    chatHistory = [];
+    renderAlerts(); renderChat();
+    $('#incident-count').textContent = incidents.length;
+    if (connectedDataSource === 'phase2_processed') {
+      $('#incident-source').textContent = 'Processed Phase 2 incidents';
+    }
+    $('#incident-data-note').textContent = 'Questions are handled by local Ollama. Incident claims are not independently verified.';
+    $('#chat-mode-label').textContent = connectedDataSource === 'phase2_snapshot'
+      ? 'Local Ollama chat · Phase 2 event snapshot'
+      : connectedDataSource === 'phase2_processed'
+      ? 'Local Ollama chat · Phase 2 processed records'
+      : 'Local Ollama chat · synthetic test records';
+  } catch (error) {
+    localChatBackend = false;
+    $('#chat-mode-label').textContent = 'Offline demo · Ollama not connected';
+  }
+}
+
+async function ask(q) {
+  const value = String(q || '').trim();
+  if (!value) return;
+  if (chatRequestPending) {
+    showToast('Please finish the current question first');
+    return;
+  }
+  chatHistory.push({role:'user', text:value});
+  if (!localChatBackend) {
+    const simulated = answerQuestion(value, current);
+    chatHistory.push({role:'assistant', text:simulated.text,
+                      source:'Offline simulation · Not Ollama'});
+    renderChat();
+    return;
+  }
+  if (current.live) {
+    chatHistory.push({role:'assistant',
+      text:'This newly submitted report has not yet been processed by Phase 2. The AI assistant cannot confirm its details until processing is complete.',
+      source:'Awaiting processed evidence'});
+    renderChat();
+    return;
+  }
+  const incidentId = current.id;
+  const version = ++chatRequestVersion;
+  const pending = {role:'assistant', text:'Checking the available incident information…',
+                   source:'Local Ollama · checking processed evidence'};
+  chatHistory.push(pending);
+  chatRequestPending = true;
+  renderChat();
+  try {
+    const result = await fetch('/api/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        incident_id:incidentId,
+        question:value,
+        coordinates_available:coordAvailable
+      })
+    });
+    const body = await result.json();
+    if (version !== chatRequestVersion || current.id !== incidentId) return;
+    if (!result.ok) throw new Error(body.error || 'Unable to answer now');
+    pending.text = String(body.answer || 'No supported answer is available.');
+    // Do not display source-message IDs or other internal metadata to residents.
+    pending.source = 'Unverified incident records · Ollama intent: ' + String(body.intent || 'unknown');
+  } catch (error) {
+    if (version !== chatRequestVersion) return;
+    pending.text = 'The local assistant is unavailable: ' + error.message;
+    pending.source = 'No AI answer was substituted';
+  } finally {
+    if (version === chatRequestVersion) {
+      chatRequestPending = false;
+      renderChat();
+    }
+  }
+}
 
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
@@ -838,15 +967,15 @@ function setViewerLocation(available) {
 function resetDemo(){
  setViewerLocation(true);
  demoSubmissions=[];removeLiveIncidents();resetIntakeForm();renderIncoming();
- filter='all';$$('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter==='all'));renderAlerts();hideNotification();chatHistory=[];current=incidents[0];navigate('home');showToast('Demo reset · trigger an alert or submit a report');
+ filter='all';$$('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter==='all'));renderAlerts();hideNotification();chatRequestVersion++;chatRequestPending=false;chatHistory=[];current=incidents[0];navigate('home');showToast('Demo reset · trigger an alert or submit a report');
 }
-$('#reset-left').onclick=resetDemo;$('#reset-right').onclick=resetDemo;$('#trigger-left').onclick=()=>showNotification();$('#trigger-right').onclick=()=>showNotification();$('#notification').onclick=()=>openDetail(notifiedId||incidents[0].id);$('#notification').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(notifiedId||incidents[0].id)}};$('#dismiss-notif').onclick=e=>{e.stopPropagation();hideNotification();showToast('Alert dismissed · it remains in the app')};$('#open-relief').onclick=()=>{hideNotification();navigate('alerts')};$$('[data-other]').forEach(b=>b.onclick=()=>navigate('otherapp'));$('#otherapp-back').onclick=()=>navigate('home');$('#otherapp-trigger').onclick=showNotification;$('#otherapp-action').onclick=showNotification;$('#home-from-alerts').onclick=()=>navigate('home');$('#detail-back').onclick=()=>navigate(detailSource);$('#chat-back').onclick=()=>navigate(chatSource);$('#ask-assistant').onclick=()=>{chatSource='detail';chatHistory=[];renderChat();navigate('chat')};$('#clear-chat').onclick=()=>{chatHistory=[];renderChat();showToast('Conversation cleared')};$$('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;if(target==='chat'){chatSource=document.querySelector('#view-reports.active')?'reports':'detail';chatHistory=[];renderChat();navigate('chat')}else if(target==='reports'){navigate('reports')}else navigate('alerts')});$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAlerts()});$$('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));$('#chat-form').onsubmit=e=>{e.preventDefault();const el=$('#chat-input');const v=el.value;el.value='';ask(v)};$('#coordinates-switch').onclick=()=>{setViewerLocation(!coordAvailable);renderDistance(current);renderAlerts();showToast(coordAvailable?'Demo viewer location enabled':'Demo viewer location turned off')};$('#incident-count').textContent = incidents.length;
+$('#reset-left').onclick=resetDemo;$('#reset-right').onclick=resetDemo;$('#trigger-left').onclick=()=>showNotification();$('#trigger-right').onclick=()=>showNotification();$('#notification').onclick=()=>openDetail(notifiedId||incidents[0].id);$('#notification').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(notifiedId||incidents[0].id)}};$('#dismiss-notif').onclick=e=>{e.stopPropagation();hideNotification();showToast('Alert dismissed · it remains in the app')};$('#open-relief').onclick=()=>{hideNotification();navigate('alerts')};$$('[data-other]').forEach(b=>b.onclick=()=>navigate('otherapp'));$('#otherapp-back').onclick=()=>navigate('home');$('#otherapp-trigger').onclick=showNotification;$('#otherapp-action').onclick=showNotification;$('#home-from-alerts').onclick=()=>navigate('home');$('#detail-back').onclick=()=>navigate(detailSource);$('#chat-back').onclick=()=>navigate(chatSource);$('#ask-assistant').onclick=()=>{chatSource='detail';chatRequestVersion++;chatRequestPending=false;chatHistory=[];renderChat();navigate('chat')};$('#clear-chat').onclick=()=>{chatRequestVersion++;chatRequestPending=false;chatHistory=[];renderChat();showToast('Conversation cleared')};$$('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;if(target==='chat'){chatSource=document.querySelector('#view-reports.active')?'reports':'detail';chatRequestVersion++;chatRequestPending=false;chatHistory=[];renderChat();navigate('chat')}else if(target==='reports'){navigate('reports')}else navigate('alerts')});$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAlerts()});$$('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));$('#chat-form').onsubmit=e=>{e.preventDefault();const el=$('#chat-input');const v=el.value;el.value='';ask(v)};$('#coordinates-switch').onclick=()=>{setViewerLocation(!coordAvailable);renderDistance(current);renderAlerts();showToast(coordAvailable?'Demo viewer location enabled':'Demo viewer location turned off')};$('#incident-count').textContent = incidents.length;
 $('#incident-source').textContent = incidentSourceLabel;
 $('#incident-data-note').textContent = fixtureMode
   ? 'Test scenarios are synthetic, with demo priority labels and distances from a simulated position.'
   : incidents.some(incident => incident.location)
    ? 'Distances use test reporting-device coordinates or a labeled demo reporting point when coordinates are missing.'
    : 'This snapshot uses the processed situation report and post IDs.';
-renderAlerts();renderIncoming();renderChat();setTimeout(()=>showNotification(),950);
+renderAlerts();renderIncoming();renderChat();checkLocalChatBackend();setTimeout(()=>showNotification(),950);
 </script>
 </body></html>

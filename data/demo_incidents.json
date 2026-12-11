@@ -1,0 +1,35 @@
+{
+  "rd-101": {
+    "name": "Delmas 60",
+    "type": "Water shortage",
+    "summary": "Residents report a shortage of clean water. A message describes 200 families affected in Delmas 60.",
+    "needs": ["Clean drinking water for 200 families"],
+    "damage": [],
+    "report_count": 12,
+    "example_source_ids": ["#3", "#5", "#8", "#11"],
+    "updated": "5 min ago",
+    "reporter_location": {"latitude": 18.5583, "longitude": -72.3072, "accuracy_m": 800}
+  },
+  "rd-102": {
+    "name": "Jacmel",
+    "type": "Bridge damage",
+    "summary": "A bridge near Jacmel has been reported damaged. The extent of damage has not been independently confirmed.",
+    "needs": [],
+    "damage": ["A bridge was reported damaged"],
+    "report_count": 4,
+    "example_source_ids": ["#14", "#17"],
+    "updated": "12 min ago",
+    "reporter_location": null
+  },
+  "rd-103": {
+    "name": "Carrefour",
+    "type": "Medical supplies needed",
+    "summary": "A clinic in Carrefour reports an urgent need for additional medical supplies.",
+    "needs": ["Medical supplies for a local clinic"],
+    "damage": [],
+    "report_count": 3,
+    "example_source_ids": ["#21", "#22"],
+    "updated": "22 min ago",
+    "reporter_location": {"latitude": 18.536, "longitude": -72.396, "accuracy_m": 1200}
+  }
+}
