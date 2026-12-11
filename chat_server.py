@@ -234,6 +234,59 @@ def phase2_incidents_from_posts(posts):
     return incidents
 
 
+def snapshot_incidents_from_html():
+    """Read only the team's already published, processed test-event snapshot.
+
+    This trusted repo file holds display data, not raw messages. We never
+    access sender fields or expose reporter-device locations through chat.
+    """
+    if not INDEX_FILE.exists():
+        return {}
+    page = INDEX_FILE.read_text(encoding="utf-8")
+    block = re.search(
+        r"// BEGIN PHASE 2 INCIDENT DATA\s*const incidentSource\s*=\s*[^;]*;"
+        r"[\s\S]*?const incidents\s*=\s*(\[[\s\S]*?\]);\s*// END PHASE 2 INCIDENT DATA",
+        page,
+    )
+    if not block:
+        return {}
+    rows = json.loads(block.group(1))
+    if not isinstance(rows, list):
+        return {}
+    incidents = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        key = row.get("id")
+        if not isinstance(key, str) or not re.fullmatch(r"post-[1-9]\d*", key) or key in incidents:
+            continue
+        # Use only fields intended for the public frontend and screen them again.
+        public = lambda value, limit=900: _limited_text(value, limit)
+        needs = [safe for x in row.get("needs", []) if isinstance(x, str)
+                 if (safe := public(x))][:12]
+        damage = [safe for x in row.get("damage", []) if isinstance(x, str)
+                  if (safe := public(x))][:12]
+        offers = [safe for x in row.get("offers", []) if isinstance(x, str)
+                  if (safe := public(x))][:12]
+        raw_ids = row.get("messageNumbers", [])
+        msg_ids = [n for n in raw_ids if type(n) is int and 0 < n <= 1000000] if isinstance(raw_ids, list) else []
+        if not msg_ids:
+            continue
+        incident_type = public(row.get("type"), 120) or "Community incident report"
+        name = public(row.get("name"), 140) or "Place not given"
+        summary = public(row.get("summary"), 1500) or "Community incident reported. Details are limited."
+        priority = row.get("priority") if row.get("priority") in ("high", "medium", "low") else "medium"
+        incidents[key] = {
+            "name": name, "type": incident_type, "summary": summary,
+            "needs": needs, "damage": damage, "offers": offers, "amounts": [],
+            "report_count": len(msg_ids), "example_source_ids": [f"#{n}" for n in msg_ids[:25]],
+            "updated": public(row.get("latestReport"), 60) or "Not provided",
+            "reporter_location": None, "record_source": "phase2",
+            "priority": priority, "category": "General",
+        }
+    return incidents
+
+
 def load_incident_catalog():
     """Return (incident mapping, mode), rereading posts after each request.
 
@@ -245,6 +298,9 @@ def load_incident_catalog():
         phase2 = phase2_incidents_from_posts(posts)
         if phase2:
             return phase2, "phase2_processed"
+    snapshot = snapshot_incidents_from_html()
+    if snapshot:
+        return snapshot, "phase2_snapshot"
     demo = json.loads(DEMO_DATA.read_text(encoding="utf-8"))
     return demo, "synthetic_demo"
 

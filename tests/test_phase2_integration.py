@@ -71,13 +71,13 @@ class TestPhase2Integration(unittest.TestCase):
         answer = server.answer_from_evidence("p2-3", "people", incidents=catalog)
         self.assertIn("not contain enough information", answer["answer"])
 
-    def test_status_falls_back_to_demo_only_with_no_regular_posts(self):
+    def test_status_falls_back_to_snapshot_with_no_regular_posts(self):
         with TemporaryDirectory() as d:
             path = Path(d) / "posts.json"
             path.write_text(json.dumps([POSTS[3]]))
             with patch.object(server, "POSTS_FILE", path):
                 _, mode = server.load_incident_catalog()
-                self.assertEqual(mode, "synthetic_demo")
+                self.assertEqual(mode, "phase2_snapshot")
                 path.write_text(json.dumps(POSTS))
                 data, mode = server.load_incident_catalog()
                 self.assertEqual(mode, "phase2_processed")
