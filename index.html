@@ -266,7 +266,7 @@
 <script>
 'use strict';
 // Synthetic incident dataset. No real emergency claims, personal information, or live API use.
-const incidents=[
+let incidents=[
  {id:'rd-101',type:'Water shortage',name:'Delmas 60',category:'Water',priority:'high',summary:'Residents report a shortage of clean water. A message describes 200 families affected in Delmas 60.',needs:['Clean drinking water for 200 families'],damage:[],count:12,updated:'5 min ago',ids:['#3','#5','#8','#11'],location:{lat:18.5583,lng:-72.3072,accuracy:800},source:'Representative reporting device coordinates; approximate.',time:'2 min ago'},
  {id:'rd-102',type:'Bridge damage',name:'Jacmel',category:'Infrastructure',priority:'medium',summary:'A bridge near Jacmel has been reported damaged. The extent of damage has not been independently confirmed.',needs:[],damage:['A bridge was reported damaged'],count:4,updated:'12 min ago',ids:['#14','#17'],location:null,source:'Reported area only; no usable device coordinates.',time:'12 min ago'},
  {id:'rd-103',type:'Medical supplies needed',name:'Carrefour',category:'Medical',priority:'high',summary:'A clinic in Carrefour reports an urgent need for additional medical supplies.',needs:['Medical supplies for a local clinic'],damage:[],count:3,updated:'22 min ago',ids:['#21','#22'],location:{lat:18.536,lng:-72.396,accuracy:1200},source:'Representative reporting device coordinates; approximate.',time:'22 min ago'}
@@ -275,18 +275,28 @@ const demoUser={lat:18.5397,lng:-72.335}; // Simulated location, not the user's 
 let current=incidents[0], filter='all', detailSource='alerts', chatSource='detail', coordAvailable=true, noticeTimeout=null,toastTimeout=null, chatHistory=[];
 let intakePanel='submit', demoSubmissions=[];
 let localChatBackend = false, activeChatRequest = false, chatRequestVersion = 0;
+let incidentDataSource = 'synthetic_demo';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 function icon(name,style=''){return `<svg class="icon" style="${style}" aria-hidden="true"><use href="#i-${name}"/></svg>`}
 function kmBetween(a,b){const R=6371,toRad=x=>x*Math.PI/180,dlat=toRad(b.lat-a.lat),dlng=toRad(b.lng-a.lng);const h=Math.sin(dlat/2)**2+Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dlng/2)**2;return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
 function distanceText(item){return coordAvailable&&item.location?'~'+kmBetween(demoUser,item.location).toFixed(1)+' km':'Unavailable'}
 function showToast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),2300)}
 function navigate(name){$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));$$('.tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.tab===(name==='detail'?detailSource:name)));if(name==='reports')renderIncoming();if(name==='chat')scrollChat();}
-function showNotification(){current=incidents[0];navigate('otherapp');const n=$('#notification');n.classList.add('show');clearTimeout(noticeTimeout);noticeTimeout=setTimeout(()=>n.classList.remove('show'),10500)}
+function showNotification(){
+ if(!incidents.length){showToast('No incident records available');return;}
+ current=incidents[0];navigate('otherapp');
+ $('#notif-title').textContent=`${current.type} · ${current.name}`;
+ $('#notif-desc').textContent=current.summary;
+ $('#notification').setAttribute('aria-label',`ReliefDesk alert: ${current.type} in ${current.name}. Open details`);
+ $('#notification .notif-tag').textContent=current.priority.toUpperCase()+' PRIORITY';
+ const n=$('#notification');n.classList.add('show');clearTimeout(noticeTimeout);
+ noticeTimeout=setTimeout(()=>n.classList.remove('show'),10500);
+}
 function hideNotification(){clearTimeout(noticeTimeout);$('#notification').classList.remove('show')}
-function renderAlerts(){const items=incidents.filter(i=>filter==='all'||i.priority===filter).sort((a,b)=>(a.location&&coordAvailable?kmBetween(demoUser,a.location):9999)-(b.location&&coordAvailable?kmBetween(demoUser,b.location):9999));$('#alert-list').innerHTML=items.map(i=>`<button class="alert-item" data-incident="${i.id}"><div class="line"><span class="type-icon">${icon('warning','width:22px;height:22px')}</span><div style="flex:1"><h3>${i.type}</h3><span class="meta">${escapeHTML(i.name)} · ${i.count} reports · ${distanceText(i)}*</span></div><span class="small-badge ${i.priority==='medium'?'mid':i.priority==='low'?'low':''}">${i.priority.toUpperCase()}</span></div><p>${i.summary}</p><div class="line"><span class="meta">${icon('clock','height:12px;width:12px;vertical-align:middle')} ${i.time}</span><span style="color:var(--blue);font-size:11px;font-weight:750">View details →</span></div></button>`).join('')||'<div class="empty">No alerts match this filter.</div>';$$('[data-incident]').forEach(b=>b.onclick=()=>openDetail(b.dataset.incident));}
-function fillRows(target,values,none){const el=$(target);el.innerHTML=values.length?values.map(v=>`<div class="section-row"><span class="bullet green"></span><span>${v}</span></div>`).join(''):`<div class="section-row" style="color:#8b97a5">${icon('info','height:14px;width:14px')} ${none}</div>`}
-function openDetail(id,source='alerts'){detailSource=source;current=incidents.find(i=>i.id===id)||incidents[0];hideNotification();$('#detail-title').textContent=current.type+' · '+current.name;$('#detail-priority').textContent=current.priority.toUpperCase()+' PRIORITY';$('#detail-subtitle').textContent='Reported in '+current.name+' · Unverified community reports';$('#distance-value').textContent=distanceText(current);$('#summary-text').textContent=current.summary;$('#report-count').textContent=current.count+' reports';$('#updated-label').textContent='Updated '+current.updated;$('#source-ids').textContent='Example source IDs: '+current.ids.join(', ')+' · Locations are approximate.';fillRows('#needs-box',current.needs,'No needs were mentioned in the available reports.');fillRows('#damage-box',current.damage,'No damage has been reported. This does not confirm the area is safe.');chatRequestVersion++;chatHistory=[];renderChat();navigate('detail')}
-function initialAssistant(){return `You can ask me about the reported needs, damage, location, distance, and report count for ${current.name}. I only use the available demo incident records.`}
+function renderAlerts(){const items=incidents.filter(i=>filter==='all'||i.priority===filter).sort((a,b)=>(a.location&&coordAvailable?kmBetween(demoUser,a.location):9999)-(b.location&&coordAvailable?kmBetween(demoUser,b.location):9999));$('#alert-list').innerHTML=items.map(i=>`<button class="alert-item" data-incident="${i.id}"><div class="line"><span class="type-icon">${icon('warning','width:22px;height:22px')}</span><div style="flex:1"><h3>${escapeHTML(i.type)}</h3><span class="meta">${escapeHTML(i.name)} · ${i.count} reports · ${distanceText(i)}*</span></div><span class="small-badge ${i.priority==='medium'?'mid':i.priority==='low'?'low':''}">${escapeHTML(i.priority.toUpperCase())}</span></div><p>${escapeHTML(i.summary)}</p><div class="line"><span class="meta">${icon('clock','height:12px;width:12px;vertical-align:middle')} ${escapeHTML(i.time)}</span><span style="color:var(--blue);font-size:11px;font-weight:750">View details →</span></div></button>`).join('')||'<div class="empty">No alerts match this filter.</div>';$$('[data-incident]').forEach(b=>b.onclick=()=>openDetail(b.dataset.incident));}
+function fillRows(target,values,none){const el=$(target);el.innerHTML=values.length?values.map(v=>`<div class="section-row"><span class="bullet green"></span><span>${escapeHTML(v)}</span></div>`).join(''):`<div class="section-row" style="color:#8b97a5">${icon('info','height:14px;width:14px')} ${none}</div>`}
+function openDetail(id,source='alerts'){detailSource=source;current=incidents.find(i=>i.id===id)||incidents[0];hideNotification();$('#detail-title').textContent=current.type+' · '+current.name;$('#detail-priority').textContent=current.priority.toUpperCase()+' PRIORITY';$('#detail-subtitle').textContent='Reported in '+current.name+' · Unverified community reports';$('#distance-value').textContent=distanceText(current);$('#summary-text').textContent=current.summary;$('#report-count').textContent=current.count+' reports';$('#updated-label').textContent='Updated '+current.updated;$('#source-ids').textContent=(incidentDataSource==='phase2_processed'?'Message IDs: ':'Example source IDs: ')+current.ids.join(', ')+' · Location of the incident is unverified.';fillRows('#needs-box',current.needs,'No needs were mentioned in the available reports.');fillRows('#damage-box',current.damage,'No damage has been reported. This does not confirm the area is safe.');chatRequestVersion++;chatHistory=[];renderChat();navigate('detail')}
+function initialAssistant(){return `You can ask me about reported needs, damage, offers, location, affected people, and report counts for ${current.name}. I only use ${incidentDataSource==='phase2_processed'?'the processed community reports':'synthetic demonstration records'}. These reports are not independently verified.`}
 function renderChat(){if(!chatHistory.length)chatHistory=[{role:'assistant',text:initialAssistant(),source:'Incident '+current.id}];$('#chat-header-sub').textContent=current.name+' · '+current.count+' reports';const outer=$('#chat-messages');outer.innerHTML='';chatHistory.forEach(m=>{const line=document.createElement('div');line.className='chat-line '+m.role;if(m.role==='assistant'){const a=document.createElement('div');a.className='avatar';a.innerHTML=icon('spark');line.append(a)}const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=m.text;if(m.source){const s=document.createElement('div');s.className='source';s.textContent=m.source;bubble.append(s)}line.append(bubble);outer.append(line)});scrollChat()}
 function scrollChat(){requestAnimationFrame(()=>{const c=$('#chat-main');c.scrollTop=c.scrollHeight})}
 function answerQuestion(q,item){const query=q.toLowerCase();const evidence='Evidence: '+item.ids.join(', ')+' · '+item.count+' reports';const insufficient='The available reports do not contain enough verified information to answer that. I cannot infer details that were not reported.';const includes=(...words)=>words.some(w=>query.includes(w));
@@ -306,22 +316,45 @@ async function checkLocalChatBackend(){
   const response=await fetch('/api/status',{cache:'no-store'});
   if(!response.ok)throw new Error('Chat backend unavailable');
   const status=await response.json();
-  localChatBackend=status.chat_api==='ollama.chat';
+  if(status.chat_api!=='ollama.chat')throw new Error('Invalid local chat backend');
+  const catalogResponse=await fetch('/api/incidents',{cache:'no-store'});
+  if(!catalogResponse.ok)throw new Error('Incident records unavailable');
+  const catalog=await catalogResponse.json();
+  if(!Array.isArray(catalog.incidents)||!catalog.incidents.length)throw new Error('No incidents available');
+  localChatBackend=true;
+  incidentDataSource=catalog.data_source;
+  incidents=catalog.incidents;
+  current=incidents[0];
+  chatRequestVersion++;chatHistory=[];
+  renderAlerts();renderChat();
+  if(incidentDataSource==='phase2_processed'){
+   $('#view-alerts .head h2').textContent='Reported incidents.';
+   $('#view-alerts .subhead').textContent='Phase 2 processed community reports · not independently verified';
+   $('.alerts-location-note').textContent='Locations are named by reporters; phone coordinates are not confirmed incident sites. Distance is unavailable.';
+   $('.demo-panel .metrics .metric:first-child b').textContent=incidents.length;
+   $('.demo-panel .metrics .metric:first-child small').textContent='Processed incidents';
+   $('.demo-panel .legend').textContent='This local demo reads Phase 2 processed incident summaries. It does not expose original messages or contact details. No live push notifications, user GPS, or verified incident-site coordinates are provided.';
+  }
  }catch(_){localChatBackend=false;}
- $('#chat-mode-label').textContent=localChatBackend?'Local Ollama chat · synthetic incident evidence':'Offline demo · no Ollama connection';
+ const label=localChatBackend?(incidentDataSource==='phase2_processed'?'Local Ollama chat · Phase 2 processed records':'Local Ollama chat · synthetic incident evidence'):'Offline demo · no Ollama connection';
+ $('#chat-mode-label').textContent=label;
 }
 async function ask(q){
  const value=(q||'').trim();if(!value)return;
  if(activeChatRequest){showToast('Please finish the current question first');return;}
  chatHistory.push({role:'user',text:value});
  if(!localChatBackend){
+  if(incidentDataSource==='phase2_processed'){
+   chatHistory.push({role:'assistant',text:'Local Ollama is unavailable. Restart the local server to ask about processed incidents.',source:'No offline AI answer substituted'});
+   renderChat();return;
+  }
   const answer=answerQuestion(value,current);
   chatHistory.push({role:'assistant',text:answer.text,source:'Offline simulation · not Ollama · '+answer.source});
   renderChat();return;
  }
  const incidentId=current.id;
  const version=++chatRequestVersion;
- const pending={role:'assistant',text:'Checking the incident record with local AI…',source:'Ollama chat · synthetic demonstration evidence'};
+ const pending={role:'assistant',text:'Checking the incident record with local AI…',source:'Ollama chat · '+(incidentDataSource==='phase2_processed'?'Phase 2 processed evidence':'synthetic demo evidence')};
  chatHistory.push(pending);activeChatRequest=true;renderChat();
  try{
   const result=await fetch('/api/chat',{
@@ -427,6 +460,6 @@ function resetDemo(){
  demoSubmissions=[];resetIntakeForm();renderIncoming();
  filter='all';$$('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter==='all'));renderAlerts();hideNotification();chatHistory=[];current=incidents[0];navigate('home');showToast('Demo reset · trigger an alert or submit a report');
 }
-$('#trigger-left').onclick=showNotification;$('#trigger-right').onclick=showNotification;$('#reset-left').onclick=resetDemo;$('#reset-right').onclick=resetDemo;$('#notification').onclick=()=>openDetail('rd-101');$('#notification').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail('rd-101')}};$('#dismiss-notif').onclick=e=>{e.stopPropagation();hideNotification();showToast('Alert dismissed · it remains in the app')};$('#open-relief').onclick=()=>{hideNotification();navigate('alerts')};$$('[data-other]').forEach(b=>b.onclick=()=>navigate('otherapp'));$('#otherapp-back').onclick=()=>navigate('home');$('#otherapp-trigger').onclick=showNotification;$('#otherapp-action').onclick=showNotification;$('#home-from-alerts').onclick=()=>navigate('home');$('#detail-back').onclick=()=>navigate(detailSource);$('#chat-back').onclick=()=>navigate(chatSource);$('#ask-assistant').onclick=()=>{chatSource='detail';chatHistory=[];renderChat();navigate('chat')};$('#clear-chat').onclick=()=>{chatRequestVersion++;activeChatRequest=false;chatHistory=[];renderChat();showToast('Conversation cleared')};$$('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;if(target==='chat'){chatSource=document.querySelector('#view-reports.active')?'reports':'detail';chatHistory=[];renderChat();navigate('chat')}else if(target==='reports'){navigate('reports')}else navigate('alerts')});$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAlerts()});$$('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));$('#chat-form').onsubmit=e=>{e.preventDefault();const el=$('#chat-input');const v=el.value;el.value='';ask(v)};$('#coordinates-switch').onclick=()=>{coordAvailable=!coordAvailable;$('#coordinates-switch').classList.toggle('on',coordAvailable);$('#coordinates-switch').setAttribute('aria-checked',String(coordAvailable));$('#distance-value').textContent=distanceText(current);showToast(coordAvailable?'Demo coordinates enabled':'Coordinates unavailable')};renderAlerts();renderIncoming();renderChat();checkLocalChatBackend();setTimeout(showNotification,950);
+$('#trigger-left').onclick=showNotification;$('#trigger-right').onclick=showNotification;$('#reset-left').onclick=resetDemo;$('#reset-right').onclick=resetDemo;$('#notification').onclick=()=>openDetail(current.id);$('#notification').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(current.id)}};$('#dismiss-notif').onclick=e=>{e.stopPropagation();hideNotification();showToast('Alert dismissed · it remains in the app')};$('#open-relief').onclick=()=>{hideNotification();navigate('alerts')};$$('[data-other]').forEach(b=>b.onclick=()=>navigate('otherapp'));$('#otherapp-back').onclick=()=>navigate('home');$('#otherapp-trigger').onclick=showNotification;$('#otherapp-action').onclick=showNotification;$('#home-from-alerts').onclick=()=>navigate('home');$('#detail-back').onclick=()=>navigate(detailSource);$('#chat-back').onclick=()=>navigate(chatSource);$('#ask-assistant').onclick=()=>{chatSource='detail';chatHistory=[];renderChat();navigate('chat')};$('#clear-chat').onclick=()=>{chatRequestVersion++;activeChatRequest=false;chatHistory=[];renderChat();showToast('Conversation cleared')};$$('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;if(target==='chat'){chatSource=document.querySelector('#view-reports.active')?'reports':'detail';chatHistory=[];renderChat();navigate('chat')}else if(target==='reports'){navigate('reports')}else navigate('alerts')});$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAlerts()});$$('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));$('#chat-form').onsubmit=e=>{e.preventDefault();const el=$('#chat-input');const v=el.value;el.value='';ask(v)};$('#coordinates-switch').onclick=()=>{coordAvailable=!coordAvailable;$('#coordinates-switch').classList.toggle('on',coordAvailable);$('#coordinates-switch').setAttribute('aria-checked',String(coordAvailable));$('#distance-value').textContent=distanceText(current);showToast(coordAvailable?'Demo coordinates enabled':'Coordinates unavailable')};renderAlerts();renderIncoming();renderChat();checkLocalChatBackend();setTimeout(showNotification,950);
 </script>
 </body></html>

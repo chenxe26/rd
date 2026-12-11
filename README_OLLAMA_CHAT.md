@@ -1,78 +1,80 @@
-# ReliefDesk Phase 3 — Ollama Chat Integration
+# ReliefDesk Phase 3 — Phase 2 incident data + Ollama chat
 
-This bundle starts from the **exact `index.html` in PR #11**, adding a Python
-local backend to its existing **Ask ReliefDesk** interaction. The rest of
-Alerts, Incident Details, Report, notification simulation, and styling remain.
+This update extends your already working PR #11 without editing your team's `main.py`.
 
-## What the Ollama interaction does
+## What is connected
 
-Every free-text question AND every suggested-question tap calls `POST /api/chat`.
-The Python backend always invokes **`ollama.chat(model='llama3.2')`** to interpret
-which part of a selected incident the user wants: area, distance, needs,
-damage, report count, updates, or summary. It then builds a factual answer
-from a server-owned incident record rather than relying on LLM-generated
-numbers, locations, or disaster claims. Safety and unsupported questions get
-bounded answers. This is a deliberate, narrow conversational interface.
+- The mobile app retains its alert, incident details, reporting, and chatbot UI.
+- `chat_server.py` automatically reads **`data/posts.json`** when it contains *processed* Phase 2 records (the output of `main.py`).
+- It groups repeat messages using the stored `duplicate_of` links, excludes `unbelievable`, `unusual`, and `review` records, and exposes a small public **incident summary** through `GET /api/incidents`.
+- Each Chatbot question calls **`ollama.chat(model="llama3.2")`** as a strict intent classifier. Python constructs answers from the selected incident's extracted fields.
+- If `data/posts.json` is missing or has no regular processed messages, the app automatically returns to the existing **synthetic demonstration incidents**, clearly labeled.
+- The existing Report form is still a **frontend-only prototype**. Submitting in the browser does not append to `posts.json` or send real alerts. The Python back end must process messages before they appear as Phase 2 incidents.
 
-**Important:** The supplied incident records are synthetic demo data, exactly
-matching the three example incidents in the original `index.html`. This
-bundle is **not yet integrated with the real Phase 2 `data/posts.json`**.
-Replacing synthetic data with privacy-screened, verified Phase 2 incident
-records is a separate work item. The app is not a live emergency service.
+## Privacy and important limitations
 
-## Add these files to your team's repo branch
+This version never sends original post bodies, sender IDs, phone numbers, emails, or raw reporting-device GPS coordinates to the browser or Ollama Chat. It uses only a conservative selection of already-redacted, source-matching extraction fields. The HTTP server now **only** serves `index.html` and its explicit `/api/*` endpoints; trying to open `/data/posts.json` gives HTTP 404.
 
-- `index.html` — replace PR #11's current HTML with the updated version
-- `chat_server.py` — new file at repository root
-- `data/demo_incidents.json` — synthetic server-owned evidence for demo
-- `tests/test_chat_server.py` — basic mocked unit tests
+Nevertheless, Phase 2 data contains **unverified** crowdsourced claims. Checking whether an extracted phrase appears in a processed post does not independently verify truth, and the Phase 2 redaction/extraction models can make errors. Use **synthetic test input only** for course demonstrations; do not enter real personal data or deploy this backend to the public internet. Coordinates stored with Phase 2 posts describe *reporters' estimated device positions*, not verified incident sites. **Distance is therefore unavailable in Phase 2 mode** unless a separate verified geolocation workflow is implemented. The original synthetic demo continues to demonstrate approximate distance using fictional positions.
 
-All code is stdlib Python except `ollama`, which is **already** in your team's
-`requirements.txt`. The original `main.py` and other Phase 2 tools are not changed.
+## Update the branch safely
 
-## Run on Mac (VS Code Terminal)
+From the root of your existing `rd-phase3-chat` VS Code project, replace:
 
-1. Ensure Ollama is installed and running.
-2. Open the root folder of your team repository in VS Code.
-3. Run:
+- `index.html`
+- `chat_server.py`
+- `README_OLLAMA_CHAT.md`
+
+Add:
+
+- `tests/test_phase2_integration.py`
+
+Do **not** replace your team's `main.py`, `llm/`, `data/posts.json`, or `requirements.txt`.
+
+## Run
+
+Make sure Ollama is running and `llama3.2` is installed. Activate your existing virtual environment, then run:
 
 ```bash
-python3 -m pip install -r requirements.txt
-ollama pull llama3.2
 python3 chat_server.py
 ```
 
-4. Open **http://127.0.0.1:8000** in your browser.
-5. Navigate: notification -> incident details -> **Ask about this incident**.
-6. Ask: `What do these reports say about clean water?`,
-   `How far away is the reporting location?`,
-   `Can I safely travel there?`.
+Open **http://127.0.0.1:8000**. Initially (if `posts.json` is empty), you should see **Local Ollama chat · synthetic incident evidence**.
 
-When opened as an HTML file or from a static Vercel deployment, the app still
-works in **Offline demo** mode, but **does not use `ollama.chat()`**. To satisfy
-the rubric, demonstrate the *local server version*, where the context badge
-says `Local Ollama chat · synthetic incident evidence`.
+To produce processed records from the team's **already provided synthetic test file**, stop `chat_server.py` with Control+C and run:
 
-## Test
+```bash
+python3 main.py --input data/phase2_test.json --reset
+```
+
+This uses the entire Phase 2 pipeline and **can take a while on a local LLM**. `--reset` **backs up and resets** existing local posts before processing, so only do this when you're okay replacing the working dataset. The test file is synthetic and includes fictional sender metadata. It has no connection to any live emergency.
+
+If you want a quicker smoke test, create a separate JSON input with only two sample records from the existing fixture (still resets your working posts):
+
+```bash
+python3 -c 'import json; p="data/phase2_test.json"; a=json.load(open(p)); json.dump(a[:2],open("data/chat_smoke_input.json","w"),indent=2)'
+python3 main.py --input data/chat_smoke_input.json --reset
+```
+
+Then start the server again:
+
+```bash
+python3 chat_server.py
+```
+
+Refresh the browser. `Alerts` will now show event groups from Phase 2, and the chat context will read **Local Ollama chat · Phase 2 processed records**. Ask a question like "What needs have been reported?" or "How many messages describe this incident?". If a record lacks a confirmed detail, the assistant will not fabricate it.
+
+**Note:** The `Report` UI still creates only local demo submissions. It is not yet connected to `main.py` for ingestion. The app does not send iOS system pushes.
+
+## Verify before pushing
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_chat_server.py' -v
+python3 -m unittest discover -s tests -p 'test_phase2_integration.py' -v
 ```
 
-These tests mock `ollama.chat()` and verify the pipeline's routing and
-evidence-based rendering; they do not prove a real model works. For end-to-end
-verification, run Ollama and the server and ask questions in the browser.
+These are mocked/unit tests. To verify the rubric-required real call, run Ollama + this server and submit a question through the browser; your Terminal should show `POST /api/chat HTTP/1.1" 200`.
 
-## Constraints and privacy
+To confirm the server does NOT disclose private files, locally browse to `http://127.0.0.1:8000/data/posts.json`; it must return 404.
 
-- The browser sends only `incident_id`, `question`, and the demo distance
-  toggle, **not** names, phone numbers, or raw Phase 2 messages.
-- The server looks up evidence by incident ID; clients cannot submit their
-  own "evidence" for the LLM to treat as true.
-- Calculations happen in Python, not the LLM; the reported device position is
-  **not** necessarily the exact disaster location.
-- Unsupported facts do not appear in the assistant's answer.
-- This is local-only (`127.0.0.1`); it will not run as a public Vercel static
-  HTML site or push real iOS notifications.
-- False confidence is still possible due to *intent misclassification*;
-  verify against your team's Phase 3 reliability rubric.
+Only after reviewing and testing, push these changes to your own branch. Your existing PR #11 updates automatically.
