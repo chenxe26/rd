@@ -67,4 +67,5 @@ python3 -m unittest discover -s tests    # logic tests, no Ollama needed
 
 - ReliefDesk does not dispatch help. In an emergency, contact local emergency services.
 - Reports are unverified and need coordinator review. Model results can vary between runs.
+- After translation, the same place can be named differently (for example, "Route 2 at Riverside" and "the bridge on Route 2 in Riverside"), so some non-English messages about the same incident may appear as separate incidents.
 - Live alerts reach other tabs in the same browser only. Distances use simulated positions.
