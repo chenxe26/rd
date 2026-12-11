@@ -1,4 +1,25 @@
-"""Update the standalone prototype from a matching ReliefDesk posts and report export."""
+"""Refresh the alerts demo using the output of a ReliefDesk run.
+
+The alert list, demo notification, and incident detail pages in index.html
+share the incident records generated here. This script uses the backend's
+incident_groups() function so each group of related posts becomes one card.
+The situation report supplies the display text. The post records supply
+urgency, timestamps, and the supporting post count.
+
+To rebuild the demo from the repository root using the synthetic test data:
+
+    python3 main.py --input data/phase2_test.json --reset
+    python3 scripts/update_frontend_cases.py --include-demo-locations
+
+Then open index.html in a browser. Use posts.json and report.txt from the
+same run. The --posts and --report options can point to outputs saved
+elsewhere. The script replaces only the incident data block in index.html.
+
+Use --include-demo-locations only with synthetic test data. It includes
+test reporting-device coordinates and enables a labeled demo distance for
+cases without coordinates. This is an export step to run after processing.
+It does not process incoming reports or send live notifications.
+"""
 
 import argparse
 import json
@@ -52,10 +73,12 @@ def report_incidents(report):
 
 
 def frontend_incidents(posts, report, include_demo_locations=False):
+    """Build one frontend record per group produced by the backend."""
     if not posts:
         raise ValueError("posts.json is empty. Generate the ReliefDesk outputs first.")
     groups = incident_groups(posts)
     published = report_incidents(report)
+    # Match by post IDs because one area can have several distinct incidents.
     grouped_ids = {frozenset(post["id"] for post in group) for group in groups}
     if published.keys() != grouped_ids:
         raise ValueError("The situation report and posts must come from the same ReliefDesk run.")
@@ -108,6 +131,7 @@ def frontend_incidents(posts, report, include_demo_locations=False):
 
 
 def update_page(page, incidents, include_demo_locations=False):
+    """Replace the generated records while preserving the page and its UI."""
     original = page.read_text(encoding="utf-8")
     if original.count(START) != 1 or original.count(END) != 1:
         raise ValueError("The frontend incident data markers are missing or duplicated.")

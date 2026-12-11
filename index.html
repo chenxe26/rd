@@ -265,6 +265,8 @@
 </div>
 <script>
 'use strict';
+// scripts/update_frontend_cases.py refreshes the marked data block after a backend run.
+// Keep rendering code outside that block so it survives the next import.
 // BEGIN PHASE 2 INCIDENT DATA
 const incidentSource = "processed";
 const useDemoDistanceFallback = true;
@@ -536,6 +538,8 @@ let intakePanel='submit', demoSubmissions=[];
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 function icon(name,style=''){return `<svg class="icon" style="${style}" aria-hidden="true"><use href="#i-${name}"/></svg>`}
 function kmBetween(a,b){const R=6371,toRad=x=>x*Math.PI/180,dlat=toRad(b.lat-a.lat),dlng=toRad(b.lng-a.lng);const h=Math.sin(dlat/2)**2+Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dlng/2)**2;return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
+// Distances use a test device position when available. Demo-only mode can use
+// the simulated reporting point for events whose posts have no coordinates.
 function reportingPoint(item) {
   return item.location ?? (useDemoDistanceFallback ? demoReporter : null);
 }
@@ -570,6 +574,7 @@ function renderDistance(item) {
   $('#distance-accuracy').textContent = distanceUnavailableReason(item)
     || (item.location ? 'Device estimate radius: ' + item.location.accuracy + ' m' : 'Demo location only');
 }
+// The demo notification uses the first incident from the same data as Alerts.
 function showNotification() {
   current = incidents[0];
   $('#notif-title').textContent = current.type + ' · ' + current.name;
@@ -582,6 +587,7 @@ function showNotification() {
   noticeTimeout = setTimeout(() => notification.classList.remove('show'), 10500);
 }
 function hideNotification(){clearTimeout(noticeTimeout);$('#notification').classList.remove('show')}
+// Each record represents a group of related posts and produces one event card.
 function renderAlerts() {
   const items = incidents.filter(item => filter === 'all' || item.priority === filter);
   $('#alert-count').textContent = items.length + (items.length === 1 ? ' event' : ' events');
@@ -613,6 +619,8 @@ function fillRows(target, values, none) {
     ? values.map(value => `<div class="section-row"><span class="bullet green"></span><span>${escapeHTML(value)}</span></div>`).join('')
     : `<div class="section-row" style="color:#8b97a5">${icon('info','height:14px;width:14px')} ${escapeHTML(none)}</div>`;
 }
+// Both a card and the notification open their incident by ID.
+// Report information shows the post count and timestamps.
 function openDetail(id, source = 'alerts') {
   const incident = incidents.find(item => item.id === id);
   if (!incident) return;
