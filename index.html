@@ -170,9 +170,9 @@
 <aside class="side"><div class="eyebrow">HCDE 509 · Phase 3 Prototype</div><h1>ReliefDesk<span style="color:#8e9aaa">.</span><br>Know what<br>matters nearby.</h1><p>An evidence-first disaster information experience. From an <strong>iOS-style notification</strong> to incident details, community reporting, and an evidence-grounded assistant.</p><div class="mini-divider"></div><div class="steps"><div class="step"><span class="step-num">01</span><div><b>Collect.</b><br>People submit incident and relief-need messages.</div></div><div class="step"><span class="step-num">02</span><div><b>Process.</b><br>Phase 2 structures, redacts and deduplicates reports.</div></div><div class="step"><span class="step-num">03</span><div><b>Notify.</b><br>Open an alert and understand the incident.</div></div><div class="step"><span class="step-num">04</span><div><b>Clarify.</b><br>Ask evidence-grounded questions about one event.</div></div></div><div class="actions"><button class="action-btn primary" id="trigger-left"><svg class="icon"><use href="#i-bell"/></svg> Trigger alert</button><button class="action-btn" id="reset-left"><svg class="icon"><use href="#i-refresh"/></svg> Restart demo</button></div><p class="small">Browser prototype · not an OS-level push notification</p></aside>
 <section class="phone" aria-label="ReliefDesk interactive iPhone simulator"><div class="phone-screen"><div class="island"></div><div class="statusbar"><span>9:41</span><span class="status-right"><span class="signal"></span><span style="font-size:12px">◕</span><span class="battery"><i></i></span></span></div>
 <div class="view home active" id="view-home"><div class="home-content"><div class="demo-label" style="top:55px;left:24px">SIMULATED PHONE HOME SCREEN</div><div class="home-time">9:41</div><div class="home-date">Thursday, December 10</div><div class="widgets"><div class="widget"><span class="smalllabel">Weather</span><div class="widget-weather"><span style="font-size:33px">☁</span><span style="font-size:28px;font-weight:650">18°</span></div><span class="smalllabel">Cloudy · Demo</span></div><div class="widget"><span class="smalllabel">Calendar</span><div style="font-size:14px;font-weight:700;margin-top:15px">THURSDAY</div><div class="large">10</div></div></div><div class="app-grid"><button class="app-icon" data-other><span class="sq" style="background:#48ad7c">☎</span>Phone</button><button class="app-icon" data-other><span class="sq" style="background:#43bb76">●</span>Messages</button><button class="app-icon" data-other><span class="sq" style="background:#618dc8">◈</span>Safari</button><button class="app-icon" data-other><span class="sq" style="background:#e5a65f">♫</span>Music</button><button class="app-icon" data-other><span class="sq" style="background:#f6f6f7;color:#dd6663">▣</span>Photos</button><button class="app-icon" data-other><span class="sq" style="background:#f6f6f7;color:#555">◷</span>Clock</button><button class="app-icon" data-other><span class="sq" style="background:#f2f2f2;color:#777">⚙</span>Settings</button><button class="app-icon" id="open-relief"><span class="sq" style="background:#e66551">✳</span>ReliefDesk</button></div></div><div class="dock"><div class="sq" style="background:#42b879">☎</div><div class="sq" style="background:#53b9f2">✉</div><div class="sq" style="background:#f4f5f6;color:#5683ad">◉</div><div class="sq" style="background:#e5e7ea;color:#54687b">◐</div></div></div>
-<div class="notification" id="notification" role="button" tabindex="0" aria-label="Flood alert notification. Tap to view incident details"><div class="notif-top"><span class="notif-logo">✳</span><span>RELIEFDESK</span><span class="notif-time">now</span></div><button type="button" class="notif-close" id="dismiss-notif" aria-label="Dismiss alert">×</button><div class="notif-title" id="notif-title">Flood report near Delmas 60</div><div class="notif-body" id="notif-desc">Residents reported a shortage of clean water. Tap to see available incident information.</div><div class="notif-actions"><span class="notif-tag">HIGH PRIORITY</span><span class="notif-link">View details ›</span></div></div>
+<div class="notification" id="notification" role="button" tabindex="0" aria-label="ReliefDesk alert. Open incident details"><div class="notif-top"><span class="notif-logo">✳</span><span>RELIEFDESK</span><span class="notif-time">now</span></div><button type="button" class="notif-close" id="dismiss-notif" aria-label="Dismiss alert">×</button><div class="notif-title" id="notif-title"></div><div class="notif-body" id="notif-desc"></div><div class="notif-actions"><span class="notif-tag" id="notif-priority"></span><span class="notif-link">View details ›</span></div></div>
 <div class="view appview" id="view-otherapp" style="background:#f7f8fb"><div class="head" style="padding-top:62px"><div class="topline"><button class="round-btn" id="otherapp-back" aria-label="Home">‹</button><span style="font-size:13px;font-weight:750;color:#677484">Messages</span><button class="round-btn" id="otherapp-trigger" aria-label="Simulate notification"><svg class="icon"><use href="#i-bell"/></svg></button></div><h2 style="margin-top:28px">Messages</h2><div class="subhead">An unrelated app · Simulated background</div></div><div class="scroll" style="padding:5px 18px"><div class="info-card" style="display:flex;gap:13px;align-items:center"><div style="width:42px;height:42px;border-radius:50%;background:#c4d1ed;display:grid;place-items:center;color:#fff;font-weight:800">A</div><div><b style="font-size:14px">Alex</b><div style="font-size:12px;color:#8994a2;margin-top:4px">See you later! Have a good day.</div></div></div><div class="info-card" style="display:flex;gap:13px;align-items:center"><div style="width:42px;height:42px;border-radius:50%;background:#debfda;display:grid;place-items:center;color:#fff;font-weight:800">S</div><div><b style="font-size:14px">Sam</b><div style="font-size:12px;color:#8994a2;margin-top:4px">Shared 3 photos</div></div></div><div class="info-card" style="display:flex;gap:13px;align-items:center"><div style="width:42px;height:42px;border-radius:50%;background:#bedbd5;display:grid;place-items:center;color:#fff;font-weight:800">T</div><div><b style="font-size:14px">Taylor</b><div style="font-size:12px;color:#8994a2;margin-top:4px">Thank you!</div></div></div></div><button id="otherapp-action" class="large-cta" style="position:absolute;bottom:47px;left:25px;width:calc(100% - 50px)">Simulate incoming ReliefDesk notification</button></div>
-<div class="view appview" id="view-alerts"><div class="head"><div class="topline"><div class="mini-brand"><span class="mark">✳</span> ReliefDesk</div><button class="round-btn" id="home-from-alerts" title="Return to simulated phone home"><svg class="icon"><use href="#i-chevron"/></svg></button></div><h2>Nearby updates.</h2><div class="subhead">Community-reported incidents near your sample location · Demo only</div><div class="alerts-location-note">* Approximate straight-line distance to a reporting device, not a confirmed disaster site. Uses sample location.</div></div><div class="filter-strip" id="filter-strip"><button class="chip active" data-filter="all">All alerts</button><button class="chip" data-filter="high">High priority</button><button class="chip" data-filter="medium">Medium</button><button class="chip" data-filter="low">Low</button></div><div class="scroll"><div class="alert-list" id="alert-list"></div></div><div class="tabs"><button class="tab active" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
+<div class="view appview" id="view-alerts"><div class="head"><div class="topline"><div class="mini-brand"><span class="mark">✳</span> ReliefDesk</div><button class="round-btn" id="home-from-alerts" title="Return to simulated phone home"><svg class="icon"><use href="#i-chevron"/></svg></button></div><h2>Nearby updates.</h2><div class="subhead"><span id="alert-count"></span> · <span id="incident-source"></span> · Demo only</div><div class="alerts-location-note">* Straight-line distance from Seattle Center (demo) to the reporting device.</div></div><div class="filter-strip" id="filter-strip"><button class="chip active" data-filter="all">All alerts</button><button class="chip" data-filter="high">High priority</button><button class="chip" data-filter="medium">Medium</button><button class="chip" data-filter="low">Low</button></div><div class="scroll"><div class="alert-list" id="alert-list"></div></div><div class="tabs"><button class="tab active" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
 <div class="view appview" id="view-reports">
   <div class="scroll intake-scroll">
     <div class="intake-hero user-report-hero">
@@ -200,9 +200,9 @@
           <div class="report-step"><span>2</span> Where is this happening?</div>
           <div class="intake-group" style="margin-top:4px">
             <label class="intake-label" for="intake-area">Area, street or nearby landmark <span class="intake-optional">If known</span></label>
-            <input class="intake-input" id="intake-area" placeholder="e.g. Delmas 60, near the market" maxlength="90" autocomplete="off"/>
+            <input class="intake-input" id="intake-area" placeholder="e.g. Walmart or Lincoln School" maxlength="90" autocomplete="off"/>
             <div class="intake-hint">Describe where the incident is, which may be different from where you are.</div>
-            <label class="location-share"><input type="checkbox" id="intake-location"/><span><strong>Include my approximate phone location</strong><small>Demo uses a sample position, not your real GPS. Optional.</small></span></label>
+            <label class="location-share"><input type="checkbox" id="intake-location"/><span><strong>Include my approximate phone location</strong><small>Optional. Shares a simulated position for the reporting device.</small></span></label>
           </div>
 
           <div class="report-step"><span>3</span> Tell us what you know</div>
@@ -258,45 +258,411 @@
   </div>
   <div class="tabs"><button class="tab" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab active" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div>
 </div>
-<div class="view appview" id="view-detail"><div class="scroll"><div class="detail-hero"><div class="detail-nav"><button class="round-btn" id="detail-back" aria-label="Back to alerts"><svg class="icon"><use href="#i-arrow"/></svg></button><h3>Incident details</h3><div class="spacer"></div></div><div class="hero-info"><span class="pill"><span class="dot"></span><span id="detail-priority">HIGH PRIORITY</span></span><h2 id="detail-title">Water shortage in Delmas 60</h2><p id="detail-subtitle">Reported incident · Information has not been independently verified.</p></div><div class="distance-card"><div><div class="title">APPROXIMATE DISTANCE</div><div class="subtext"><svg class="icon" style="display:inline-block;vertical-align:middle"><use href="#i-pin"/></svg> From demo user position</div><div class="hint">To reporting device estimate, not a verified incident site</div></div><div style="text-align:right"><div class="distance-number" id="distance-value">~3.4 km</div><div class="hint">straight line</div></div></div></div><div class="detail-content"><h3 class="section-title">What we know</h3><div class="info-card"><div class="label">Situation summary</div><p id="summary-text"></p></div><div class="info-card"><div class="label">Reported needs</div><div id="needs-box"></div></div><div class="info-card"><div class="label">Reported damage</div><div id="damage-box"></div></div><div class="info-card"><div class="label">Report information</div><div class="evidence-row" style="margin-top:0;padding-top:0;border:0"><span id="report-count">12 messages</span><span id="updated-label">Updated 5 min ago</span></div><p class="subtle-note" id="source-ids" style="margin-top:10px"></p></div><p class="subtle-note" style="margin:5px 0 17px"><svg class="icon" style="display:inline-block;vertical-align:middle;width:12px"><use href="#i-info"/></svg> These are unverified reports, not official emergency guidance. Absence of damage reports does not mean an area is safe.</p><button class="large-cta" id="ask-assistant"><svg class="icon"><use href="#i-spark"/></svg> Ask about this incident <svg class="icon"><use href="#i-chevron"/></svg></button></div></div><div class="tabs"><button class="tab active" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
+<div class="view appview" id="view-detail"><div class="scroll"><div class="detail-hero"><div class="detail-nav"><button class="round-btn" id="detail-back" aria-label="Back to alerts"><svg class="icon"><use href="#i-arrow"/></svg></button><h3>Incident details</h3><div class="spacer"></div></div><div class="hero-info"><span class="pill"><span class="dot"></span><span id="detail-priority"></span></span><h2 id="detail-title"></h2><p id="detail-subtitle">Reported incident · Information has not been independently verified.</p></div><div class="distance-card"><div><div class="title">APPROXIMATE DISTANCE</div><div class="subtext"><svg class="icon" style="display:inline-block;vertical-align:middle"><use href="#i-pin"/></svg> From Seattle Center (demo)</div><div class="hint" id="distance-reference"></div></div><div style="text-align:right"><div class="distance-number" id="distance-value"></div><div class="hint" id="distance-accuracy"></div></div></div></div><div class="detail-content"><h3 class="section-title">What we know</h3><div class="info-card"><div class="label">Situation summary</div><p id="summary-text"></p></div><div class="info-card"><div class="label">Reported needs</div><div id="needs-box"></div></div><div class="info-card"><div class="label">Reported damage</div><div id="damage-box"></div></div><div class="info-card" id="offers-card" hidden><div class="label">Assistance offered</div><div id="offers-box"></div></div><div class="info-card"><div class="label">Report information</div><div class="evidence-row" style="margin-top:0;padding-top:0;border:0"><span id="report-count"></span><span id="updated-label"></span></div><p class="subtle-note" id="first-reported" style="margin-top:10px" hidden></p></div><p class="subtle-note" style="margin:5px 0 17px"><svg class="icon" style="display:inline-block;vertical-align:middle;width:12px"><use href="#i-info"/></svg> These are unverified reports, not official emergency guidance. Absence of damage reports does not mean an area is safe.</p><button class="large-cta" id="ask-assistant"><svg class="icon"><use href="#i-spark"/></svg> Ask about this incident <svg class="icon"><use href="#i-chevron"/></svg></button></div></div><div class="tabs"><button class="tab active" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
 <div class="view chatview" id="view-chat"><div class="chat-header"><button class="round-btn" id="chat-back" aria-label="Back to incident"><svg class="icon"><use href="#i-arrow"/></svg></button><div class="title"><h3>Ask ReliefDesk</h3><p id="chat-header-sub">Incident-specific information</p></div><button class="round-btn" id="clear-chat" title="Clear conversation"><svg class="icon"><use href="#i-refresh"/></svg></button></div><div class="chat-context"><div class="context-chip"><svg class="icon"><use href="#i-shield"/></svg><span>Evidence-grounded demo · No external data access</span></div></div><div class="chat-main" id="chat-main"><div class="chat-messages" id="chat-messages"></div></div><div class="suggestions" id="suggestions"><button class="suggestion" data-question="What help is needed?">What help is needed?</button><button class="suggestion" data-question="Where was this reported?">Where is it?</button><button class="suggestion" data-question="How far away is it?">Distance from me</button><button class="suggestion" data-question="Is it safe there?">Is it safe?</button></div><form class="chat-compose" id="chat-form"><input id="chat-input" autocomplete="off" maxlength="220" placeholder="Ask about this incident…" aria-label="Ask a question"/><button type="submit" aria-label="Send question"><svg class="icon"><use href="#i-send"/></svg></button></form><div class="tabs"><button class="tab" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab active" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
 <div class="toast" id="toast" aria-live="polite"></div><div class="home-indicator"></div></div></section>
-<aside class="side demo-panel"><div><div class="eyebrow">Interactive controls</div><h2 style="margin:11px 0 2px;font-size:24px;letter-spacing:-.04em">Try the flow</h2><div class="actions"><button class="action-btn primary" id="trigger-right">Show notification</button><button class="action-btn" id="reset-right">Reset</button></div><div class="switch-row"><button id="coordinates-switch" class="switch on" role="switch" aria-checked="true" aria-label="Demo coordinates available"></button>Demo location available</div><div class="tip"><b>How to test</b><br>Start on the simulated phone Home Screen. Trigger the notification, open the incident, then ask factual and out-of-scope questions. Use Report to describe a local incident and review your own demo submissions. This browser demo uses a deterministic evidence lookup; it does not call Ollama.</div></div><div><div class="metrics"><div class="metric"><b>3</b><small>Example incidents</small></div><div class="metric"><b>0</b><small>External APIs required</small></div></div><div class="legend">Distance is computed by Haversine from fictional coordinates. Disaster reports are synthetic; no live incident feed, real push notifications, or user geolocation is used.</div><div class="desktop-footer">Inspired by Apple's iOS 26 HIG / Liquid Glass. Independent web prototype, not an Apple native component library.</div></div></aside>
+<aside class="side demo-panel"><div><div class="eyebrow">Interactive controls</div><h2 style="margin:11px 0 2px;font-size:24px;letter-spacing:-.04em">Try the flow</h2><div class="actions"><button class="action-btn primary" id="trigger-right">Show notification</button><button class="action-btn" id="reset-right">Reset</button></div><div class="switch-row"><button id="coordinates-switch" class="switch on" role="switch" aria-checked="true" aria-label="Use demo viewer location"></button>Use demo viewer location</div><div class="tip"><b>How to test</b><br>Start on the simulated phone Home Screen. Trigger the notification, open the incident, then ask factual and out-of-scope questions. Use Report to describe a local incident and review your own demo submissions. This browser demo uses a deterministic evidence lookup; it does not call Ollama.</div></div><div><div class="metrics"><div class="metric"><b id="incident-count"></b><small>Phase 2 incidents</small></div><div class="metric"><b>0</b><small>External APIs required</small></div></div><div class="legend"><span id="incident-data-note"></span> No live incident feed, real push notifications, or user geolocation is used.</div><div class="desktop-footer">Inspired by Apple's iOS 26 HIG / Liquid Glass. Independent web prototype, not an Apple native component library.</div></div></aside>
 </div>
 <script>
 'use strict';
-// Synthetic incident dataset. No real emergency claims, personal information, or live API use.
-const incidents=[
- {id:'rd-101',type:'Water shortage',name:'Delmas 60',category:'Water',priority:'high',summary:'Residents report a shortage of clean water. A message describes 200 families affected in Delmas 60.',needs:['Clean drinking water for 200 families'],damage:[],count:12,updated:'5 min ago',ids:['#3','#5','#8','#11'],location:{lat:18.5583,lng:-72.3072,accuracy:800},source:'Representative reporting device coordinates; approximate.',time:'2 min ago'},
- {id:'rd-102',type:'Bridge damage',name:'Jacmel',category:'Infrastructure',priority:'medium',summary:'A bridge near Jacmel has been reported damaged. The extent of damage has not been independently confirmed.',needs:[],damage:['A bridge was reported damaged'],count:4,updated:'12 min ago',ids:['#14','#17'],location:null,source:'Reported area only; no usable device coordinates.',time:'12 min ago'},
- {id:'rd-103',type:'Medical supplies needed',name:'Carrefour',category:'Medical',priority:'high',summary:'A clinic in Carrefour reports an urgent need for additional medical supplies.',needs:['Medical supplies for a local clinic'],damage:[],count:3,updated:'22 min ago',ids:['#21','#22'],location:{lat:18.536,lng:-72.396,accuracy:1200},source:'Representative reporting device coordinates; approximate.',time:'22 min ago'}
+// BEGIN PHASE 2 INCIDENT DATA
+const incidentSource = "processed";
+const useDemoDistanceFallback = true;
+const incidents = [
+  {
+    "id": "post-1",
+    "type": "Food or water reported",
+    "name": "WALMART",
+    "priority": "high",
+    "summary": "40 people at Walmart need clean drinking water after the storm.",
+    "needs": [
+      "40 people at Walmart need clean drinking water after the storm."
+    ],
+    "damage": [],
+    "offers": [],
+    "messageNumbers": [
+      1,
+      5,
+      9,
+      13,
+      17,
+      21,
+      25,
+      29,
+      32,
+      35,
+      38,
+      40,
+      42,
+      44,
+      46,
+      48,
+      49,
+      51,
+      52
+    ],
+    "firstReported": "2027-01-12 08:00",
+    "latestReport": "2027-01-12 08:51",
+    "location": {
+      "lat": 47.6097,
+      "lng": -122.3331,
+      "accuracy": 800,
+      "messageNumber": 5
+    }
+  },
+  {
+    "id": "post-2",
+    "type": "Damage reported",
+    "name": "ROUTE 2 AT RIVERSIDE",
+    "priority": "medium",
+    "summary": "The bridge on Route 2 at Riverside collapsed after the storm.",
+    "needs": [],
+    "damage": [
+      "The bridge on Route 2 at Riverside collapsed after the storm."
+    ],
+    "offers": [],
+    "messageNumbers": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      30,
+      33,
+      36,
+      39,
+      41,
+      43,
+      45,
+      47
+    ],
+    "firstReported": "2027-01-12 08:01",
+    "latestReport": "2027-01-12 08:46",
+    "location": {
+      "lat": 47.6097,
+      "lng": -122.3331,
+      "accuracy": 800,
+      "messageNumber": 6
+    }
+  },
+  {
+    "id": "post-3",
+    "type": "Shelter reported",
+    "name": "LINCOLN SCHOOL",
+    "priority": "high",
+    "summary": "12 families at Lincoln School need shelter tonight because their homes were flooded. Twelve families at Lincoln School have their homes flooded and need refuge tonight. Still Lincoln School of twelve families' households have flooded in, need temporary accommodation tonight.",
+    "needs": [
+      "12 families at Lincoln School need shelter tonight because their homes were flooded. Twelve families at Lincoln School have their homes flooded and need refuge tonight. Still Lincoln School of twelve families' households have flooded in, need temporary accommodation tonight."
+    ],
+    "damage": [
+      "Their homes were flooded. Please arrange shelter tonight for the same 12 families at Lincoln School; their homes flooded."
+    ],
+    "offers": [],
+    "messageNumbers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31,
+      34,
+      37
+    ],
+    "firstReported": "2027-01-12 08:02",
+    "latestReport": "2027-01-12 08:36",
+    "location": {
+      "lat": 47.6097,
+      "lng": -122.3331,
+      "accuracy": 800,
+      "messageNumber": 7
+    }
+  },
+  {
+    "id": "post-4",
+    "type": "Medical assistance reported",
+    "name": "WALMART",
+    "priority": "high",
+    "summary": "One adult at Walmart needs insulin within two hours.",
+    "needs": [
+      "One adult at Walmart needs insulin within two hours."
+    ],
+    "damage": [],
+    "offers": [],
+    "messageNumbers": [
+      4
+    ],
+    "firstReported": "2027-01-12 08:03",
+    "latestReport": "2027-01-12 08:03",
+    "location": {
+      "lat": 47.6097,
+      "lng": -122.3331,
+      "accuracy": 800,
+      "messageNumber": 4
+    }
+  },
+  {
+    "id": "post-8",
+    "type": "Rescue reported",
+    "name": "OAK LIBRARY",
+    "priority": "high",
+    "summary": "Two people are trapped on the roof of Oak Library and need rescue.",
+    "needs": [
+      "Two people are trapped on the roof of Oak Library and need rescue."
+    ],
+    "damage": [],
+    "offers": [],
+    "messageNumbers": [
+      8
+    ],
+    "firstReported": "2027-01-12 08:07",
+    "latestReport": "2027-01-12 08:07",
+    "location": null
+  },
+  {
+    "id": "post-12",
+    "type": "Damage reported",
+    "name": "PINE CLINIC",
+    "priority": "medium",
+    "summary": "The roof of Pine Clinic was broken by the storm.",
+    "needs": [],
+    "damage": [
+      "The roof of Pine Clinic was broken by the storm."
+    ],
+    "offers": [],
+    "messageNumbers": [
+      12
+    ],
+    "firstReported": "2027-01-12 08:11",
+    "latestReport": "2027-01-12 08:11",
+    "location": {
+      "lat": 47.615,
+      "lng": -122.32,
+      "accuracy": 1200,
+      "messageNumber": 12
+    }
+  },
+  {
+    "id": "post-16",
+    "type": "Food or water reported",
+    "name": "Place not given",
+    "priority": "medium",
+    "summary": "We are three people who need food.",
+    "needs": [
+      "We are three people who need food."
+    ],
+    "damage": [],
+    "offers": [],
+    "messageNumbers": [
+      16
+    ],
+    "firstReported": "2027-01-12 08:15",
+    "latestReport": "2027-01-12 08:15",
+    "location": null
+  },
+  {
+    "id": "post-22",
+    "type": "Damage reported",
+    "name": "THE BRIDGE ON ROUTE 2 IN RIVERSIDE",
+    "priority": "medium",
+    "summary": "The bridge on Route 2 in Riverside fell after the storm.",
+    "needs": [],
+    "damage": [
+      "The bridge on Route 2 in Riverside fell after the storm."
+    ],
+    "offers": [],
+    "messageNumbers": [
+      22
+    ],
+    "firstReported": "2027-01-12 08:21",
+    "latestReport": "2027-01-12 08:21",
+    "location": null
+  },
+  {
+    "id": "post-26",
+    "type": "Damage reported",
+    "name": "RIVERSIDE ROUTE 2 BRIDGE",
+    "priority": "medium",
+    "summary": "The Riverside Route 2 Bridge collapsed after the typhoon.",
+    "needs": [],
+    "damage": [
+      "The Riverside Route 2 Bridge collapsed after the typhoon."
+    ],
+    "offers": [],
+    "messageNumbers": [
+      26
+    ],
+    "firstReported": "2027-01-12 08:25",
+    "latestReport": "2027-01-12 08:25",
+    "location": {
+      "lat": 47.6097,
+      "lng": -122.3331,
+      "accuracy": 800,
+      "messageNumber": 26
+    }
+  },
+  {
+    "id": "post-50",
+    "type": "Food or water reported",
+    "name": "WALMART",
+    "priority": "medium",
+    "summary": "40 people at Walmart need drinking water.",
+    "needs": [
+      "40 people at Walmart need drinking water."
+    ],
+    "damage": [],
+    "offers": [],
+    "messageNumbers": [
+      50
+    ],
+    "firstReported": "2027-01-12 08:49",
+    "latestReport": "2027-01-12 08:49",
+    "location": {
+      "lat": 47.6097,
+      "lng": -122.3331,
+      "accuracy": 800,
+      "messageNumber": 50
+    }
+  }
 ];
-const demoUser={lat:18.5397,lng:-72.335}; // Simulated location, not the user's actual location.
+// END PHASE 2 INCIDENT DATA
+const demoViewer = {lat: 47.6205, lng: -122.3493}; // Seattle Center demo position.
+const demoReporter = {lat: 47.6062, lng: -122.3321, accuracy: 800};
+const fixtureMode = incidentSource === 'fixture';
+const incidentSourceLabel = fixtureMode ? 'Phase 2 test examples' : 'Processed ReliefDesk reports';
 let current=incidents[0], filter='all', detailSource='alerts', chatSource='detail', coordAvailable=true, noticeTimeout=null,toastTimeout=null, chatHistory=[];
 let intakePanel='submit', demoSubmissions=[];
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 function icon(name,style=''){return `<svg class="icon" style="${style}" aria-hidden="true"><use href="#i-${name}"/></svg>`}
 function kmBetween(a,b){const R=6371,toRad=x=>x*Math.PI/180,dlat=toRad(b.lat-a.lat),dlng=toRad(b.lng-a.lng);const h=Math.sin(dlat/2)**2+Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dlng/2)**2;return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
-function distanceText(item){return coordAvailable&&item.location?'~'+kmBetween(demoUser,item.location).toFixed(1)+' km':'Unavailable'}
+function reportingPoint(item) {
+  return item.location ?? (useDemoDistanceFallback ? demoReporter : null);
+}
+function approximateDistance(item) {
+  const point = reportingPoint(item);
+  return coordAvailable && point ? kmBetween(demoViewer, point) : null;
+}
+function distanceText(item) {
+  const distance = approximateDistance(item);
+  return distance === null ? 'Unavailable' : '~' + distance.toFixed(1) + ' km';
+}
+function distanceUnavailableReason(item) {
+  if (!coordAvailable) return 'Demo viewer location is turned off.';
+  return reportingPoint(item) ? '' : 'No reporting-device location is available.';
+}
 function showToast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),2300)}
 function navigate(name){$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));$$('.tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.tab===(name==='detail'?detailSource:name)));if(name==='reports')renderIncoming();if(name==='chat')scrollChat();}
-function showNotification(){current=incidents[0];navigate('otherapp');const n=$('#notification');n.classList.add('show');clearTimeout(noticeTimeout);noticeTimeout=setTimeout(()=>n.classList.remove('show'),10500)}
+function reportCount(item) {
+  const count = item.messageNumbers.length;
+  return count + (count === 1 ? ' report' : ' reports');
+}
+function sourceMessages(item) {
+  return item.messageNumbers.map(number => '#' + number).join(', ');
+}
+function renderDistance(item) {
+  const point = reportingPoint(item);
+  $('#distance-value').textContent = distanceText(item);
+  $('#distance-reference').textContent = item.location
+    ? 'Straight line to the reporting device’s estimated position'
+    : 'Straight line to a simulated reporting point';
+  $('#distance-reference').hidden = !point;
+  $('#distance-accuracy').textContent = distanceUnavailableReason(item)
+    || (item.location ? 'Device estimate radius: ' + item.location.accuracy + ' m' : 'Demo location only');
+}
+function showNotification() {
+  current = incidents[0];
+  $('#notif-title').textContent = current.type + ' · ' + current.name;
+  $('#notif-desc').textContent = current.summary;
+  $('#notif-priority').textContent = current.priority.toUpperCase() + ' PRIORITY';
+  navigate('otherapp');
+  const notification = $('#notification');
+  notification.classList.add('show');
+  clearTimeout(noticeTimeout);
+  noticeTimeout = setTimeout(() => notification.classList.remove('show'), 10500);
+}
 function hideNotification(){clearTimeout(noticeTimeout);$('#notification').classList.remove('show')}
-function renderAlerts(){const items=incidents.filter(i=>filter==='all'||i.priority===filter).sort((a,b)=>(a.location&&coordAvailable?kmBetween(demoUser,a.location):9999)-(b.location&&coordAvailable?kmBetween(demoUser,b.location):9999));$('#alert-list').innerHTML=items.map(i=>`<button class="alert-item" data-incident="${i.id}"><div class="line"><span class="type-icon">${icon('warning','width:22px;height:22px')}</span><div style="flex:1"><h3>${i.type}</h3><span class="meta">${escapeHTML(i.name)} · ${i.count} reports · ${distanceText(i)}*</span></div><span class="small-badge ${i.priority==='medium'?'mid':i.priority==='low'?'low':''}">${i.priority.toUpperCase()}</span></div><p>${i.summary}</p><div class="line"><span class="meta">${icon('clock','height:12px;width:12px;vertical-align:middle')} ${i.time}</span><span style="color:var(--blue);font-size:11px;font-weight:750">View details →</span></div></button>`).join('')||'<div class="empty">No alerts match this filter.</div>';$$('[data-incident]').forEach(b=>b.onclick=()=>openDetail(b.dataset.incident));}
-function fillRows(target,values,none){const el=$(target);el.innerHTML=values.length?values.map(v=>`<div class="section-row"><span class="bullet green"></span><span>${v}</span></div>`).join(''):`<div class="section-row" style="color:#8b97a5">${icon('info','height:14px;width:14px')} ${none}</div>`}
-function openDetail(id,source='alerts'){detailSource=source;current=incidents.find(i=>i.id===id)||incidents[0];hideNotification();$('#detail-title').textContent=current.type+' · '+current.name;$('#detail-priority').textContent=current.priority.toUpperCase()+' PRIORITY';$('#detail-subtitle').textContent='Reported in '+current.name+' · Unverified community reports';$('#distance-value').textContent=distanceText(current);$('#summary-text').textContent=current.summary;$('#report-count').textContent=current.count+' reports';$('#updated-label').textContent='Updated '+current.updated;$('#source-ids').textContent='Example source IDs: '+current.ids.join(', ')+' · Locations are approximate.';fillRows('#needs-box',current.needs,'No needs were mentioned in the available reports.');fillRows('#damage-box',current.damage,'No damage has been reported. This does not confirm the area is safe.');chatHistory=[];renderChat();navigate('detail')}
+function renderAlerts() {
+  const items = incidents.filter(item => filter === 'all' || item.priority === filter);
+  $('#alert-count').textContent = items.length + (items.length === 1 ? ' event' : ' events');
+  if (coordAvailable) {
+    const distance = item => approximateDistance(item) ?? Infinity;
+    items.sort((left, right) => distance(left) - distance(right));
+  }
+  $('#alert-list').innerHTML = items.map(item => `<button class="alert-item" data-incident="${item.id}">
+    <div class="line">
+      <span class="type-icon">${icon('warning','width:22px;height:22px')}</span>
+      <div style="flex:1">
+        <h3>${escapeHTML(item.type)}</h3>
+        <span class="meta">${escapeHTML(item.name)} · ${reportCount(item)} · ${distanceText(item)}${coordAvailable && reportingPoint(item) ? (item.location ? '*' : ' (demo)') : ''}</span>
+      </div>
+      <span class="small-badge ${item.priority === 'medium' ? 'mid' : item.priority === 'low' ? 'low' : ''}">${item.priority.toUpperCase()}</span>
+    </div>
+    <p>${escapeHTML(item.summary)}</p>
+    <div class="line">
+      <span class="meta">${icon('clock','height:12px;width:12px;vertical-align:middle')} ${escapeHTML(item.latestReport || 'Report time unavailable')}</span>
+      <span style="color:var(--blue);font-size:11px;font-weight:750">View details →</span>
+    </div>
+  </button>`).join('') || '<div class="empty">No alerts match this filter.</div>';
+  $$('[data-incident]').forEach(button => {
+    button.onclick = () => openDetail(button.dataset.incident);
+  });
+}
+function fillRows(target, values, none) {
+  $(target).innerHTML = values.length
+    ? values.map(value => `<div class="section-row"><span class="bullet green"></span><span>${escapeHTML(value)}</span></div>`).join('')
+    : `<div class="section-row" style="color:#8b97a5">${icon('info','height:14px;width:14px')} ${escapeHTML(none)}</div>`;
+}
+function openDetail(id, source = 'alerts') {
+  const incident = incidents.find(item => item.id === id);
+  if (!incident) return;
+
+  detailSource = source;
+  current = incident;
+  hideNotification();
+  $('#detail-title').textContent = current.type + ' · ' + current.name;
+  $('#detail-priority').textContent = current.priority.toUpperCase() + ' PRIORITY';
+  $('#detail-subtitle').textContent = incidentSourceLabel + ' · Unverified community reports';
+  renderDistance(current);
+  $('#summary-text').textContent = current.summary;
+  $('#report-count').textContent = reportCount(current);
+  $('#updated-label').textContent = current.latestReport ? 'Latest report: ' + current.latestReport : 'Report time unavailable';
+
+  const firstReported = $('#first-reported');
+  firstReported.hidden = !current.firstReported || current.firstReported === current.latestReport;
+  firstReported.textContent = firstReported.hidden ? '' : 'First report: ' + current.firstReported;
+
+  fillRows('#needs-box', current.needs, 'The source messages did not mention a relief need.');
+  fillRows('#damage-box', current.damage, 'The source messages did not mention damage.');
+  const offers = current.offers ?? [];
+  $('#offers-card').hidden = !offers.length;
+  fillRows('#offers-box', offers, '');
+  chatHistory = [];
+  renderChat();
+  navigate('detail');
+}
 function initialAssistant(){return `You can ask me about the reported needs, damage, location, distance, and report count for ${current.name}. I only use the available demo incident records.`}
-function renderChat(){if(!chatHistory.length)chatHistory=[{role:'assistant',text:initialAssistant(),source:'Incident '+current.id}];$('#chat-header-sub').textContent=current.name+' · '+current.count+' reports';const outer=$('#chat-messages');outer.innerHTML='';chatHistory.forEach(m=>{const line=document.createElement('div');line.className='chat-line '+m.role;if(m.role==='assistant'){const a=document.createElement('div');a.className='avatar';a.innerHTML=icon('spark');line.append(a)}const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=m.text;if(m.source){const s=document.createElement('div');s.className='source';s.textContent=m.source;bubble.append(s)}line.append(bubble);outer.append(line)});scrollChat()}
+function renderChat(){if(!chatHistory.length)chatHistory=[{role:'assistant',text:initialAssistant(),source:'Incident '+current.id}];$('#chat-header-sub').textContent=current.name+' · '+reportCount(current);const outer=$('#chat-messages');outer.innerHTML='';chatHistory.forEach(m=>{const line=document.createElement('div');line.className='chat-line '+m.role;if(m.role==='assistant'){const a=document.createElement('div');a.className='avatar';a.innerHTML=icon('spark');line.append(a)}const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=m.text;if(m.source){const s=document.createElement('div');s.className='source';s.textContent=m.source;bubble.append(s)}line.append(bubble);outer.append(line)});scrollChat()}
 function scrollChat(){requestAnimationFrame(()=>{const c=$('#chat-main');c.scrollTop=c.scrollHeight})}
-function answerQuestion(q,item){const query=q.toLowerCase();const evidence='Evidence: '+item.ids.join(', ')+' · '+item.count+' reports';const insufficient='The available reports do not contain enough verified information to answer that. I cannot infer details that were not reported.';const includes=(...words)=>words.some(w=>query.includes(w));
- if(includes('safe','danger','evacuat','escape','should i go','risk to me','route','where should','what should i do')) return {text:'I cannot determine whether this area is safe or recommend an evacuation route from these reports. Please follow instructions from local emergency authorities.',source:'Safety status not established'};
- if(includes('distance','how far','from me','near me','close to me','kilometer','km away')) return {text:item.location&&coordAvailable?`The reporting device’s estimated location is approximately ${kmBetween(demoUser,item.location).toFixed(1)} km in a straight line from the simulated user position. This is not a verified incident-site distance or travel distance.`:'The available data does not include both required coordinates, so a reliable distance cannot be calculated.',source:'Computed from synthetic coordinates, not generated by an LLM'};
- if(includes('where','location','address','street','coordinates','place','which area'))return {text:`The reported area is ${item.name}. ${item.location?'A reporting device has an approximate location estimate, but the exact incident address is not verified.':'No reporting-device coordinates are available.'}`,source:'Incident area · '+item.id};
- if(includes('how many report','number of report','reports','messages','sources','confirm','verified','trust'))return {text:`There are ${item.count} recorded messages associated with this incident. Multiple messages do not independently verify that the claims are true.`,source:evidence};
+function answerQuestion(q,item){const query=q.toLowerCase();const evidence='Evidence: '+sourceMessages(item)+' · '+reportCount(item);const insufficient='The available reports do not contain enough verified information to answer that. I cannot infer details that were not reported.';const includes=(...words)=>words.some(w=>query.includes(w));
+ if(includes('safe','danger','evacuat','escape','should i go','risk to me','which route','safe route','where should','what should i do')) return {text:'I cannot determine whether this area is safe or recommend an evacuation route from these reports. Please follow instructions from local emergency authorities.',source:'Safety status not established'};
+ if (includes('distance','how far','from me','near me','close to me','kilometer','km away')) {
+   const reason = distanceUnavailableReason(item);
+   if (reason) return {text: reason, source: 'Distance unavailable'};
+   const destination = item.location ? 'The reporting device' : 'The simulated reporting point';
+   return {
+     text: `${destination} is approximately ${approximateDistance(item).toFixed(1)} km from Seattle Center in a straight line.`,
+     source: item.location ? 'Test reporting-device coordinates' : 'Demo location only',
+   };
+ }
+ if(includes('where','location','address','street','coordinates','place','which area'))return {text:`${item.name === 'Place not given' ? 'The source message does not name an incident location.' : 'The reported area is ' + item.name + '.'} ${item.location?'A reporting device has an approximate location estimate, but the exact incident address is not verified.':'No reporting-device coordinates are available.'}`,source:'Incident area · '+item.id};
+ if(includes('how many report','number of report','reports','messages','sources','confirm','verified','trust'))return {text:`This incident has ${reportCount(item)} in the current incident record. The claims remain unverified.`,source:evidence};
  if(includes('injur','dead','fatal','casualt','people hurt','death'))return {text:insufficient,source:'No injury or fatality count in available incident data'};
  if(includes('damage','broken','destroy','bridge','road','power','flooded building'))return {text:item.damage.length?'The reported damage is: '+item.damage.join('; ')+'.':'The available reports for this incident do not mention damage. That does not mean no damage exists.',source:evidence};
  if(includes('need','help','water','supply','medical','food','shelter','rescue','urgent','affected','famil','people','how many'))return {text:item.needs.length?'The available reports mention: '+item.needs.join('; ')+'.':'The available incident records do not state a specific relief need.',source:evidence};
- if(includes('when','time','last update','recent','new'))return {text:`The incident record was last updated ${item.updated}. This is a synthetic demo timestamp, not a live update.`,source:'Incident metadata'};
+ if(includes('when','time','last update','recent','new'))return {text:item.latestReport
+   ? `The latest supporting message was recorded at ${item.latestReport}.`
+   : 'The supporting messages do not include a report time.',source:'Incident metadata'};
  if(includes('happened','summary','tell me','about','what is this','incident','situation'))return {text:item.summary,source:evidence};
  return {text:'I can help with the available details of this incident: reported needs, damage, area, approximate distance and report count. '+insufficient,source:'Question outside the current report data'};
 }
@@ -344,7 +710,9 @@ function submitIntake(e){
    selectedNeeds.size?`Assistance mentioned: ${[...selectedNeeds].join(', ')}.`:'',
    urgency==='yes'?'Reporter says immediate danger is present.':urgency==='no'?'Reporter does not know of immediate danger.':''].filter(Boolean);
  const payload={time:formatTime(new Date()),sender:contact||'anonymous-demo-'+number,
-   location:$('#intake-location').checked?{latitude:demoUser.lat,longitude:demoUser.lng,accuracy_m:800}:null,message:pieces.join(' ')};
+   location:$('#intake-location').checked
+     ? {latitude: demoReporter.lat, longitude: demoReporter.lng, accuracy_m: demoReporter.accuracy}
+     : null,message:pieces.join(' ')};
  demoSubmissions.push({id,area:area||'Location not specified',description,typeLabel:typeLabels[reportType],time:'Just now',needs:[...selectedNeeds],payload});
  $('#receipt-id').textContent=id;
  $('#intake-form-wrap').style.display='none';$('#intake-receipt').classList.add('show');
@@ -366,9 +734,9 @@ $('#intake-message').addEventListener('input',e=>$('#intake-charcount').textCont
 $$('[data-report-type]').forEach(b=>b.onclick=()=>{reportType=b.dataset.reportType;$$('[data-report-type]').forEach(c=>{let selected=c===b;c.classList.toggle('selected',selected);c.setAttribute('aria-pressed',String(selected));});});
 $$('[data-need]').forEach(b=>b.onclick=()=>{const n=b.dataset.need;if(selectedNeeds.has(n))selectedNeeds.delete(n);else selectedNeeds.add(n);b.classList.toggle('selected',selectedNeeds.has(n));b.setAttribute('aria-pressed',String(selectedNeeds.has(n)));});
 $('#intake-sample').onclick=()=>{
- $('#intake-area').value='Delmas 60, near the community center';
- $('#intake-message').value='Several families have been without clean drinking water since yesterday. The community center needs water deliveries.';
- $('#intake-people').value='20';
+ $('#intake-area').value = 'Walmart';
+ $('#intake-message').value = 'At Walmart, 40 people have no clean drinking water after the storm. Please send water.';
+ $('#intake-people').value = '40';
  reportType='help';$$('[data-report-type]').forEach(b=>{const a=b.dataset.reportType==='help';b.classList.toggle('selected',a);b.setAttribute('aria-pressed',String(a));});
  selectedNeeds.clear();selectedNeeds.add('Water');$$('[data-need]').forEach(b=>{const a=selectedNeeds.has(b.dataset.need);b.classList.toggle('selected',a);b.setAttribute('aria-pressed',String(a));});
  $('#intake-message').dispatchEvent(new Event('input'));$('#intake-error').textContent='';
@@ -382,10 +750,23 @@ $('#receipt-nearby').onclick=()=>navigate('alerts');
 $$('[data-intake-panel]').forEach(b=>b.onclick=()=>selectIntakePanel(b.dataset.intakePanel));
 renderIncoming();
 
+function setViewerLocation(available) {
+  coordAvailable = available;
+  $('#coordinates-switch').classList.toggle('on', available);
+  $('#coordinates-switch').setAttribute('aria-checked', String(available));
+}
 function resetDemo(){
+ setViewerLocation(true);
  demoSubmissions=[];resetIntakeForm();renderIncoming();
  filter='all';$$('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter==='all'));renderAlerts();hideNotification();chatHistory=[];current=incidents[0];navigate('home');showToast('Demo reset · trigger an alert or submit a report');
 }
-$('#trigger-left').onclick=showNotification;$('#trigger-right').onclick=showNotification;$('#reset-left').onclick=resetDemo;$('#reset-right').onclick=resetDemo;$('#notification').onclick=()=>openDetail('rd-101');$('#notification').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail('rd-101')}};$('#dismiss-notif').onclick=e=>{e.stopPropagation();hideNotification();showToast('Alert dismissed · it remains in the app')};$('#open-relief').onclick=()=>{hideNotification();navigate('alerts')};$$('[data-other]').forEach(b=>b.onclick=()=>navigate('otherapp'));$('#otherapp-back').onclick=()=>navigate('home');$('#otherapp-trigger').onclick=showNotification;$('#otherapp-action').onclick=showNotification;$('#home-from-alerts').onclick=()=>navigate('home');$('#detail-back').onclick=()=>navigate(detailSource);$('#chat-back').onclick=()=>navigate(chatSource);$('#ask-assistant').onclick=()=>{chatSource='detail';chatHistory=[];renderChat();navigate('chat')};$('#clear-chat').onclick=()=>{chatHistory=[];renderChat();showToast('Conversation cleared')};$$('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;if(target==='chat'){chatSource=document.querySelector('#view-reports.active')?'reports':'detail';chatHistory=[];renderChat();navigate('chat')}else if(target==='reports'){navigate('reports')}else navigate('alerts')});$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAlerts()});$$('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));$('#chat-form').onsubmit=e=>{e.preventDefault();const el=$('#chat-input');const v=el.value;el.value='';ask(v)};$('#coordinates-switch').onclick=()=>{coordAvailable=!coordAvailable;$('#coordinates-switch').classList.toggle('on',coordAvailable);$('#coordinates-switch').setAttribute('aria-checked',String(coordAvailable));$('#distance-value').textContent=distanceText(current);showToast(coordAvailable?'Demo coordinates enabled':'Coordinates unavailable')};renderAlerts();renderIncoming();renderChat();setTimeout(showNotification,950);
+$('#trigger-left').onclick=showNotification;$('#trigger-right').onclick=showNotification;$('#reset-left').onclick=resetDemo;$('#reset-right').onclick=resetDemo;$('#notification').onclick=()=>openDetail(incidents[0].id);$('#notification').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(incidents[0].id)}};$('#dismiss-notif').onclick=e=>{e.stopPropagation();hideNotification();showToast('Alert dismissed · it remains in the app')};$('#open-relief').onclick=()=>{hideNotification();navigate('alerts')};$$('[data-other]').forEach(b=>b.onclick=()=>navigate('otherapp'));$('#otherapp-back').onclick=()=>navigate('home');$('#otherapp-trigger').onclick=showNotification;$('#otherapp-action').onclick=showNotification;$('#home-from-alerts').onclick=()=>navigate('home');$('#detail-back').onclick=()=>navigate(detailSource);$('#chat-back').onclick=()=>navigate(chatSource);$('#ask-assistant').onclick=()=>{chatSource='detail';chatHistory=[];renderChat();navigate('chat')};$('#clear-chat').onclick=()=>{chatHistory=[];renderChat();showToast('Conversation cleared')};$$('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;if(target==='chat'){chatSource=document.querySelector('#view-reports.active')?'reports':'detail';chatHistory=[];renderChat();navigate('chat')}else if(target==='reports'){navigate('reports')}else navigate('alerts')});$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAlerts()});$$('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));$('#chat-form').onsubmit=e=>{e.preventDefault();const el=$('#chat-input');const v=el.value;el.value='';ask(v)};$('#coordinates-switch').onclick=()=>{setViewerLocation(!coordAvailable);renderDistance(current);renderAlerts();showToast(coordAvailable?'Demo viewer location enabled':'Demo viewer location turned off')};$('#incident-count').textContent = incidents.length;
+$('#incident-source').textContent = incidentSourceLabel;
+$('#incident-data-note').textContent = fixtureMode
+  ? 'Test scenarios are synthetic, with demo priority labels and distances from a simulated position.'
+  : incidents.some(incident => incident.location)
+   ? 'Distances use test reporting-device coordinates or a labeled demo reporting point when coordinates are missing.'
+   : 'This snapshot uses the processed situation report and post IDs.';
+renderAlerts();renderIncoming();renderChat();setTimeout(showNotification,950);
 </script>
 </body></html>
