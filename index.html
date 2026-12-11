@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>ReliefDesk — Community Reporting & Alerts Prototype</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,sans-serif;color:#202329;background:#e9edf2;font-synthesis:none;--blue:#1769d4;--muted:#7c8390;--red:#e65149;--green:#24895f;--glass:rgba(255,255,255,.73);--line:rgba(28,38,54,.10)}*{box-sizing:border-box}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid #76b5ff;outline-offset:2px}.app-layout{min-height:100vh;display:grid;grid-template-columns:minmax(240px,1fr) 415px minmax(240px,1fr);align-items:center;gap:42px;max-width:1430px;margin:auto;padding:35px}.side{align-self:center}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:#657487;text-transform:uppercase}.side h1{font-size:clamp(34px,3vw,51px);line-height:1.04;letter-spacing:-.055em;margin:16px 0}.side p{line-height:1.65;color:#667181;font-size:14px;max-width:330px}.side strong{color:#252e3a}.mini-divider{height:1px;background:#d7dde6;margin:25px 0}.side .small{font-size:12px;color:#8a95a3}.action-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;border:1px solid #cbd4de;border-radius:14px;background:#fff;color:#273445;font-size:13px;font-weight:650;padding:10px 14px;box-shadow:0 4px 20px #405a7910}.action-btn.primary{color:white;background:#202933;border-color:#202933}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.steps{display:flex;flex-direction:column;gap:15px;margin:22px 0}.step{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#697585;line-height:1.55}.step-num{flex:none;width:25px;height:25px;border-radius:50%;background:#dbe3ed;display:grid;place-items:center;color:#354455;font-weight:700}.step b{color:#283444}.tip{border-radius:17px;background:#ffffffa8;border:1px solid #ffffff;margin-top:18px;padding:15px;font-size:12px;line-height:1.6;color:#667284}.switch-row{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:600;margin-top:19px;color:#445367}.switch{width:40px;height:24px;background:#c4cad3;position:relative;border-radius:20px;border:0;padding:0;transition:.2s}.switch:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 4px #0002;transition:.2s}.switch.on{background:#49ab7c}.switch.on:after{transform:translateX(16px)}.phone{position:relative;width:415px;height:854px;border-radius:60px;padding:10px;background:#1b1c20;box-shadow:0 24px 65px #22304430,0 2px 8px #22304430;border:2px solid #373a41;justify-self:center;overflow:hidden}.phone-screen{height:100%;width:100%;border-radius:49px;background:#f6f7fa;position:relative;overflow:hidden;isolation:isolate}.island{height:27px;width:110px;background:#08090c;border-radius:20px;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:30}.statusbar{position:absolute;top:14px;left:0;right:0;z-index:25;display:flex;align-items:center;justify-content:space-between;padding:0 31px;color:#181e27;font-size:14px;font-weight:750;pointer-events:none}.status-right{display:flex;gap:5px;align-items:center}.signal{width:14px;height:10px;background:linear-gradient(to right,#171c24 0 19%,transparent 19% 27%,#171c24 27% 47%,transparent 47% 55%,#171c24 55% 75%,transparent 75% 83%,#171c24 83%);clip-path:polygon(0 65%,20% 65%,20% 40%,50% 40%,50% 18%,78% 18%,78% 0,100% 0,100% 100%,0 100%)}.battery{width:23px;height:11px;border:1.8px solid #242831;border-radius:3px;position:relative;padding:1.5px}.battery:after{content:"";position:absolute;width:2px;height:4px;right:-4px;top:2px;background:#242831;border-radius:2px}.battery i{display:block;height:100%;width:84%;background:#242831;border-radius:1px}.view{position:absolute;inset:0;display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateX(12px);transition:opacity .24s ease,transform .24s ease;pointer-events:none}.view.active{visibility:visible;opacity:1;transform:translateX(0);pointer-events:auto}.scroll{overflow:auto;min-height:0;flex:1;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.home{background:linear-gradient(155deg,#d7d7f4 0%,#b9d0e8 48%,#e2d7c9 100%)}.home:before{content:"";position:absolute;width:470px;height:500px;background:radial-gradient(ellipse at center,#ffffffaa,transparent 65%);top:70px;left:-100px}.home-content{padding:106px 24px 0;position:relative;flex:1}.home-time{font-size:64px;letter-spacing:-.07em;font-weight:320;color:#fff;text-shadow:0 2px 9px #31394b30}.home-date{color:white;font-weight:650;margin-top:-2px;text-shadow:0 2px 8px #3335}.widgets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:27px}.widget{background:#ffffff70;backdrop-filter:blur(20px);border:1px solid #fff9;border-radius:24px;padding:17px 15px;height:138px;box-shadow:0 8px 25px #29466510}.widget .large{font-size:31px;font-weight:650;letter-spacing:-.05em;margin-top:13px}.widget .smalllabel{font-size:11px;color:#56697e}.widget-weather{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px 12px;margin-top:47px}.app-icon{display:flex;align-items:center;flex-direction:column;gap:7px;border:0;background:none;color:white;font-size:10px;text-shadow:0 1px 2px #3334}.app-icon .sq{height:55px;width:55px;border-radius:15px;display:grid;place-items:center;font-size:25px;color:white;box-shadow:0 4px 13px #0002}.dock{position:absolute;bottom:30px;left:17px;right:17px;height:83px;border-radius:29px;background:#ffffff66;backdrop-filter:blur(20px);border:1px solid #fff9;display:flex;justify-content:space-evenly;align-items:center}.dock .sq{height:54px;width:54px;border-radius:15px;display:grid;place-items:center;font-size:26px;color:white}.home-indicator{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:133px;height:5px;border-radius:7px;background:#1118;z-index:32}.notification{position:absolute;top:57px;left:12px;right:12px;z-index:18;border:1px solid #ffffffba;border-radius:26px;background:linear-gradient(140deg,#fffffff2,#f1f3f8e8);backdrop-filter:blur(32px) saturate(1.4);box-shadow:0 13px 28px #1e324b31,0 2px 5px #3d567514;padding:13px 14px 15px;transform:translateY(-150%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.15,1.1),opacity .28s;pointer-events:none;text-align:left}.notification.show{transform:translateY(0);opacity:1;pointer-events:auto}.notif-top{display:flex;align-items:center;gap:7px;font-size:11px;color:#667082;font-weight:650}.notif-logo{width:19px;height:19px;background:#f26550;color:white;border-radius:6px;display:grid;place-items:center;font-size:13px}.notif-time{margin-left:auto;color:#9a9da5;font-weight:450}.notif-title{font-size:14px;font-weight:800;color:#232734;letter-spacing:-.015em;margin-top:10px}.notif-body{font-size:12px;color:#424b59;margin-top:4px;line-height:1.45;padding-right:3px}.notif-actions{display:flex;justify-content:space-between;align-items:center;margin-top:11px}.notif-tag{background:#ffe8e2;color:#c34b3b;font-size:10px;font-weight:800;padding:5px 9px;border-radius:10px}.notif-link{font-size:11px;color:#1769d4;font-weight:750}.notif-close{position:absolute;right:13px;top:43px;border:0;border-radius:50%;width:21px;height:21px;background:#cbd0d9;color:#fff;font-size:13px}.appview{background:#f8f9fc}.head{padding:66px 23px 12px;position:relative;z-index:2}.head .topline{display:flex;align-items:center;justify-content:space-between}.mini-brand{display:flex;align-items:center;gap:9px;color:#55606d;font-size:12px;font-weight:700}.mark{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#e96350;color:white;font-weight:850;font-size:15px;box-shadow:0 2px 5px #d6543c30}.round-btn{height:36px;width:36px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffffbf;background:#ffffffad;backdrop-filter:blur(18px);color:#39495b}.head h2{font-size:32px;letter-spacing:-.055em;margin:23px 0 7px;line-height:1.04}.subhead{font-size:12px;color:#8b96a3;line-height:1.5}.filter-strip{display:flex;gap:8px;overflow:auto;padding:12px 23px 13px;scrollbar-width:none}.chip{border:1px solid #e3e7ed;background:#ffffffeb;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:650;white-space:nowrap;color:#647184;box-shadow:0 2px 8px #172d4908}.chip.active{background:#202a37;border-color:#202a37;color:white}.alert-list{padding:7px 20px 126px;display:flex;flex-direction:column;gap:12px}.alert-item{text-align:left;background:white;border:1px solid #e8ebf0;box-shadow:0 5px 17px #223d570b;border-radius:23px;padding:16px;width:100%;color:#232936}.alert-item .line{display:flex;align-items:center;justify-content:space-between;gap:6px}.type-icon{height:42px;width:42px;background:#ffece6;border-radius:15px;display:grid;place-items:center;color:#d65743;flex:none}.alert-item h3{font-size:15px;margin:0 0 3px;letter-spacing:-.025em}.alert-item p{font-size:12px;margin:10px 0;color:#627083;line-height:1.5}.meta{font-size:11px;color:#9aa4b0}.small-badge{font-size:10px;font-weight:750;padding:5px 9px;border-radius:10px;background:#fff0e9;color:#ca5847}.small-badge.mid{background:#fff5dc;color:#ad7921}.small-badge.low{background:#e7f6ef;color:#318965}.tabs{position:absolute;z-index:9;bottom:24px;left:16px;right:16px;height:65px;border-radius:31px;background:#ffffffb8;backdrop-filter:blur(25px) saturate(1.6);border:1px solid #ffffffef;display:flex;padding:6px;box-shadow:0 7px 29px #1b354027, inset 0 1px 0 #fff}.tab{flex:1;border:0;border-radius:26px;background:transparent;color:#7b8a9a;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:750}.tab svg{width:18px;height:18px}.tab.active{background:#ffffff;color:#24374c;box-shadow:0 1px 9px #20395721}.detail-hero{background:radial-gradient(circle at 84% 2%,#ffe1cb 0,transparent 52%),linear-gradient(150deg,#f4f6fb,#e9eff8);padding-bottom:20px;border-radius:0 0 30px 30px}.detail-nav{padding:59px 20px 0;display:flex;align-items:center;gap:12px}.detail-nav h3{font-size:14px;letter-spacing:-.015em;flex:1;text-align:center;margin:0}.detail-nav .spacer{width:36px}.hero-info{padding:22px 24px 0}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:20px;font-size:10px;font-weight:800;padding:7px 10px;background:#fff4ee;color:#c55343}.dot{height:6px;width:6px;background:currentColor;border-radius:50%}.hero-info h2{font-size:28px;letter-spacing:-.055em;line-height:1.08;margin:13px 0 8px}.hero-info p{font-size:12px;line-height:1.55;color:#718094;margin:0}.distance-card{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;background:#ffffffb8;backdrop-filter:blur(15px);border-radius:20px;border:1px solid #fff;padding:14px 16px;margin:20px 22px 0;box-shadow:0 4px 14px #2036510d}.distance-card .title{font-size:11px;color:#738093;font-weight:650}.distance-number{font-size:25px;font-weight:780;letter-spacing:-.05em;color:#293d54}.distance-card .hint{font-size:10px;color:#919bab;margin-top:3px}.distance-card .subtext{font-size:12px;margin-top:5px;font-weight:600}.detail-content{padding:21px 21px 140px}.section-title{font-size:17px;letter-spacing:-.04em;margin:0 0 10px;font-weight:800}.info-card{background:#fff;border:1px solid #eaedf2;border-radius:20px;padding:17px;margin-bottom:13px;box-shadow:0 3px 14px #20345108}.info-card .label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#95a0ab;margin-bottom:9px}.info-card p{font-size:13px;line-height:1.6;margin:0;color:#374353}.section-row{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#34475c;line-height:1.5;margin:9px 0}.bullet{height:7px;width:7px;flex:none;border-radius:50%;background:#e4a454;margin-top:6px}.bullet.green{background:#61a786}.subtle-note{font-size:11px;line-height:1.5;color:#9ba4b0}.evidence-row{display:flex;gap:11px;padding-top:10px;border-top:1px solid #eff1f4;margin-top:12px;font-size:11px;color:#7a8798}.evidence-row span{display:flex;gap:5px;align-items:center}.large-cta{width:100%;border:0;border-radius:18px;background:#202b3b;color:#fff;font-size:14px;font-weight:750;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 16px #25384f27}.chatview{background:#f8f9fb}.chat-header{padding:59px 19px 13px;display:flex;align-items:center;gap:13px;border-bottom:1px solid #e9edf2;background:#fafbfc}.chat-header .title{flex:1;text-align:center}.chat-header h3{font-size:14px;margin:0}.chat-header p{font-size:10px;color:#8a95a4;margin:4px 0 0}.chat-context{padding:12px 16px 9px}.context-chip{background:#f0f3f8;border-radius:14px;padding:10px 13px;color:#6a7686;font-size:11px;display:flex;align-items:center;gap:9px}.chat-messages{padding:17px 16px 10px;display:flex;flex-direction:column;gap:16px;min-height:100%}.chat-line{display:flex;gap:8px;align-items:flex-end}.chat-line.user{justify-content:flex-end}.avatar{width:25px;height:25px;display:grid;place-items:center;flex:none;background:#e8edf5;color:#5b6c85;border-radius:9px}.bubble{border-radius:18px;max-width:85%;padding:12px 14px;font-size:12.5px;line-height:1.55;white-space:pre-line}.assistant .bubble{background:white;border:1px solid #eceef3;color:#344456;border-bottom-left-radius:5px;box-shadow:0 2px 9px #00000007}.user .bubble{background:#2775d3;color:white;border-bottom-right-radius:5px}.source{margin-top:8px;padding-top:7px;border-top:1px solid #e9edf2;font-size:10px;color:#8190a1}.suggestions{display:flex;gap:7px;overflow-x:auto;padding:7px 16px 10px;scrollbar-width:none;flex:none}.suggestion{border:1px solid #dce5f0;border-radius:30px;background:#fff;color:#507092;padding:8px 11px;white-space:nowrap;font-size:11px;font-weight:650}.chat-compose{display:flex;align-items:center;gap:8px;padding:0 15px 112px}.chat-compose input{flex:1;min-width:0;height:44px;border:1px solid #e1e7ef;border-radius:24px;background:#fff;padding:0 15px;font-size:12px;color:#2c3a4b}.chat-compose button{height:41px;width:41px;border:none;border-radius:50%;display:grid;place-items:center;background:#2877d9;color:#fff;flex:none}.chat-main{flex:1;min-height:0;overflow:auto;scrollbar-width:none}.chat-main::-webkit-scrollbar{display:none}.toast{position:absolute;left:35px;right:35px;bottom:111px;border-radius:14px;background:#253245;color:white;padding:12px;text-align:center;font-size:12px;z-index:40;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.demo-label{position:absolute;top:48px;left:24px;font-size:9px;color:#fff8;letter-spacing:.08em;z-index:2}.demo-panel{align-self:center}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:21px 0}.metric{border-radius:17px;background:#ffffffa0;border:1px solid #ffffff;padding:13px}.metric b{font-size:24px;letter-spacing:-.05em}.metric small{display:block;font-size:11px;color:#8190a0;margin-top:3px}.legend{font-size:12px;color:#718093;line-height:1.65}.desktop-footer{font-size:11px;color:#8995a3;margin-top:21px}.icon{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}svg{pointer-events:none}button svg{pointer-events:none}.empty{padding:30px 20px;text-align:center;color:#8c99a9;font-size:13px;line-height:1.5}@media(max-width:1100px){.app-layout{grid-template-columns:1fr 415px;max-width:850px;gap:20px}.demo-panel{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:30px}.demo-panel .metrics{width:300px}.side h1{font-size:35px}}@media(max-width:710px){body{background:#f8f9fb}.app-layout{padding:0;display:block;min-height:100dvh}.side{display:none}.phone{width:100%;height:100dvh;min-height:620px;max-height:none;border:0;border-radius:0;padding:0;box-shadow:none}.phone-screen{border-radius:0}.island{top:10px}.demo-panel{display:none}.notification{top:56px}.home-indicator{bottom:6px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Reports: browsable Phase-2 situation report, built from the same incident records as Alerts. */
+.report-scroll{padding-bottom:109px}
+.report-head{padding:67px 21px 16px;background:radial-gradient(ellipse at 90% 5%,#e1e9f8,transparent 56%),linear-gradient(160deg,#f9fafc,#eef2f8);border-bottom:1px solid #e5eaf1;border-radius:0 0 27px 27px}
+.report-head .topline{display:flex;justify-content:space-between;align-items:center}
+.report-demo-tag{font-size:9px;font-weight:850;letter-spacing:.09em;color:#8493a3;background:#fff9;border:1px solid #fff;padding:7px 9px;border-radius:12px}
+.report-overline{margin-top:25px;color:#6985ac;font-weight:850;font-size:9px;letter-spacing:.15em}
+.report-head h2{font-size:31px;letter-spacing:-.057em;line-height:1.07;margin:8px 0 7px}
+.report-head p{font-size:12px;color:#8290a0;line-height:1.5;margin:0}
+.report-draft{display:flex;align-items:center;gap:7px;background:#e5ebf3b8;border:1px solid #dfe6f0;border-radius:13px;font-size:10px;color:#64758b;padding:9px 11px;margin-top:15px}
+.report-draft svg{height:14px;width:14px}
+.report-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.report-stats>div{background:#fffc;border:1px solid #fff;border-radius:16px;padding:10px 12px;box-shadow:0 3px 12px #132b4108}
+.report-stats strong{display:block;font-size:25px;line-height:1.1;letter-spacing:-.05em}
+.report-stats span{display:block;margin-top:3px;color:#8a96a6;font-size:10px}
+.report-controls{padding:17px 20px 9px}
+.report-search-wrap{height:41px;border:1px solid #e4eaf2;background:#eef1f6;border-radius:13px;padding:0 11px;display:flex;align-items:center;gap:9px;color:#96a2b1}
+.report-search-wrap svg{width:16px;height:16px}
+.report-search-wrap input{border:0;outline:none;background:transparent;min-width:0;flex:1;font-size:12px;color:#27394f}
+.report-search-wrap input::placeholder{color:#9ca8b5}
+.report-search-wrap button{border:0;background:transparent;color:#93a1b2;font-size:20px;padding:2px 4px}
+.report-segment{display:grid;grid-template-columns:repeat(3,1fr);border-radius:13px;background:#eaedf3;margin-top:13px;padding:4px;gap:3px}
+.report-segment button{height:34px;background:transparent;border:0;border-radius:10px;font-size:12px;color:#7e8997;font-weight:700}
+.report-segment button.active{background:#fff;color:#2f425a;box-shadow:0 2px 7px #273f5a19}
+.report-priority-line{display:flex;align-items:center;justify-content:space-between;margin-top:13px;color:#8190a1;font-size:11px}
+.report-priority-group{display:flex;gap:5px}
+.report-priority-group button{border:1px solid #e4e9f0;border-radius:10px;background:#fff;color:#8591a0;padding:6px 11px;font-size:11px;font-weight:700}
+.report-priority-group button.active{background:#26364a;border-color:#26364a;color:#fff}
+.report-results-line{padding:7px 21px 10px;display:flex;justify-content:space-between;align-items:center}
+.report-results-line strong{font-size:13px;letter-spacing:-.015em}
+.report-results-line button{display:flex;align-items:center;gap:5px;color:#2a73c8;background:transparent;border:0;font-size:11px;font-weight:800}
+.report-results-line button svg{width:13px;height:13px}
+.report-card-list{padding:0 20px;display:flex;flex-direction:column;gap:12px}
+.report-card{background:#fff;border:1px solid #e6ebf2;border-radius:21px;box-shadow:0 4px 18px #253b5209;overflow:hidden}
+.report-card-head{width:100%;border:0;background:transparent;padding:15px 15px 13px;display:flex;align-items:flex-start;gap:11px;text-align:left;color:#263446}
+.report-card-icon{height:37px;width:37px;flex:none;border-radius:13px;background:#edf3fa;color:#5e83ad;display:grid;place-items:center}
+.report-card-icon svg{height:18px;width:18px}
+.report-card-head-copy{flex:1;min-width:0}
+.report-card-head-copy .report-area{display:block;font-size:15px;font-weight:850;letter-spacing:-.035em}
+.report-card-head-copy .report-meta{display:block;font-size:10px;color:#9aa5b2;margin-top:5px}
+.report-card-head .report-expand{width:19px;height:19px;color:#9aa7b7;transition:transform .2s;flex:none;margin-top:7px}
+.report-card.expanded .report-expand{transform:rotate(90deg)}
+.report-card-summary{border-top:1px solid #f0f2f6;margin:0 15px;padding:12px 0;display:flex;flex-direction:column;gap:6px}
+.report-card-summary p{font-size:11px;color:#697789;line-height:1.5;margin:0}
+.report-card-full{padding:0 15px 15px}
+.report-section-title{margin:10px 0 5px;font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:#8796a8}
+.report-statement{font-size:12px;line-height:1.5;color:#34485f;padding:8px 10px;border-radius:12px;background:#f4f7fa;margin:6px 0}
+.report-statement.missing{color:#9ca8b4;font-style:italic}
+.report-evidence{margin-top:11px;padding-top:10px;border-top:1px solid #edf1f4;color:#8a97a8;font-size:10px;line-height:1.6}
+.report-actions{display:flex;gap:8px;margin-top:11px}
+.report-actions button{flex:1;border-radius:12px;border:1px solid #dbe4ed;background:#fff;color:#405b77;font-size:11px;font-weight:800;padding:10px 6px}
+.report-actions button.primary{background:#263648;color:white;border-color:#263648}
+.report-footnote{display:flex;gap:8px;margin:15px 21px;color:#98a4b3;font-size:10px;line-height:1.5}
+.report-footnote svg{flex:none;width:14px;height:14px;margin-top:1px}
+.report-empty{margin:0 20px;padding:26px 20px;background:#fff;border:1px solid #e6ebf2;border-radius:20px;color:#8d9aab;font-size:12px;line-height:1.55;text-align:center}
+
+
+#view-reports::before{content:"";position:absolute;top:0;left:0;right:0;height:54px;z-index:4;pointer-events:none;background:rgba(247,249,252,.87);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* Phase 3 revision: REPORT means community intake (the input side of Phase 2),
+   not the coordinator's generated situation report. */
+.intake-scroll{padding-bottom:115px;overscroll-behavior:contain}
+.intake-hero{padding:70px 21px 20px;background:radial-gradient(ellipse at 100% 0%,rgba(201,225,239,.9),transparent 59%),linear-gradient(145deg,#f9fbfe,#edf2f7);border-radius:0 0 30px 30px;border-bottom:1px solid #e1e9f2}
+.intake-topline{display:flex;justify-content:space-between;align-items:center}
+.intake-eyebrow{margin-top:27px;font-size:10px;color:#6985a6;letter-spacing:.12em;font-weight:850}
+.intake-hero h2{font-size:30px;letter-spacing:-.054em;line-height:1.1;margin:8px 0 8px}
+.intake-hero p{font-size:12px;line-height:1.58;color:#708094;margin:0;max-width:290px}
+.intake-note{display:flex;align-items:flex-start;gap:8px;margin-top:15px;background:rgba(255,255,255,.66);border:1px solid rgba(210,222,236,.7);padding:11px 12px;border-radius:14px;font-size:10.5px;line-height:1.55;color:#68809a}
+.intake-note .icon{width:15px;height:15px;flex:none;margin-top:1px}
+.intake-switcher{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#e9eef5;border-radius:14px;padding:4px;margin:17px 20px 3px}
+.intake-switcher button{border:0;background:transparent;color:#78889b;border-radius:11px;font-size:12px;font-weight:750;min-height:37px}
+.intake-switcher button.selected{color:#273b54;background:white;box-shadow:0 2px 12px #273e5913}
+.intake-panel{display:none;padding:14px 20px 5px}
+.intake-panel.active{display:block}
+.intake-group{margin:0 0 17px}
+.intake-label{display:block;color:#31435a;font-size:12px;font-weight:770;margin:0 0 7px}
+.intake-hint{color:#8a99aa;font-size:10px;line-height:1.5;margin-top:6px}
+.intake-optional{font-weight:500;color:#9aa6b6}
+.intake-input,.intake-textarea{width:100%;border:1px solid #dfe7f0;border-radius:14px;background:#fff;color:#24384f;padding:12px 13px;font-size:13px;outline:none;box-shadow:0 2px 7px #273b5507}
+.intake-input:focus,.intake-textarea:focus{border-color:#83a9d6;box-shadow:0 0 0 3px #91baf42e}
+.intake-textarea{min-height:122px;resize:vertical;line-height:1.55}
+.intake-count{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#98a5b5;margin:5px 0 0}
+.intake-box{background:#fff;border:1px solid #e1e8f0;border-radius:18px;padding:14px;margin:0 0 15px;box-shadow:0 2px 10px #263b5507}
+.intake-box-title{font-size:12px;color:#354c67;font-weight:800;margin-bottom:7px}
+.intake-check-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.intake-check-line>div{flex:1}
+.intake-check-line .sub{font-size:10px;color:#91a0ae;line-height:1.45;margin-top:3px}
+.intake-check-line input{accent-color:#3877cf;width:20px;height:20px;flex:none}
+.intake-actions{display:flex;gap:10px;align-items:center;margin:12px 0 0}
+.intake-primary{flex:1;min-height:46px;background:#253c55;color:#fff;border:0;border-radius:14px;font-size:13px;font-weight:800;box-shadow:0 8px 18px #2c507f22}
+.intake-secondary{border:1px solid #dbe5ef;background:#fff;color:#50759d;border-radius:12px;font-size:11px;font-weight:780;padding:11px 12px}
+.intake-error{color:#bf5148;font-size:11px;line-height:1.45;min-height:16px;margin-top:7px}
+.intake-safefoot{display:flex;gap:7px;color:#8c9aa9;font-size:10px;line-height:1.6;margin:12px 0 19px}
+.intake-safefoot .icon{height:14px;width:14px;flex:none;margin-top:1px}
+.intake-receipt{display:none;background:#fff;border:1px solid #dbe7ec;border-radius:21px;box-shadow:0 12px 30px #1f5e5020;padding:19px;margin:2px 0 14px}
+.intake-receipt.show{display:block}
+.receipt-check{height:42px;width:42px;display:grid;place-items:center;color:#257e67;background:#e5f4ed;border-radius:15px}
+.receipt-check svg{width:22px;height:22px}
+.intake-receipt h3{font-size:19px;letter-spacing:-.03em;margin:11px 0 5px;color:#26465e}
+.intake-receipt p{font-size:11px;color:#718399;line-height:1.58;margin:0 0 11px}
+.receipt-row{padding:9px 0;border-top:1px solid #edf1f6;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#8a98a8}
+.receipt-row strong{font-size:11px;color:#394e65;font-weight:730;text-align:right}
+.intake-pipeline{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:12px 0 10px}
+.intake-pipeline span{padding:6px 8px;border-radius:10px;background:#f0f4f8;font-size:10px;color:#8191a4;font-weight:700}
+.intake-pipeline b{font-weight:500;color:#b0becc;font-size:11px}
+.intake-smallhead{font-size:14px;font-weight:800;color:#263b52;letter-spacing:-.02em;margin:7px 0 9px}
+.inbox-card{background:#fff;border:1px solid #e5ebf2;border-radius:17px;margin:0 0 10px;padding:13px 14px;box-shadow:0 2px 12px #263b5510}
+.inbox-card .inbox-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.inbox-card .inbox-area{font-size:12px;color:#334960;font-weight:820}
+.inbox-card .inbox-meta{font-size:10px;color:#9aa7b5}
+.inbox-card p{font-size:11.5px;line-height:1.6;color:#55667a;margin:9px 0 9px;overflow-wrap:anywhere}
+.inbox-card .inbox-foot{font-size:10px;color:#91a2b3;display:flex;justify-content:space-between;align-items:center;gap:6px;padding-top:8px;border-top:1px solid #f1f3f6}
+.inbox-link{background:none;border:0;color:#3677c4;font-size:10px;font-weight:780;padding:5px 0}
+.intake-empty{color:#8492a3;font-size:11px;line-height:1.6;padding:15px;background:white;border:1px solid #e4ebf3;border-radius:14px}
+.intake-raw{max-height:150px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,monospace;font-size:10px;line-height:1.5;color:#52677c;background:#f5f8fb;border:1px solid #e8edf4;padding:10px;border-radius:12px;margin-top:12px}
+@media(max-width:460px){.intake-hero h2{font-size:28px}}
+
+
+/* Community-facing reporting experience: no developer controls or public raw message feed. */
+.user-report-hero{padding-bottom:17px}
+.user-report-hero p{max-width:335px}
+.community-banner{margin-top:19px;display:flex;align-items:center;gap:11px;border-radius:19px;padding:13px;background:linear-gradient(120deg,#e3f0fe,#ecf4fa);border:1px solid #d8e7f7;color:#23435f;box-shadow:0 5px 14px #1538550a}
+.community-banner-icon{width:34px;height:34px;border-radius:11px;background:white;display:grid;place-items:center;color:#2d76bd;flex-shrink:0}
+.community-banner-icon .icon{width:18px;height:18px}.community-banner>div:nth-child(2){flex:1;min-width:0}
+.community-banner strong{display:block;font-size:12px;line-height:1.4}
+.community-banner span{display:block;font-size:11px;line-height:1.4;margin-top:2px;color:#637f98}
+.community-banner button{border:0;background:#fff;color:#2a74be;width:29px;height:29px;border-radius:50%;display:grid;place-items:center}
+.community-banner button .icon{height:15px;width:15px}
+.report-step{font-weight:780;font-size:14px;color:#29354b;display:flex;align-items:center;gap:9px;margin:24px 0 14px}
+.report-step>span{background:#e9eef9;color:#3972b8;border:1px solid #d6e3f3;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.report-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.report-type{border:1.5px solid #e1e5ef;background:#fff;border-radius:17px;padding:12px 11px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:105px;color:#334357}
+.report-type.selected{border-color:#3e8de5;background:#ecf5ff;box-shadow:inset 0 0 0 .4px #3e8de5}
+.report-type-symbol{color:#3978bb;font-size:20px;font-weight:800;line-height:1.1;margin-bottom:2px}
+.report-type strong{font-size:12.5px;font-weight:750}.report-type small{font-size:10px;line-height:1.4;color:#7a8797}
+.location-share{margin-top:10px;display:flex;align-items:flex-start;gap:10px;border-radius:15px;padding:11px 12px;background:#f1f5fb;cursor:pointer}
+.location-share input{margin:3px 0 0;accent-color:#286fd3}.location-share strong{font-size:11px;display:block;color:#344359}.location-share small{font-size:10px;display:block;color:#7b889a;line-height:1.4;margin-top:3px}
+.need-selector{display:flex;flex-wrap:wrap;gap:7px}.need-toggle{border:1px solid #d6dfeb;border-radius:30px;background:white;color:#44566e;padding:9px 11px;font-weight:650;font-size:11px}
+.need-toggle.selected{background:#e2f0ff;color:#1b62b9;border-color:#79afe8}
+.intake-input[type=number]{-moz-appearance:textfield}.intake-input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.intake-more{border:1px solid #e1e8f0;background:#fff;border-radius:15px;padding:12px 13px;margin-top:16px}
+.intake-more>summary{font-size:12px;font-weight:730;cursor:pointer;color:#3b4e63}.intake-more>summary span{float:right;color:#71869e;font-weight:500;font-size:10px}.intake-more .intake-group{margin-top:14px;margin-bottom:0}
+.report-safety{display:flex;align-items:flex-start;gap:8px;background:#fff9e9;color:#75664b;padding:12px;border:1px solid #f0e3ba;border-radius:14px;margin-top:18px;font-size:10.5px;line-height:1.5}
+.report-safety .icon{width:15px;height:15px;flex-shrink:0}
+.submission-disclaimer{font-size:10px;color:#8892a0;text-align:center;line-height:1.5;margin:12px 0}
+.myreport-nearby{border:0;background:none;color:#3977c4;font-size:12px;font-weight:730;margin:15px auto 5px;display:flex;gap:5px;align-items:center}.myreport-nearby .icon{width:13px;height:13px}
+.myreport-empty{padding:27px 18px;text-align:center;border:1px dashed #d5deeb;border-radius:20px;background:#fbfdff}
+.myreport-empty .circle{width:46px;height:46px;border-radius:50%;background:#edf4ff;color:#4684c5;display:grid;place-items:center;margin:0 auto 10px}.myreport-empty .icon{width:22px;height:22px}
+.myreport-empty strong{display:block;font-size:14px;color:#334559}.myreport-empty p{font-size:11px;color:#7f8a98;line-height:1.5}
+.myreport-status{color:#317e63;background:#e3f5eb;border-radius:20px;padding:5px 7px;font-size:10px;font-weight:700;white-space:nowrap}
+.myreport-tag{font-size:10px;color:#55738c;font-weight:700;margin:4px 0 0}
+.myreport-label{font-size:10px;color:#7e899a;display:block;margin-bottom:5px}
+.inbox-card p{overflow-wrap:anywhere}
+@media(max-width:480px){.report-type-grid{gap:8px}.report-type{min-height:100px}.user-report-hero p{font-size:12px}}
+
+.alerts-location-note{padding:0 26px 13px;font-size:10px;line-height:1.5;color:#73869a}.alert-item .meta{line-height:1.5}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol><symbol id="i-report" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5c0 4.7-3.8 8.5-8.5 8.5a8 8 0 0 1-4.2-1.1L3 21l1.3-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 11h.1M12 11h.1M16 11h.1"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 22 8-4V6l-8-4-8 4v12z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-warning" viewBox="0 0 24 24"><path d="m10.3 4-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0z"/><path d="M12 9v5m0 3h.01"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol></defs></svg>
+<div class="app-layout">
+<aside class="side"><div class="eyebrow">HCDE 509 · Phase 3 Prototype</div><h1>ReliefDesk<span style="color:#8e9aaa">.</span><br>Know what<br>matters nearby.</h1><p>An evidence-first disaster information experience. From an <strong>iOS-style notification</strong> to incident details, community reporting, and an evidence-grounded assistant.</p><div class="mini-divider"></div><div class="steps"><div class="step"><span class="step-num">01</span><div><b>Collect.</b><br>People submit incident and relief-need messages.</div></div><div class="step"><span class="step-num">02</span><div><b>Process.</b><br>Phase 2 structures, redacts and deduplicates reports.</div></div><div class="step"><span class="step-num">03</span><div><b>Notify.</b><br>Open an alert and understand the incident.</div></div><div class="step"><span class="step-num">04</span><div><b>Clarify.</b><br>Ask evidence-grounded questions about one event.</div></div></div><div class="actions"><button class="action-btn primary" id="trigger-left"><svg class="icon"><use href="#i-bell"/></svg> Trigger alert</button><button class="action-btn" id="reset-left"><svg class="icon"><use href="#i-refresh"/></svg> Restart demo</button></div><p class="small">Browser prototype · not an OS-level push notification</p></aside>
+<section class="phone" aria-label="ReliefDesk interactive iPhone simulator"><div class="phone-screen"><div class="island"></div><div class="statusbar"><span>9:41</span><span class="status-right"><span class="signal"></span><span style="font-size:12px">◕</span><span class="battery"><i></i></span></span></div>
+<div class="view home active" id="view-home"><div class="home-content"><div class="demo-label" style="top:55px;left:24px">SIMULATED PHONE HOME SCREEN</div><div class="home-time">9:41</div><div class="home-date">Thursday, December 10</div><div class="widgets"><div class="widget"><span class="smalllabel">Weather</span><div class="widget-weather"><span style="font-size:33px">☁</span><span style="font-size:28px;font-weight:650">18°</span></div><span class="smalllabel">Cloudy · Demo</span></div><div class="widget"><span class="smalllabel">Calendar</span><div style="font-size:14px;font-weight:700;margin-top:15px">THURSDAY</div><div class="large">10</div></div></div><div class="app-grid"><button class="app-icon" data-other><span class="sq" style="background:#48ad7c">☎</span>Phone</button><button class="app-icon" data-other><span class="sq" style="background:#43bb76">●</span>Messages</button><button class="app-icon" data-other><span class="sq" style="background:#618dc8">◈</span>Safari</button><button class="app-icon" data-other><span class="sq" style="background:#e5a65f">♫</span>Music</button><button class="app-icon" data-other><span class="sq" style="background:#f6f6f7;color:#dd6663">▣</span>Photos</button><button class="app-icon" data-other><span class="sq" style="background:#f6f6f7;color:#555">◷</span>Clock</button><button class="app-icon" data-other><span class="sq" style="background:#f2f2f2;color:#777">⚙</span>Settings</button><button class="app-icon" id="open-relief"><span class="sq" style="background:#e66551">✳</span>ReliefDesk</button></div></div><div class="dock"><div class="sq" style="background:#42b879">☎</div><div class="sq" style="background:#53b9f2">✉</div><div class="sq" style="background:#f4f5f6;color:#5683ad">◉</div><div class="sq" style="background:#e5e7ea;color:#54687b">◐</div></div></div>
+<div class="notification" id="notification" role="button" tabindex="0" aria-label="Flood alert notification. Tap to view incident details"><div class="notif-top"><span class="notif-logo">✳</span><span>RELIEFDESK</span><span class="notif-time">now</span></div><button type="button" class="notif-close" id="dismiss-notif" aria-label="Dismiss alert">×</button><div class="notif-title" id="notif-title">Flood report near Delmas 60</div><div class="notif-body" id="notif-desc">Residents reported a shortage of clean water. Tap to see available incident information.</div><div class="notif-actions"><span class="notif-tag">HIGH PRIORITY</span><span class="notif-link">View details ›</span></div></div>
+<div class="view appview" id="view-otherapp" style="background:#f7f8fb"><div class="head" style="padding-top:62px"><div class="topline"><button class="round-btn" id="otherapp-back" aria-label="Home">‹</button><span style="font-size:13px;font-weight:750;color:#677484">Messages</span><button class="round-btn" id="otherapp-trigger" aria-label="Simulate notification"><svg class="icon"><use href="#i-bell"/></svg></button></div><h2 style="margin-top:28px">Messages</h2><div class="subhead">An unrelated app · Simulated background</div></div><div class="scroll" style="padding:5px 18px"><div class="info-card" style="display:flex;gap:13px;align-items:center"><div style="width:42px;height:42px;border-radius:50%;background:#c4d1ed;display:grid;place-items:center;color:#fff;font-weight:800">A</div><div><b style="font-size:14px">Alex</b><div style="font-size:12px;color:#8994a2;margin-top:4px">See you later! Have a good day.</div></div></div><div class="info-card" style="display:flex;gap:13px;align-items:center"><div style="width:42px;height:42px;border-radius:50%;background:#debfda;display:grid;place-items:center;color:#fff;font-weight:800">S</div><div><b style="font-size:14px">Sam</b><div style="font-size:12px;color:#8994a2;margin-top:4px">Shared 3 photos</div></div></div><div class="info-card" style="display:flex;gap:13px;align-items:center"><div style="width:42px;height:42px;border-radius:50%;background:#bedbd5;display:grid;place-items:center;color:#fff;font-weight:800">T</div><div><b style="font-size:14px">Taylor</b><div style="font-size:12px;color:#8994a2;margin-top:4px">Thank you!</div></div></div></div><button id="otherapp-action" class="large-cta" style="position:absolute;bottom:47px;left:25px;width:calc(100% - 50px)">Simulate incoming ReliefDesk notification</button></div>
+<div class="view appview" id="view-alerts"><div class="head"><div class="topline"><div class="mini-brand"><span class="mark">✳</span> ReliefDesk</div><button class="round-btn" id="home-from-alerts" title="Return to simulated phone home"><svg class="icon"><use href="#i-chevron"/></svg></button></div><h2>Nearby updates.</h2><div class="subhead">Community-reported incidents near your sample location · Demo only</div><div class="alerts-location-note">* Approximate straight-line distance to a reporting device, not a confirmed disaster site. Uses sample location.</div></div><div class="filter-strip" id="filter-strip"><button class="chip active" data-filter="all">All alerts</button><button class="chip" data-filter="high">High priority</button><button class="chip" data-filter="medium">Medium</button><button class="chip" data-filter="low">Low</button></div><div class="scroll"><div class="alert-list" id="alert-list"></div></div><div class="tabs"><button class="tab active" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
+<div class="view appview" id="view-reports">
+  <div class="scroll intake-scroll">
+    <div class="intake-hero user-report-hero">
+      <div class="intake-topline"><div class="mini-brand"><span class="mark">✳</span> ReliefDesk</div><span class="report-demo-tag">DEMO</span></div>
+      <div class="intake-eyebrow">COMMUNITY CARE</div>
+      <h2>Share what’s happening<span style="color:#9eb1c6">.</span></h2>
+      <p>Whether you live here or help respond, your firsthand report can help the community understand what’s happening.</p>
+      <div class="community-banner"><div class="community-banner-icon"><svg class="icon"><use href="#i-pin"/></svg></div><div><strong>Looking for nearby updates?</strong><span>Browse reported incidents and what people need.</span></div><button id="report-nearby" type="button" aria-label="See nearby alerts"><svg class="icon"><use href="#i-chevron"/></svg></button></div>
+    </div>
+    <div class="intake-switcher" role="group" aria-label="Report sections">
+      <button type="button" class="selected" data-intake-panel="submit" aria-pressed="true">New report</button>
+      <button type="button" data-intake-panel="incoming" aria-pressed="false">My reports <span id="incoming-count">0</span></button>
+    </div>
+    <section class="intake-panel active" id="intake-submit-panel" aria-label="Report what you know">
+      <div id="intake-form-wrap">
+        <form id="intake-form" novalidate>
+          <div class="report-step"><span>1</span> What would you like to report?</div>
+          <div class="report-type-grid" role="group" aria-label="Report type">
+            <button class="report-type selected" type="button" data-report-type="help" aria-pressed="true"><span class="report-type-symbol">✚</span><strong>Need help</strong><small>Water, medical care, rescue…</small></button>
+            <button class="report-type" type="button" data-report-type="hazard" aria-pressed="false"><span class="report-type-symbol">⚠</span><strong>Damage or hazard</strong><small>Roads, buildings, flooding…</small></button>
+            <button class="report-type" type="button" data-report-type="offer" aria-pressed="false"><span class="report-type-symbol">♡</span><strong>Offer help</strong><small>Available supplies or support</small></button>
+            <button class="report-type" type="button" data-report-type="other" aria-pressed="false"><span class="report-type-symbol">•••</span><strong>Other update</strong><small>Anything else you've seen</small></button>
+          </div>
+
+          <div class="report-step"><span>2</span> Where is this happening?</div>
+          <div class="intake-group" style="margin-top:4px">
+            <label class="intake-label" for="intake-area">Area, street or nearby landmark <span class="intake-optional">If known</span></label>
+            <input class="intake-input" id="intake-area" placeholder="e.g. Delmas 60, near the market" maxlength="90" autocomplete="off"/>
+            <div class="intake-hint">Describe where the incident is, which may be different from where you are.</div>
+            <label class="location-share"><input type="checkbox" id="intake-location"/><span><strong>Include my approximate phone location</strong><small>Demo uses a sample position, not your real GPS. Optional.</small></span></label>
+          </div>
+
+          <div class="report-step"><span>3</span> Tell us what you know</div>
+          <div class="intake-group" style="margin-top:4px">
+            <label class="intake-label" for="intake-message">Describe the situation <span style="color:#d46c5a">*</span></label>
+            <textarea class="intake-textarea" id="intake-message" maxlength="650" placeholder="What happened? What have you seen or heard? What help is needed?" required></textarea>
+            <div class="intake-count"><span>Share observable details; avoid names or other people’s contact information.</span><span id="intake-charcount">0 / 650</span></div>
+          </div>
+          <div class="intake-group">
+            <label class="intake-label" for="intake-people">People affected <span class="intake-optional">Optional</span></label>
+            <input class="intake-input" id="intake-people" inputmode="numeric" type="number" min="1" max="1000000" placeholder="Approximate number, if known"/>
+          </div>
+          <div class="intake-group">
+            <label class="intake-label">What kind of assistance is needed? <span class="intake-optional">Optional</span></label>
+            <div class="need-selector" role="group" aria-label="Select needs">
+              <button type="button" class="need-toggle" data-need="Water" aria-pressed="false">Water</button>
+              <button type="button" class="need-toggle" data-need="Food" aria-pressed="false">Food</button>
+              <button type="button" class="need-toggle" data-need="Medical" aria-pressed="false">Medical</button>
+              <button type="button" class="need-toggle" data-need="Shelter" aria-pressed="false">Shelter</button>
+              <button type="button" class="need-toggle" data-need="Rescue" aria-pressed="false">Rescue</button>
+            </div>
+            <div class="intake-hint">You can choose more than one, or leave this blank.</div>
+          </div>
+          <div class="intake-group">
+            <label class="intake-label" for="intake-urgency">Is anyone in immediate danger? <span class="intake-optional">If known</span></label>
+            <select class="intake-input" id="intake-urgency"><option value="unknown">I'm not sure</option><option value="yes">Yes, urgent help is needed</option><option value="no">No immediate danger reported</option></select>
+            <div class="intake-hint">This is your observation, not an official severity assessment.</div>
+          </div>
+          <details class="intake-more"><summary>Optional follow-up contact <span>Private</span></summary><div class="intake-group"><label class="intake-label" for="intake-contact">Phone or email</label><input class="intake-input" id="intake-contact" placeholder="Only if responders need to reach you" maxlength="80" autocomplete="off"/><div class="intake-hint">Not shown on public alerts. In a real app, access would need to be restricted.</div></div></details>
+          <div class="report-safety"><svg class="icon"><use href="#i-info"/></svg><span>If someone is in immediate danger, contact local emergency services. This demo cannot dispatch help or send real warnings.</span></div>
+          <div class="intake-actions"><button type="button" class="intake-secondary" id="intake-sample">Try an example</button><button type="submit" class="intake-primary">Submit report <svg class="icon" style="width:15px;height:15px;vertical-align:middle"><use href="#i-chevron"/></svg></button></div>
+          <div id="intake-error" class="intake-error" role="alert" aria-live="polite"></div>
+          <p class="submission-disclaimer">Prototype · Your report will only be saved during this browser session.</p>
+        </form>
+      </div>
+      <div class="intake-receipt" id="intake-receipt" aria-live="polite">
+        <div class="receipt-check"><svg class="icon"><use href="#i-check"/></svg></div>
+        <h3>Your report is saved</h3>
+        <p>You can find it under <strong>My reports</strong>. This prototype stores your report locally for the demo. It has <strong>not been sent, reviewed, or turned into a public alert</strong>.</p>
+        <div class="receipt-row"><span>Reference</span><strong id="receipt-id">DEMO-001</strong></div>
+        <div class="receipt-row"><span>Status</span><strong>Saved on this device</strong></div>
+        <div class="receipt-row"><span>Visibility</span><strong>Only visible to you in this demo</strong></div>
+        <div class="intake-actions" style="margin-top:20px"><button type="button" class="intake-secondary" id="intake-again">Report something else</button><button type="button" class="intake-primary" id="intake-review">My reports</button></div>
+        <button class="myreport-nearby" id="receipt-nearby" type="button">Explore nearby alerts <svg class="icon"><use href="#i-chevron"/></svg></button>
+      </div>
+    </section>
+    <section class="intake-panel" id="intake-incoming-panel" aria-label="My submitted reports">
+      <div class="intake-smallhead">Reports you've shared</div>
+      <div class="intake-hint" style="margin-bottom:12px">These are your submissions in this demo session. Community members see only summarized incident updates in Alerts, not each other’s private reports.</div>
+      <div id="intake-incoming-list"></div>
+      <button type="button" class="intake-primary" id="new-report-from-list" style="width:100%;margin-top:16px">+ Create a new report</button>
+    </section>
+  </div>
+  <div class="tabs"><button class="tab" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab active" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div>
+</div>
+<div class="view appview" id="view-detail"><div class="scroll"><div class="detail-hero"><div class="detail-nav"><button class="round-btn" id="detail-back" aria-label="Back to alerts"><svg class="icon"><use href="#i-arrow"/></svg></button><h3>Incident details</h3><div class="spacer"></div></div><div class="hero-info"><span class="pill"><span class="dot"></span><span id="detail-priority">HIGH PRIORITY</span></span><h2 id="detail-title">Water shortage in Delmas 60</h2><p id="detail-subtitle">Reported incident · Information has not been independently verified.</p></div><div class="distance-card"><div><div class="title">APPROXIMATE DISTANCE</div><div class="subtext"><svg class="icon" style="display:inline-block;vertical-align:middle"><use href="#i-pin"/></svg> From demo user position</div><div class="hint">To reporting device estimate, not a verified incident site</div></div><div style="text-align:right"><div class="distance-number" id="distance-value">~3.4 km</div><div class="hint">straight line</div></div></div></div><div class="detail-content"><h3 class="section-title">What we know</h3><div class="info-card"><div class="label">Situation summary</div><p id="summary-text"></p></div><div class="info-card"><div class="label">Reported needs</div><div id="needs-box"></div></div><div class="info-card"><div class="label">Reported damage</div><div id="damage-box"></div></div><div class="info-card"><div class="label">Report information</div><div class="evidence-row" style="margin-top:0;padding-top:0;border:0"><span id="report-count">12 messages</span><span id="updated-label">Updated 5 min ago</span></div><p class="subtle-note" id="source-ids" style="margin-top:10px"></p></div><p class="subtle-note" style="margin:5px 0 17px"><svg class="icon" style="display:inline-block;vertical-align:middle;width:12px"><use href="#i-info"/></svg> These are unverified reports, not official emergency guidance. Absence of damage reports does not mean an area is safe.</p><button class="large-cta" id="ask-assistant"><svg class="icon"><use href="#i-spark"/></svg> Ask about this incident <svg class="icon"><use href="#i-chevron"/></svg></button></div></div><div class="tabs"><button class="tab active" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
+<div class="view chatview" id="view-chat"><div class="chat-header"><button class="round-btn" id="chat-back" aria-label="Back to incident"><svg class="icon"><use href="#i-arrow"/></svg></button><div class="title"><h3>Ask ReliefDesk</h3><p id="chat-header-sub">Incident-specific information</p></div><button class="round-btn" id="clear-chat" title="Clear conversation"><svg class="icon"><use href="#i-refresh"/></svg></button></div><div class="chat-context"><div class="context-chip"><svg class="icon"><use href="#i-shield"/></svg><span>Evidence-grounded demo · No external data access</span></div></div><div class="chat-main" id="chat-main"><div class="chat-messages" id="chat-messages"></div></div><div class="suggestions" id="suggestions"><button class="suggestion" data-question="What help is needed?">What help is needed?</button><button class="suggestion" data-question="Where was this reported?">Where is it?</button><button class="suggestion" data-question="How far away is it?">Distance from me</button><button class="suggestion" data-question="Is it safe there?">Is it safe?</button></div><form class="chat-compose" id="chat-form"><input id="chat-input" autocomplete="off" maxlength="220" placeholder="Ask about this incident…" aria-label="Ask a question"/><button type="submit" aria-label="Send question"><svg class="icon"><use href="#i-send"/></svg></button></form><div class="tabs"><button class="tab" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab active" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
+<div class="toast" id="toast" aria-live="polite"></div><div class="home-indicator"></div></div></section>
+<aside class="side demo-panel"><div><div class="eyebrow">Interactive controls</div><h2 style="margin:11px 0 2px;font-size:24px;letter-spacing:-.04em">Try the flow</h2><div class="actions"><button class="action-btn primary" id="trigger-right">Show notification</button><button class="action-btn" id="reset-right">Reset</button></div><div class="switch-row"><button id="coordinates-switch" class="switch on" role="switch" aria-checked="true" aria-label="Demo coordinates available"></button>Demo location available</div><div class="tip"><b>How to test</b><br>Start on the simulated phone Home Screen. Trigger the notification, open the incident, then ask factual and out-of-scope questions. Use Report to describe a local incident and review your own demo submissions. This browser demo uses a deterministic evidence lookup; it does not call Ollama.</div></div><div><div class="metrics"><div class="metric"><b>3</b><small>Example incidents</small></div><div class="metric"><b>0</b><small>External APIs required</small></div></div><div class="legend">Distance is computed by Haversine from fictional coordinates. Disaster reports are synthetic; no live incident feed, real push notifications, or user geolocation is used.</div><div class="desktop-footer">Inspired by Apple's iOS 26 HIG / Liquid Glass. Independent web prototype, not an Apple native component library.</div></div></aside>
+</div>
+<script>
+'use strict';
+// Synthetic incident dataset. No real emergency claims, personal information, or live API use.
+const incidents=[
+ {id:'rd-101',type:'Water shortage',name:'Delmas 60',category:'Water',priority:'high',summary:'Residents report a shortage of clean water. A message describes 200 families affected in Delmas 60.',needs:['Clean drinking water for 200 families'],damage:[],count:12,updated:'5 min ago',ids:['#3','#5','#8','#11'],location:{lat:18.5583,lng:-72.3072,accuracy:800},source:'Representative reporting device coordinates; approximate.',time:'2 min ago'},
+ {id:'rd-102',type:'Bridge damage',name:'Jacmel',category:'Infrastructure',priority:'medium',summary:'A bridge near Jacmel has been reported damaged. The extent of damage has not been independently confirmed.',needs:[],damage:['A bridge was reported damaged'],count:4,updated:'12 min ago',ids:['#14','#17'],location:null,source:'Reported area only; no usable device coordinates.',time:'12 min ago'},
+ {id:'rd-103',type:'Medical supplies needed',name:'Carrefour',category:'Medical',priority:'high',summary:'A clinic in Carrefour reports an urgent need for additional medical supplies.',needs:['Medical supplies for a local clinic'],damage:[],count:3,updated:'22 min ago',ids:['#21','#22'],location:{lat:18.536,lng:-72.396,accuracy:1200},source:'Representative reporting device coordinates; approximate.',time:'22 min ago'}
+];
+const demoUser={lat:18.5397,lng:-72.335}; // Simulated location, not the user's actual location.
+let current=incidents[0], filter='all', detailSource='alerts', chatSource='detail', coordAvailable=true, noticeTimeout=null,toastTimeout=null, chatHistory=[];
+let intakePanel='submit', demoSubmissions=[];
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+function icon(name,style=''){return `<svg class="icon" style="${style}" aria-hidden="true"><use href="#i-${name}"/></svg>`}
+function kmBetween(a,b){const R=6371,toRad=x=>x*Math.PI/180,dlat=toRad(b.lat-a.lat),dlng=toRad(b.lng-a.lng);const h=Math.sin(dlat/2)**2+Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dlng/2)**2;return R*2*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
+function distanceText(item){return coordAvailable&&item.location?'~'+kmBetween(demoUser,item.location).toFixed(1)+' km':'Unavailable'}
+function showToast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),2300)}
+function navigate(name){$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));$$('.tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.tab===(name==='detail'?detailSource:name)));if(name==='reports')renderIncoming();if(name==='chat')scrollChat();}
+function showNotification(){current=incidents[0];navigate('otherapp');const n=$('#notification');n.classList.add('show');clearTimeout(noticeTimeout);noticeTimeout=setTimeout(()=>n.classList.remove('show'),10500)}
+function hideNotification(){clearTimeout(noticeTimeout);$('#notification').classList.remove('show')}
+function renderAlerts(){const items=incidents.filter(i=>filter==='all'||i.priority===filter).sort((a,b)=>(a.location&&coordAvailable?kmBetween(demoUser,a.location):9999)-(b.location&&coordAvailable?kmBetween(demoUser,b.location):9999));$('#alert-list').innerHTML=items.map(i=>`<button class="alert-item" data-incident="${i.id}"><div class="line"><span class="type-icon">${icon('warning','width:22px;height:22px')}</span><div style="flex:1"><h3>${i.type}</h3><span class="meta">${escapeHTML(i.name)} · ${i.count} reports · ${distanceText(i)}*</span></div><span class="small-badge ${i.priority==='medium'?'mid':i.priority==='low'?'low':''}">${i.priority.toUpperCase()}</span></div><p>${i.summary}</p><div class="line"><span class="meta">${icon('clock','height:12px;width:12px;vertical-align:middle')} ${i.time}</span><span style="color:var(--blue);font-size:11px;font-weight:750">View details →</span></div></button>`).join('')||'<div class="empty">No alerts match this filter.</div>';$$('[data-incident]').forEach(b=>b.onclick=()=>openDetail(b.dataset.incident));}
+function fillRows(target,values,none){const el=$(target);el.innerHTML=values.length?values.map(v=>`<div class="section-row"><span class="bullet green"></span><span>${v}</span></div>`).join(''):`<div class="section-row" style="color:#8b97a5">${icon('info','height:14px;width:14px')} ${none}</div>`}
+function openDetail(id,source='alerts'){detailSource=source;current=incidents.find(i=>i.id===id)||incidents[0];hideNotification();$('#detail-title').textContent=current.type+' · '+current.name;$('#detail-priority').textContent=current.priority.toUpperCase()+' PRIORITY';$('#detail-subtitle').textContent='Reported in '+current.name+' · Unverified community reports';$('#distance-value').textContent=distanceText(current);$('#summary-text').textContent=current.summary;$('#report-count').textContent=current.count+' reports';$('#updated-label').textContent='Updated '+current.updated;$('#source-ids').textContent='Example source IDs: '+current.ids.join(', ')+' · Locations are approximate.';fillRows('#needs-box',current.needs,'No needs were mentioned in the available reports.');fillRows('#damage-box',current.damage,'No damage has been reported. This does not confirm the area is safe.');chatHistory=[];renderChat();navigate('detail')}
+function initialAssistant(){return `You can ask me about the reported needs, damage, location, distance, and report count for ${current.name}. I only use the available demo incident records.`}
+function renderChat(){if(!chatHistory.length)chatHistory=[{role:'assistant',text:initialAssistant(),source:'Incident '+current.id}];$('#chat-header-sub').textContent=current.name+' · '+current.count+' reports';const outer=$('#chat-messages');outer.innerHTML='';chatHistory.forEach(m=>{const line=document.createElement('div');line.className='chat-line '+m.role;if(m.role==='assistant'){const a=document.createElement('div');a.className='avatar';a.innerHTML=icon('spark');line.append(a)}const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=m.text;if(m.source){const s=document.createElement('div');s.className='source';s.textContent=m.source;bubble.append(s)}line.append(bubble);outer.append(line)});scrollChat()}
+function scrollChat(){requestAnimationFrame(()=>{const c=$('#chat-main');c.scrollTop=c.scrollHeight})}
+function answerQuestion(q,item){const query=q.toLowerCase();const evidence='Evidence: '+item.ids.join(', ')+' · '+item.count+' reports';const insufficient='The available reports do not contain enough verified information to answer that. I cannot infer details that were not reported.';const includes=(...words)=>words.some(w=>query.includes(w));
+ if(includes('safe','danger','evacuat','escape','should i go','risk to me','route','where should','what should i do')) return {text:'I cannot determine whether this area is safe or recommend an evacuation route from these reports. Please follow instructions from local emergency authorities.',source:'Safety status not established'};
+ if(includes('distance','how far','from me','near me','close to me','kilometer','km away')) return {text:item.location&&coordAvailable?`The reporting device’s estimated location is approximately ${kmBetween(demoUser,item.location).toFixed(1)} km in a straight line from the simulated user position. This is not a verified incident-site distance or travel distance.`:'The available data does not include both required coordinates, so a reliable distance cannot be calculated.',source:'Computed from synthetic coordinates, not generated by an LLM'};
+ if(includes('where','location','address','street','coordinates','place','which area'))return {text:`The reported area is ${item.name}. ${item.location?'A reporting device has an approximate location estimate, but the exact incident address is not verified.':'No reporting-device coordinates are available.'}`,source:'Incident area · '+item.id};
+ if(includes('how many report','number of report','reports','messages','sources','confirm','verified','trust'))return {text:`There are ${item.count} recorded messages associated with this incident. Multiple messages do not independently verify that the claims are true.`,source:evidence};
+ if(includes('injur','dead','fatal','casualt','people hurt','death'))return {text:insufficient,source:'No injury or fatality count in available incident data'};
+ if(includes('damage','broken','destroy','bridge','road','power','flooded building'))return {text:item.damage.length?'The reported damage is: '+item.damage.join('; ')+'.':'The available reports for this incident do not mention damage. That does not mean no damage exists.',source:evidence};
+ if(includes('need','help','water','supply','medical','food','shelter','rescue','urgent','affected','famil','people','how many'))return {text:item.needs.length?'The available reports mention: '+item.needs.join('; ')+'.':'The available incident records do not state a specific relief need.',source:evidence};
+ if(includes('when','time','last update','recent','new'))return {text:`The incident record was last updated ${item.updated}. This is a synthetic demo timestamp, not a live update.`,source:'Incident metadata'};
+ if(includes('happened','summary','tell me','about','what is this','incident','situation'))return {text:item.summary,source:evidence};
+ return {text:'I can help with the available details of this incident: reported needs, damage, area, approximate distance and report count. '+insufficient,source:'Question outside the current report data'};
+}
+function ask(q){const value=(q||'').trim();if(!value)return;chatHistory.push({role:'user',text:value});chatHistory.push({role:'assistant',...answerQuestion(value,current)});renderChat();}
+
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+// The app is shown from the community's perspective. Keep Phase 2-shaped records internal;
+// residents never see input JSON, sender IDs, deduplication details or other people's raw messages.
+let reportType='help';
+const selectedNeeds=new Set();
+function selectIntakePanel(panel){
+ intakePanel=panel;
+ $$('[data-intake-panel]').forEach(b=>{const isActive=b.dataset.intakePanel===panel;b.classList.toggle('selected',isActive);b.setAttribute('aria-pressed',String(isActive));});
+ $('#intake-submit-panel').classList.toggle('active',panel==='submit');
+ $('#intake-incoming-panel').classList.toggle('active',panel==='incoming');
+ if(panel==='incoming')renderIncoming();
+ const sc=$('#view-reports .intake-scroll');if(sc)sc.scrollTop=0;
+}
+function renderIncoming(){
+ const list=[...demoSubmissions].reverse();
+ $('#incoming-count').textContent=String(list.length);
+ $('#intake-incoming-list').innerHTML=list.length?list.map(item=>`
+  <article class="inbox-card">
+   <div class="inbox-row"><span class="inbox-area">${escapeHTML(item.area||'Location not specified')}</span><span class="myreport-status">Saved · demo</span></div>
+   <div class="myreport-tag">${escapeHTML(item.typeLabel)} · ${escapeHTML(item.time)}</div>
+   <p>${escapeHTML(item.description)}</p>
+   ${item.needs.length?`<div class="inbox-foot"><span>Needs mentioned: ${escapeHTML(item.needs.join(', '))}</span></div>`:''}
+   <div class="inbox-foot"><span>Not sent to emergency services · Not publicly published</span></div>
+  </article>`).join(''):`<div class="myreport-empty"><div class="circle">${icon('report')}</div><strong>No reports yet</strong><p>When you share an incident, your submission will appear here in this demo.</p></div>`;
+}
+function formatTime(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+const typeLabels={help:'Need help',hazard:'Damage or hazard',offer:'Offer help',other:'Other update'};
+function submitIntake(e){
+ e.preventDefault();
+ const area=$('#intake-area').value.trim(),description=$('#intake-message').value.trim(),contact=$('#intake-contact').value.trim();
+ const people=$('#intake-people').value.trim(),urgency=$('#intake-urgency').value;
+ if(description.length<12){$('#intake-error').textContent='Please add a little more detail about what happened (at least 12 characters).';$('#intake-message').focus();return;}
+ if(people&&(!/^\d+$/.test(people)||Number(people)<1||Number(people)>1000000)){$('#intake-error').textContent='Please enter a valid approximate number of people.';$('#intake-people').focus();return;}
+ $('#intake-error').textContent='';
+ const number=demoSubmissions.length+1,id='DEMO-'+String(number).padStart(3,'0');
+ // Natural-language details preserve compatibility with the Phase 2 text-processing contract.
+ const pieces=[`Type: ${typeLabels[reportType]}.`,area?`Incident reported near ${area}.`:'',description,
+   people?`Approximately ${people} people are reported affected.`:'',
+   selectedNeeds.size?`Assistance mentioned: ${[...selectedNeeds].join(', ')}.`:'',
+   urgency==='yes'?'Reporter says immediate danger is present.':urgency==='no'?'Reporter does not know of immediate danger.':''].filter(Boolean);
+ const payload={time:formatTime(new Date()),sender:contact||'anonymous-demo-'+number,
+   location:$('#intake-location').checked?{latitude:demoUser.lat,longitude:demoUser.lng,accuracy_m:800}:null,message:pieces.join(' ')};
+ demoSubmissions.push({id,area:area||'Location not specified',description,typeLabel:typeLabels[reportType],time:'Just now',needs:[...selectedNeeds],payload});
+ $('#receipt-id').textContent=id;
+ $('#intake-form-wrap').style.display='none';$('#intake-receipt').classList.add('show');
+ renderIncoming();
+ $('#view-reports .intake-scroll').scrollTop=130;
+ showToast('Saved in this demo · not sent');
+}
+function resetIntakeForm(){
+ $('#intake-form').reset();$('#intake-charcount').textContent='0 / 650';$('#intake-error').textContent='';
+ reportType='help';selectedNeeds.clear();
+ $$('[data-report-type]').forEach(b=>{let a=b.dataset.reportType===reportType;b.classList.toggle('selected',a);b.setAttribute('aria-pressed',String(a));});
+ $$('[data-need]').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false');});
+ $('.intake-more').open=false;
+ $('#intake-form-wrap').style.display='block';$('#intake-receipt').classList.remove('show');
+ selectIntakePanel('submit');
+}
+$('#intake-form').addEventListener('submit',submitIntake);
+$('#intake-message').addEventListener('input',e=>$('#intake-charcount').textContent=e.target.value.length+' / 650');
+$$('[data-report-type]').forEach(b=>b.onclick=()=>{reportType=b.dataset.reportType;$$('[data-report-type]').forEach(c=>{let selected=c===b;c.classList.toggle('selected',selected);c.setAttribute('aria-pressed',String(selected));});});
+$$('[data-need]').forEach(b=>b.onclick=()=>{const n=b.dataset.need;if(selectedNeeds.has(n))selectedNeeds.delete(n);else selectedNeeds.add(n);b.classList.toggle('selected',selectedNeeds.has(n));b.setAttribute('aria-pressed',String(selectedNeeds.has(n)));});
+$('#intake-sample').onclick=()=>{
+ $('#intake-area').value='Delmas 60, near the community center';
+ $('#intake-message').value='Several families have been without clean drinking water since yesterday. The community center needs water deliveries.';
+ $('#intake-people').value='20';
+ reportType='help';$$('[data-report-type]').forEach(b=>{const a=b.dataset.reportType==='help';b.classList.toggle('selected',a);b.setAttribute('aria-pressed',String(a));});
+ selectedNeeds.clear();selectedNeeds.add('Water');$$('[data-need]').forEach(b=>{const a=selectedNeeds.has(b.dataset.need);b.classList.toggle('selected',a);b.setAttribute('aria-pressed',String(a));});
+ $('#intake-message').dispatchEvent(new Event('input'));$('#intake-error').textContent='';
+ showToast('Example added · edit anything before saving');
+};
+$('#intake-again').onclick=resetIntakeForm;
+$('#intake-review').onclick=()=>{resetIntakeForm();selectIntakePanel('incoming')};
+$('#new-report-from-list').onclick=resetIntakeForm;
+$('#report-nearby').onclick=()=>navigate('alerts');
+$('#receipt-nearby').onclick=()=>navigate('alerts');
+$$('[data-intake-panel]').forEach(b=>b.onclick=()=>selectIntakePanel(b.dataset.intakePanel));
+renderIncoming();
+
+function resetDemo(){
+ demoSubmissions=[];resetIntakeForm();renderIncoming();
+ filter='all';$$('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter==='all'));renderAlerts();hideNotification();chatHistory=[];current=incidents[0];navigate('home');showToast('Demo reset · trigger an alert or submit a report');
+}
+$('#trigger-left').onclick=showNotification;$('#trigger-right').onclick=showNotification;$('#reset-left').onclick=resetDemo;$('#reset-right').onclick=resetDemo;$('#notification').onclick=()=>openDetail('rd-101');$('#notification').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail('rd-101')}};$('#dismiss-notif').onclick=e=>{e.stopPropagation();hideNotification();showToast('Alert dismissed · it remains in the app')};$('#open-relief').onclick=()=>{hideNotification();navigate('alerts')};$$('[data-other]').forEach(b=>b.onclick=()=>navigate('otherapp'));$('#otherapp-back').onclick=()=>navigate('home');$('#otherapp-trigger').onclick=showNotification;$('#otherapp-action').onclick=showNotification;$('#home-from-alerts').onclick=()=>navigate('home');$('#detail-back').onclick=()=>navigate(detailSource);$('#chat-back').onclick=()=>navigate(chatSource);$('#ask-assistant').onclick=()=>{chatSource='detail';chatHistory=[];renderChat();navigate('chat')};$('#clear-chat').onclick=()=>{chatHistory=[];renderChat();showToast('Conversation cleared')};$$('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;if(target==='chat'){chatSource=document.querySelector('#view-reports.active')?'reports':'detail';chatHistory=[];renderChat();navigate('chat')}else if(target==='reports'){navigate('reports')}else navigate('alerts')});$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAlerts()});$$('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));$('#chat-form').onsubmit=e=>{e.preventDefault();const el=$('#chat-input');const v=el.value;el.value='';ask(v)};$('#coordinates-switch').onclick=()=>{coordAvailable=!coordAvailable;$('#coordinates-switch').classList.toggle('on',coordAvailable);$('#coordinates-switch').setAttribute('aria-checked',String(coordAvailable));$('#distance-value').textContent=distanceText(current);showToast(coordAvailable?'Demo coordinates enabled':'Coordinates unavailable')};renderAlerts();renderIncoming();renderChat();setTimeout(showNotification,950);
+</script>
+</body></html>
