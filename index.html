@@ -241,10 +241,10 @@
       <div class="intake-receipt" id="intake-receipt" aria-live="polite">
         <div class="receipt-check"><svg class="icon"><use href="#i-check"/></svg></div>
         <h3>Your report is saved</h3>
-        <p>You can find it under <strong>My reports</strong>. This prototype stores your report locally for the demo. It has <strong>not been sent, reviewed, or turned into a public alert</strong>.</p>
+        <p>You can find it under <strong>My reports</strong>. This prototype stores your report locally for the demo. Other open ReliefDesk tabs in this browser get a pop-up alert. It has <strong>not been sent to emergency services or reviewed</strong>.</p>
         <div class="receipt-row"><span>Reference</span><strong id="receipt-id">DEMO-001</strong></div>
-        <div class="receipt-row"><span>Status</span><strong>Saved on this device</strong></div>
-        <div class="receipt-row"><span>Visibility</span><strong>Only visible to you in this demo</strong></div>
+        <div class="receipt-row"><span>Status</span><strong>Shared with open demo tabs</strong></div>
+        <div class="receipt-row"><span>Visibility</span><strong>Other demo tabs in this browser</strong></div>
         <div class="intake-actions" style="margin-top:20px"><button type="button" class="intake-secondary" id="intake-again">Report something else</button><button type="button" class="intake-primary" id="intake-review">My reports</button></div>
         <button class="myreport-nearby" id="receipt-nearby" type="button">Explore nearby alerts <svg class="icon"><use href="#i-chevron"/></svg></button>
       </div>
@@ -261,7 +261,7 @@
 <div class="view appview" id="view-detail"><div class="scroll"><div class="detail-hero"><div class="detail-nav"><button class="round-btn" id="detail-back" aria-label="Back to alerts"><svg class="icon"><use href="#i-arrow"/></svg></button><h3>Incident details</h3><div class="spacer"></div></div><div class="hero-info"><span class="pill"><span class="dot"></span><span id="detail-priority"></span></span><h2 id="detail-title"></h2><p id="detail-subtitle">Reported incident · Information has not been independently verified.</p></div><div class="distance-card"><div><div class="title">APPROXIMATE DISTANCE</div><div class="subtext"><svg class="icon" style="display:inline-block;vertical-align:middle"><use href="#i-pin"/></svg> From Seattle Center (demo)</div><div class="hint" id="distance-reference"></div></div><div style="text-align:right"><div class="distance-number" id="distance-value"></div><div class="hint" id="distance-accuracy"></div></div></div></div><div class="detail-content"><h3 class="section-title">What we know</h3><div class="info-card"><div class="label">Situation summary</div><p id="summary-text"></p></div><div class="info-card"><div class="label">Reported needs</div><div id="needs-box"></div></div><div class="info-card"><div class="label">Reported damage</div><div id="damage-box"></div></div><div class="info-card" id="offers-card" hidden><div class="label">Assistance offered</div><div id="offers-box"></div></div><div class="info-card"><div class="label">Report information</div><div class="evidence-row" style="margin-top:0;padding-top:0;border:0"><span id="report-count"></span><span id="updated-label"></span></div><p class="subtle-note" id="first-reported" style="margin-top:10px" hidden></p></div><p class="subtle-note" style="margin:5px 0 17px"><svg class="icon" style="display:inline-block;vertical-align:middle;width:12px"><use href="#i-info"/></svg> These are unverified reports, not official emergency guidance. Absence of damage reports does not mean an area is safe.</p><button class="large-cta" id="ask-assistant"><svg class="icon"><use href="#i-spark"/></svg> Ask about this incident <svg class="icon"><use href="#i-chevron"/></svg></button></div></div><div class="tabs"><button class="tab active" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
 <div class="view chatview" id="view-chat"><div class="chat-header"><button class="round-btn" id="chat-back" aria-label="Back to incident"><svg class="icon"><use href="#i-arrow"/></svg></button><div class="title"><h3>Ask ReliefDesk</h3><p id="chat-header-sub">Incident-specific information</p></div><button class="round-btn" id="clear-chat" title="Clear conversation"><svg class="icon"><use href="#i-refresh"/></svg></button></div><div class="chat-context"><div class="context-chip"><svg class="icon"><use href="#i-shield"/></svg><span id="chat-mode-label">Offline demo · Ollama not connected</span></div></div><div class="chat-main" id="chat-main"><div class="chat-messages" id="chat-messages"></div></div><div class="suggestions" id="suggestions"><button class="suggestion" data-question="What help is needed?">What help is needed?</button><button class="suggestion" data-question="Where was this reported?">Where is it?</button><button class="suggestion" data-question="How far away is it?">Distance from me</button><button class="suggestion" data-question="Is it safe there?">Is it safe?</button></div><form class="chat-compose" id="chat-form"><input id="chat-input" autocomplete="off" maxlength="220" placeholder="Ask about this incident…" aria-label="Ask a question"/><button type="submit" aria-label="Send question"><svg class="icon"><use href="#i-send"/></svg></button></form><div class="tabs"><button class="tab" data-tab="alerts"><svg class="icon"><use href="#i-bell"/></svg>Alerts</button><button class="tab" data-tab="reports"><svg class="icon"><use href="#i-report"/></svg>Report</button><button class="tab active" data-tab="chat"><svg class="icon"><use href="#i-chat"/></svg>Assistant</button></div></div>
 <div class="toast" id="toast" aria-live="polite"></div><div class="home-indicator"></div></div></section>
-<aside class="side demo-panel"><div><div class="eyebrow">Interactive controls</div><h2 style="margin:11px 0 2px;font-size:24px;letter-spacing:-.04em">Try the flow</h2><div class="actions"><button class="action-btn primary" id="trigger-right">Show notification</button><button class="action-btn" id="reset-right">Reset</button></div><div class="switch-row"><button id="coordinates-switch" class="switch on" role="switch" aria-checked="true" aria-label="Use demo viewer location"></button>Use demo viewer location</div><div class="tip"><b>How to test</b><br>Start on the simulated phone Home Screen. Trigger the notification, open the incident, then ask factual and out-of-scope questions. Use Report to describe a local incident and review your own demo submissions. This browser demo uses a deterministic evidence lookup; it does not call Ollama.</div></div><div><div class="metrics"><div class="metric"><b id="incident-count"></b><small>Phase 2 incidents</small></div><div class="metric"><b>0</b><small>External APIs required</small></div></div><div class="legend"><span id="incident-data-note"></span> No live incident feed, real push notifications, or user geolocation is used.</div><div class="desktop-footer">Inspired by Apple's iOS 26 HIG / Liquid Glass. Independent web prototype, not an Apple native component library.</div></div></aside>
+<aside class="side demo-panel"><div><div class="eyebrow">Interactive controls</div><h2 style="margin:11px 0 2px;font-size:24px;letter-spacing:-.04em">Try the flow</h2><div class="actions"><button class="action-btn primary" id="trigger-right">Show notification</button><button class="action-btn" id="reset-right">Reset</button></div><div class="switch-row"><button id="coordinates-switch" class="switch on" role="switch" aria-checked="true" aria-label="Use demo viewer location"></button>Use demo viewer location</div><div class="tip"><b>How to test</b><br>Start on the simulated phone Home Screen. Trigger the notification, open the incident, then ask factual and out-of-scope questions. Use Report to describe a local incident and review your own demo submissions. <b>Live alert:</b> open this page in a second tab, submit a report in one tab, and the other tab shows a pop-up. This browser demo uses a deterministic evidence lookup; it does not call Ollama.</div></div><div><div class="metrics"><div class="metric"><b id="incident-count"></b><small>Phase 2 incidents</small></div><div class="metric"><b>0</b><small>External APIs required</small></div></div><div class="legend"><span id="incident-data-note"></span> No live incident feed, real push notifications, or user geolocation is used.</div><div class="desktop-footer">Inspired by Apple's iOS 26 HIG / Liquid Glass. Independent web prototype, not an Apple native component library.</div></div></aside>
 </div>
 <script>
 'use strict';
@@ -578,13 +578,19 @@ function renderDistance(item) {
   $('#distance-accuracy').textContent = distanceUnavailableReason(item)
     || (item.location ? 'Device estimate radius: ' + item.location.accuracy + ' m' : 'Demo location only');
 }
-// The demo notification uses the first incident from the same data as Alerts.
-function showNotification() {
-  current = incidents[0];
-  $('#notif-title').textContent = current.type + ' · ' + current.name;
-  $('#notif-desc').textContent = current.summary;
-  $('#notif-priority').textContent = current.priority.toUpperCase() + ' PRIORITY';
-  navigate('otherapp');
+// By default the demo notification uses the first incident from the same data as Alerts.
+// Live reports from other tabs pass their own incident and keep the user on the current screen.
+let notifiedId = null;
+function showNotification(incident, options = {}) {
+  const item = incident && incident.id ? incident : incidents[0];
+  const switchApp = options.switchApp !== false;
+  current = item;
+  notifiedId = item.id;
+  const summary = item.summary.length > 140 ? item.summary.slice(0, 137) + '…' : item.summary;
+  $('#notif-title').textContent = (item.live ? 'New report · ' : item.type + ' · ') + item.name;
+  $('#notif-desc').textContent = summary;
+  $('#notif-priority').textContent = item.priority.toUpperCase() + ' PRIORITY';
+  if (switchApp) navigate('otherapp');
   const notification = $('#notification');
   notification.classList.add('show');
   clearTimeout(noticeTimeout);
@@ -599,6 +605,8 @@ function renderAlerts() {
     const distance = item => approximateDistance(item) ?? Infinity;
     items.sort((left, right) => distance(left) - distance(right));
   }
+  // Newest live reports stay on top; the sort is stable for everything else.
+  items.sort((left, right) => (right.receivedAt || 0) - (left.receivedAt || 0));
   $('#alert-list').innerHTML = items.map(item => `<button class="alert-item" data-incident="${item.id}">
     <div class="line">
       <span class="type-icon">${icon('warning','width:22px;height:22px')}</span>
@@ -634,7 +642,7 @@ function openDetail(id, source = 'alerts') {
   hideNotification();
   $('#detail-title').textContent = current.type + ' · ' + current.name;
   $('#detail-priority').textContent = current.priority.toUpperCase() + ' PRIORITY';
-  $('#detail-subtitle').textContent = (localChatBackend && connectedDataSource === 'synthetic_demo' ? 'Synthetic example incident' : incidentSourceLabel) + ' · Unverified';
+  $('#detail-subtitle').textContent = (current.live ? 'New community report · not yet processed by Phase 2' : (localChatBackend && connectedDataSource === 'synthetic_demo' ? 'Synthetic example incident' : incidentSourceLabel)) + ' · Unverified';
   renderDistance(current);
   $('#summary-text').textContent = current.summary;
   $('#report-count').textContent = reportCount(current);
@@ -828,11 +836,69 @@ function renderIncoming(){
    <div class="myreport-tag">${escapeHTML(item.typeLabel)} · ${escapeHTML(item.time)}</div>
    <p>${escapeHTML(item.description)}</p>
    ${item.needs.length?`<div class="inbox-foot"><span>Needs mentioned: ${escapeHTML(item.needs.join(', '))}</span></div>`:''}
-   <div class="inbox-foot"><span>Not sent to emergency services · Not publicly published</span></div>
+   <div class="inbox-foot"><span>Shared with open demo tabs · Not sent to emergency services</span></div>
   </article>`).join(''):`<div class="myreport-empty"><div class="circle">${icon('report')}</div><strong>No reports yet</strong><p>When you share an incident, your submission will appear here in this demo.</p></div>`;
 }
 function formatTime(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 const typeLabels={help:'Need help',hazard:'Damage or hazard',offer:'Offer help',other:'Other update'};
+// ---- Live alerts between open tabs (same browser, no server) ----
+// When someone submits a report, every other open tab of this page gets a pop-up.
+// BroadcastChannel only reaches tabs in the same browser on the same device.
+const LIVE_CHANNEL = 'reliefdesk-live-reports';
+const tabId = Math.random().toString(36).slice(2, 8);
+const liveChannel = 'BroadcastChannel' in window ? new BroadcastChannel(LIVE_CHANNEL) : null;
+const seenLiveReports = new Set();
+function livePriority(report) {
+  if (report.danger === 'yes') return 'high';
+  if (report.kind === 'help' || report.kind === 'hazard') return 'medium';
+  return 'low';
+}
+// Turn a shared report into the same shape as a Phase 2 incident so Alerts, details and chat all work.
+function liveIncidentFrom(report) {
+  return {
+    id: 'live-' + report.key,
+    live: true,
+    receivedAt: report.sentAt,
+    type: report.typeLabel,
+    name: report.area,
+    priority: livePriority(report),
+    summary: report.description,
+    needs: report.needs.length ? ['Assistance mentioned: ' + report.needs.join(', ')] : [],
+    damage: report.kind === 'hazard' ? [report.description] : [],
+    offers: report.kind === 'offer' ? [report.description] : [],
+    messageNumbers: [report.ref],
+    firstReported: report.time,
+    latestReport: report.time,
+    location: report.location
+  };
+}
+function addLiveIncident(report) {
+  if (seenLiveReports.has(report.key)) return null;
+  seenLiveReports.add(report.key);
+  const incident = liveIncidentFrom(report);
+  incidents.push(incident);
+  renderAlerts();
+  return incident;
+}
+function receiveLiveReport(report) {
+  if (!report || report.from === tabId) return; // never notify the person who submitted it
+  const incident = addLiveIncident(report);
+  if (incident) showNotification(incident, {switchApp: false});
+}
+function broadcastReport(report) {
+  if (liveChannel) liveChannel.postMessage(report);
+  else { try { localStorage.setItem(LIVE_CHANNEL, JSON.stringify(report)); } catch (err) {} }
+}
+if (liveChannel) liveChannel.onmessage = event => receiveLiveReport(event.data);
+// Fallback for older browsers without BroadcastChannel.
+window.addEventListener('storage', event => {
+  if (event.key !== LIVE_CHANNEL || !event.newValue) return;
+  try { receiveLiveReport(JSON.parse(event.newValue)); } catch (err) {}
+});
+function removeLiveIncidents() {
+  for (let i = incidents.length - 1; i >= 0; i--) if (incidents[i].live) incidents.splice(i, 1);
+  seenLiveReports.clear();
+}
 function submitIntake(e){
  e.preventDefault();
  const area=$('#intake-area').value.trim(),description=$('#intake-message').value.trim(),contact=$('#intake-contact').value.trim();
@@ -851,11 +917,17 @@ function submitIntake(e){
      ? {latitude: demoReporter.lat, longitude: demoReporter.lng, accuracy_m: demoReporter.accuracy}
      : null,message:pieces.join(' ')};
  demoSubmissions.push({id,area:area||'Location not specified',description,typeLabel:typeLabels[reportType],time:'Just now',needs:[...selectedNeeds],payload});
+ // Share only public fields. The private contact and sender are never broadcast.
+ const liveReport={key:tabId+'-'+id,from:tabId,sentAt:Date.now(),ref:id,kind:reportType,typeLabel:typeLabels[reportType],
+   area:area||'Location not specified',description,needs:[...selectedNeeds],danger:urgency,time:payload.time,
+   location:payload.location?{lat:payload.location.latitude,lng:payload.location.longitude,accuracy:payload.location.accuracy_m}:null};
+ addLiveIncident(liveReport);
+ broadcastReport(liveReport);
  $('#receipt-id').textContent=id;
  $('#intake-form-wrap').style.display='none';$('#intake-receipt').classList.add('show');
  renderIncoming();
  $('#view-reports .intake-scroll').scrollTop=130;
- showToast('Saved in this demo · not sent');
+ showToast('Shared with other open ReliefDesk tabs');
 }
 function resetIntakeForm(){
  $('#intake-form').reset();$('#intake-charcount').textContent='0 / 650';$('#intake-error').textContent='';
@@ -894,10 +966,10 @@ function setViewerLocation(available) {
 }
 function resetDemo(){
  setViewerLocation(true);
- demoSubmissions=[];resetIntakeForm();renderIncoming();
+ demoSubmissions=[];removeLiveIncidents();resetIntakeForm();renderIncoming();
  filter='all';$$('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter==='all'));renderAlerts();hideNotification();chatRequestVersion++;chatRequestPending=false;chatHistory=[];current=incidents[0];navigate('home');showToast('Demo reset · trigger an alert or submit a report');
 }
-$('#reset-left').onclick=resetDemo;$('#reset-right').onclick=resetDemo;$('#trigger-left').onclick=()=>showNotification();$('#trigger-right').onclick=()=>showNotification();$('#notification').onclick=()=>openDetail(incidents[0].id);$('#notification').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(incidents[0].id)}};$('#dismiss-notif').onclick=e=>{e.stopPropagation();hideNotification();showToast('Alert dismissed · it remains in the app')};$('#open-relief').onclick=()=>{hideNotification();navigate('alerts')};$$('[data-other]').forEach(b=>b.onclick=()=>navigate('otherapp'));$('#otherapp-back').onclick=()=>navigate('home');$('#otherapp-trigger').onclick=showNotification;$('#otherapp-action').onclick=showNotification;$('#home-from-alerts').onclick=()=>navigate('home');$('#detail-back').onclick=()=>navigate(detailSource);$('#chat-back').onclick=()=>navigate(chatSource);$('#ask-assistant').onclick=()=>{chatSource='detail';chatRequestVersion++;chatRequestPending=false;chatHistory=[];renderChat();navigate('chat')};$('#clear-chat').onclick=()=>{chatRequestVersion++;chatRequestPending=false;chatHistory=[];renderChat();showToast('Conversation cleared')};$$('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;if(target==='chat'){chatSource=document.querySelector('#view-reports.active')?'reports':'detail';chatRequestVersion++;chatRequestPending=false;chatHistory=[];renderChat();navigate('chat')}else if(target==='reports'){navigate('reports')}else navigate('alerts')});$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAlerts()});$$('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));$('#chat-form').onsubmit=e=>{e.preventDefault();const el=$('#chat-input');const v=el.value;el.value='';ask(v)};$('#coordinates-switch').onclick=()=>{setViewerLocation(!coordAvailable);renderDistance(current);renderAlerts();showToast(coordAvailable?'Demo viewer location enabled':'Demo viewer location turned off')};$('#incident-count').textContent = incidents.length;
+$('#reset-left').onclick=resetDemo;$('#reset-right').onclick=resetDemo;$('#trigger-left').onclick=()=>showNotification();$('#trigger-right').onclick=()=>showNotification();$('#notification').onclick=()=>openDetail(notifiedId||incidents[0].id);$('#notification').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(notifiedId||incidents[0].id)}};$('#dismiss-notif').onclick=e=>{e.stopPropagation();hideNotification();showToast('Alert dismissed · it remains in the app')};$('#open-relief').onclick=()=>{hideNotification();navigate('alerts')};$$('[data-other]').forEach(b=>b.onclick=()=>navigate('otherapp'));$('#otherapp-back').onclick=()=>navigate('home');$('#otherapp-trigger').onclick=showNotification;$('#otherapp-action').onclick=showNotification;$('#home-from-alerts').onclick=()=>navigate('home');$('#detail-back').onclick=()=>navigate(detailSource);$('#chat-back').onclick=()=>navigate(chatSource);$('#ask-assistant').onclick=()=>{chatSource='detail';chatRequestVersion++;chatRequestPending=false;chatHistory=[];renderChat();navigate('chat')};$('#clear-chat').onclick=()=>{chatRequestVersion++;chatRequestPending=false;chatHistory=[];renderChat();showToast('Conversation cleared')};$$('[data-tab]').forEach(b=>b.onclick=()=>{const target=b.dataset.tab;if(target==='chat'){chatSource=document.querySelector('#view-reports.active')?'reports':'detail';chatRequestVersion++;chatRequestPending=false;chatHistory=[];renderChat();navigate('chat')}else if(target==='reports'){navigate('reports')}else navigate('alerts')});$$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderAlerts()});$$('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));$('#chat-form').onsubmit=e=>{e.preventDefault();const el=$('#chat-input');const v=el.value;el.value='';ask(v)};$('#coordinates-switch').onclick=()=>{setViewerLocation(!coordAvailable);renderDistance(current);renderAlerts();showToast(coordAvailable?'Demo viewer location enabled':'Demo viewer location turned off')};$('#incident-count').textContent = incidents.length;
 $('#incident-source').textContent = incidentSourceLabel;
 $('#incident-data-note').textContent = fixtureMode
   ? 'Test scenarios are synthetic, with demo priority labels and distances from a simulated position.'
