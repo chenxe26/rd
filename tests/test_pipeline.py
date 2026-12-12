@@ -129,6 +129,35 @@ class RoutingTests(unittest.TestCase):
                                      {'duplicate_of': None})
             model.assert_not_called()
 
+    def test_translated_place_types_match_without_merging_different_names(self):
+        cases = [
+            ('The Route 2 bridge collapsed.', ['Route 2'],
+             'The Ruta 2 bridge collapsed.', ['Ruta 2'], 'ruta', 'route 2'),
+            ('Families at Pine School need shelter.', ['Pine School'],
+             'Families at Pine Escuela need shelter.', ['Pine Escuela'], 'escuela', 'pine school'),
+        ]
+        decision = SimpleNamespace(response='{"duplicate_of":42,"reason":"same place and incident"}')
+        for old_text, old_places, new_text, new_places, alias, canonical in cases:
+            earlier = {'id': 42, 'places': old_places, 'text': old_text}
+            with self.subTest(new_places=new_places), \
+                 patch('llm.duplicates.ollama.generate', return_value=decision) as model:
+                self.assertEqual(find_duplicate(new_text, 'other', 'report', new_places, [earlier]),
+                                 {'duplicate_of': 42})
+                model.assert_called_once()
+                prompt = model.call_args.kwargs['prompt'].casefold()
+                self.assertNotIn(alias, prompt.split('<query>', 1)[1])
+                self.assertIn(canonical, prompt.split('<query>', 1)[1])
+
+        cedar = {'id': 43, 'places': ['Cedar School'],
+                 'text': 'Families at Cedar School need shelter.'}
+        with patch('llm.duplicates.ollama.generate') as model:
+            self.assertEqual(
+                find_duplicate('Families at Pine Escuela need shelter.',
+                               'shelter', 'request', ['Pine Escuela'], [cedar]),
+                {'duplicate_of': None},
+            )
+            model.assert_not_called()
+
     def test_same_affected_group_can_add_a_different_supply_quantity(self):
         posts = [{'id': 1, 'places': ['Pine School'], 'text': '12 displaced families at Pine School need water.'},
                  {'id': 2, 'places': ['Pine School'], 'text': '12 students at Pine School need a ride.'}]
