@@ -158,6 +158,20 @@ class RoutingTests(unittest.TestCase):
             )
             model.assert_not_called()
 
+    def test_duplicate_prompt_accounts_for_translation_drift(self):
+        earlier = {'id': 42, 'places': ['Route 2 at Riverside'],
+                   'text': 'The Route 2 bridge at Riverside collapsed after the storm.'}
+        translated = 'The bridge over River on Route 2 collapsed after the typhoon.'
+        decision = SimpleNamespace(response='{"duplicate_of":42,"reason":"translation drift"}')
+        with patch('llm.duplicates.ollama.generate', return_value=decision) as model:
+            self.assertEqual(
+                find_duplicate(translated, 'infrastructure', 'report', ['River', 'Route 2'], [earlier]),
+                {'duplicate_of': 42},
+            )
+        prompt = model.call_args.kwargs['prompt']
+        self.assertIn('generic weather or place words', prompt)
+        self.assertIn('same uniquely numbered infrastructure', prompt)
+
     def test_same_affected_group_can_add_a_different_supply_quantity(self):
         posts = [{'id': 1, 'places': ['Pine School'], 'text': '12 displaced families at Pine School need water.'},
                  {'id': 2, 'places': ['Pine School'], 'text': '12 students at Pine School need a ride.'}]

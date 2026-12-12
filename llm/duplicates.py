@@ -172,6 +172,9 @@ from quantities of aid. Two requests for different people at the same place, or 
 and a request there, are different incidents.
 A bridge or road being down, collapsed, fallen, destroyed, brought down or blocked by the same event
 describes the same damage.
+Translations can contain small errors in generic weather or place words. When both messages retain the
+same uniquely numbered infrastructure and describe the same damage, prioritize that stable name and
+number. A different proper place name or route number still means a different incident.
 NOT duplicates:
 - different problems at the same place, for example no power versus a tree on cars, or water versus insulin;
 - different places, buildings, roads or groups, even when the names share words.
@@ -197,7 +200,11 @@ Output: {"reason": "Same bridge at Elm Pass; down and collapsed are the same dam
 
 Earlier incidents: [{"id": 401, "text": "7 displaced adults at Garden Pavilion need water."}]
 New message: "The same 7 displaced adults at Garden Pavilion also need blankets."
-Output: {"reason": "Same group of 7 displaced adults, with an additional need.", "duplicate_of": 401}"""
+Output: {"reason": "Same group of 7 displaced adults, with an additional need.", "duplicate_of": 401}
+
+Earlier incidents: [{"id": 501, "text": "The Route 2 bridge at Riverside collapsed after the storm."}]
+New message: "The bridge over River on Route 2 collapsed after the typhoon."
+Output: {"reason": "Same Route 2 bridge and collapse; the generic River and typhoon wording can be translation drift.", "duplicate_of": 501}"""
 
 
 def find_duplicate(text, need_type, kind, places, posts):
