@@ -2,12 +2,9 @@
 
 **Know what matters nearby.** ReliefDesk turns disaster-related community messages into structured incident reports and makes the available information easier to browse, share, and ask about.
 
-<!-- VIDEO TODO: Replace REPLACE_VIDEO_ID with the real uploaded explainer video ID before the final submission. -->
-[![Watch the ReliefDesk explainer video — replace video ID before submitting](https://img.youtube.com/vi/REPLACE_VIDEO_ID/hqdefault.jpg)](https://youtu.be/REPLACE_VIDEO_ID)
+**[Watch the explainer video](https://youtu.be/lNUmKAU2qbc)** · [Browser-only prototype](https://reliefdeskvercelready.vercel.app/)
 
-**[Watch the explainer video](https://youtu.be/REPLACE_VIDEO_ID)** · [Browser-only prototype](https://reliefdeskvercelready.vercel.app/)
-
-> **Demo note:** The video link above is a placeholder until our final video is uploaded. The browser-only preview uses simulated interactions; the actual Ollama chatbot requires the local Python server. Verify the preview URL before sharing this README.
+> **Demo note:** The browser-only preview uses simulated interactions; the actual Ollama chatbot requires the local Python server. Verify the preview URL before sharing this README.
 
 ## What is ReliefDesk?
 
