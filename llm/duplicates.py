@@ -45,6 +45,24 @@ PLACE_TYPES = set(
 PLACE_QUALIFIERS = PLACE_TYPES | set("the north south east west upper lower old new".split())
 ADDRESS_SEPARATORS = re.compile(r"\b(?:at|in|on|near|by|of)\b")
 PLACE_ABBREVIATIONS = {"rd": "road", "st": "street", "ave": "avenue", "hwy": "highway"}
+PLACE_TYPE_ALIASES = {
+    # Translation can preserve a source-language place type as part of a proper
+    # name (for example, Spanish "Ruta 2"). Normalize only generic type words;
+    # the distinguishing name/number must still match.
+    "ruta": "route", "calle": "street", "carretera": "road",
+    "escuela": "school", "puente": "bridge", "refugio": "shelter",
+    "mercado": "market", "biblioteca": "library", "parque": "park",
+    "rio": "river", "isla": "island", "pueblo": "village",
+    "clinica": "clinic",
+    "ecole": "school", "rue": "street", "pont": "bridge",
+    "marche": "market", "bibliotheque": "library", "riviere": "river",
+    "ile": "island", "hopital": "hospital", "clinique": "clinic",
+    "abri": "shelter",
+}
+PLACE_NORMALIZATIONS = PLACE_ABBREVIATIONS | PLACE_TYPE_ALIASES
+PLACE_ALIAS_PATTERN = re.compile(
+    r"\b(?:" + "|".join(map(re.escape, PLACE_TYPE_ALIASES)) + r")\b", re.I
+)
 SMALL_COUNTS = {
     word: str(count) for count, word in enumerate(
         "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
@@ -69,7 +87,7 @@ def normalized_words(text):
     text = re.sub(r"['’]s\b", "", text, flags=re.I)
     folded = unicodedata.normalize("NFKD", text.casefold())
     text = "".join(char for char in folded if not unicodedata.combining(char))
-    return " ".join(PLACE_ABBREVIATIONS.get(word, word) for word in re.findall(r"[^\W_]+", text))
+    return " ".join(PLACE_NORMALIZATIONS.get(word, word) for word in re.findall(r"[^\W_]+", text))
 
 
 def has_phrase(text, phrase):
@@ -131,7 +149,12 @@ def comparison_text(text):
         start, end = match.start(2) - match.start(), match.end(2) - match.start()
         return match[0][:start] + SMALL_COUNTS.get(count.lower(), count) + match[0][end:]
 
-    return COHORT.sub(standardize_count, PRIVATE_PLACEHOLDERS.sub(" ", text)).strip()
+    def standardize_place_type(match):
+        place_type = PLACE_TYPE_ALIASES[match.group().casefold()]
+        return place_type.capitalize() if match.group()[0].isupper() else place_type
+
+    text = COHORT.sub(standardize_count, PRIVATE_PLACEHOLDERS.sub(" ", text))
+    return PLACE_ALIAS_PATTERN.sub(standardize_place_type, text).strip()
 
 
 instruction = """Decide whether a new disaster message describes EXACTLY the same incident as one earlier incident.
@@ -149,6 +172,9 @@ from quantities of aid. Two requests for different people at the same place, or 
 and a request there, are different incidents.
 A bridge or road being down, collapsed, fallen, destroyed, brought down or blocked by the same event
 describes the same damage.
+Translations can contain small errors in generic weather or place words. When both messages retain the
+same uniquely numbered infrastructure and describe the same damage, prioritize that stable name and
+number. A different proper place name or route number still means a different incident.
 NOT duplicates:
 - different problems at the same place, for example no power versus a tree on cars, or water versus insulin;
 - different places, buildings, roads or groups, even when the names share words.
@@ -174,7 +200,11 @@ Output: {"reason": "Same bridge at Elm Pass; down and collapsed are the same dam
 
 Earlier incidents: [{"id": 401, "text": "7 displaced adults at Garden Pavilion need water."}]
 New message: "The same 7 displaced adults at Garden Pavilion also need blankets."
-Output: {"reason": "Same group of 7 displaced adults, with an additional need.", "duplicate_of": 401}"""
+Output: {"reason": "Same group of 7 displaced adults, with an additional need.", "duplicate_of": 401}
+
+Earlier incidents: [{"id": 501, "text": "The Route 2 bridge at Riverside collapsed after the storm."}]
+New message: "The bridge over River on Route 2 collapsed after the typhoon."
+Output: {"reason": "Same Route 2 bridge and collapse; the generic River and typhoon wording can be translation drift.", "duplicate_of": 501}"""
 
 
 def find_duplicate(text, need_type, kind, places, posts):
